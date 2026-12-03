@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly Important Document (MID)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Noto+Serif:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f4f6; --panel:#ffffff; --ink:#111827; --muted:#6b7280; --line:#e5e7eb;
+  --accent:#1d4ed8; --accent-soft:#dbeafe; --ok:#15803d; --warn:#b91c1c;
+  --paper-font:"Noto Serif", "Aptos Serif", Georgia, "Times New Roman", serif;
+  --ui-font:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui-font);font-size:14px}
+header.app{background:#0f172a;color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header.app h1{font-size:18px;margin:0;font-weight:600;letter-spacing:.2px}
+header.app h1 small{font-weight:400;opacity:.7;font-size:13px;margin-left:6px}
+.hdr-actions{display:flex;gap:6px;flex-wrap:wrap}
+nav.tabs{display:flex;gap:4px;background:#0f172a;padding:0 16px;overflow-x:auto}
+nav.tabs button{background:transparent;color:#cbd5e1;border:0;padding:10px 18px;font:inherit;font-weight:500;cursor:pointer;border-radius:8px 8px 0 0;white-space:nowrap}
+nav.tabs button.active{background:var(--bg);color:var(--ink)}
+main{padding:16px}
+.tab{display:none}
+.tab.active{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media (max-width:900px){.tab.active{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;position:sticky;top:12px}
+@media (max-width:900px){.panel{position:static}}
+.panel h2{font-size:15px;margin:0 0 10px}
+.panel h3{font-size:13px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+label{display:block;font-size:12px;color:var(--muted);margin:8px 0 3px}
+input,select,textarea{width:100%;font:inherit;padding:7px 9px;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:var(--ink)}
+textarea{resize:vertical;min-height:60px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.btn{font:inherit;font-weight:500;padding:8px 12px;border-radius:8px;border:1px solid #d1d5db;background:#fff;color:var(--ink);cursor:pointer}
+.btn:hover{background:#f9fafb}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary:hover{background:#1e40af}
+.btn.ghost{background:transparent;color:#e2e8f0;border-color:#334155}
+.btn.ghost:hover{background:#1e293b}
+.btn.danger{color:var(--warn)}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:6px}
+.months button{font:inherit;font-size:12px;padding:6px 0;border:1px solid #d1d5db;background:#fff;border-radius:6px;cursor:pointer;position:relative}
+.months button.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
+.months button.has::after{content:"";position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.months button.sel.has::after{background:#bbf7d0}
+.hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
+.saved{font-size:12px;color:var(--ok);min-height:16px;margin-top:6px}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:600;font-size:13px}
+.preview-wrap{overflow-x:auto;padding-bottom:8px}
+.pagebar{width:210mm;margin:0 auto 6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600;font-size:13px}
+.paper{background:#fff;width:210mm;min-height:297mm;margin:0 auto 16px;box-shadow:0 2px 10px rgba(0,0,0,.12);font-family:var(--paper-font);color:#000}
+
+/* entry grid for IFA */
+.ifa-entry{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px}
+.ifa-entry th,.ifa-entry td{border:1px solid var(--line);padding:3px;text-align:center}
+.ifa-entry th{background:#f9fafb;font-weight:600;font-size:11px}
+.ifa-entry input{padding:4px;text-align:center;border-radius:5px;min-width:0}
+.ifa-entry .calc{font-weight:600;color:var(--accent)}
+.ifa-entry .calc.neg{color:var(--warn);background:#fee2e2}
+.ifa-entry .fixed{color:var(--muted)}
+.ifa-entry td.cls{font-weight:600;text-align:left;white-space:nowrap}
+
+/* ---------- Forwarding letter ---------- */
+/* matches MDM_UC_Forwarding-Letter.docx: A4, 1 cm margins, 14pt body, 1.5 line spacing */
+.letter{padding:10mm 10mm 10mm 10mm;font-size:13pt;line-height:1.5}
+.lh{text-align:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:20px}
+.lh .nm{font-size:22pt;font-weight:700;letter-spacing:.3px;line-height:1.2}
+.lh .ad{font-size:14pt;line-height:1.3}
+.letter .refdate{display:flex;justify-content:space-between;margin-bottom:26px}
+.letter p{margin:0 0 12px}
+.letter .to p{margin:0 0 12px}
+.letter .sub{text-align:center;font-weight:700;margin:16px 0 14px;padding:0 4mm;line-height:1.7}
+.letter .body p{text-align:justify;text-indent:12mm;line-height:1.75}
+.letter .sig{margin-left:auto;width:84mm;white-space:nowrap;text-align:center;margin-top:4px;line-height:1.3}
+.letter .sig .sigimg{height:11mm;display:flex;align-items:flex-end;justify-content:center;margin-top:2px}
+.letter .sig .sigimg img{height:9mm;max-width:60mm}
+.letter .sig .line{border-top:1px solid #000;margin-top:2px;padding-top:3px}
+.letter .sig .stamp{height:15mm;margin-top:3px}  /* space kept for the stamp even when empty */
+.letter .sig .stamp img{height:14mm;max-width:60mm}
+
+/* ---------- IFA: one month per A4 page, laid out like the IFA booklet docx ---------- */
+/* A4 with 1 cm margins -> 190 x 277 mm; every block has a fixed height so the page is filled evenly */
+.ifa1{padding:10mm;height:296mm;display:flex;flex-direction:column;font-family:Cambria,Caladea,"Noto Serif",Georgia,serif;font-size:10pt;line-height:1.25;color:#000}
+.ifa1 .t{height:12mm;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:11pt;line-height:1.2}
+.ifa1 .sch{height:9mm;display:flex;align-items:center;font-size:11pt}
+.ifa1 .rep{height:13mm;display:flex;align-items:center;font-size:11pt}
+.ifa1 .rep .u{min-width:38mm;border-bottom:.6pt solid #000;text-align:center;display:inline-block;margin:0 1mm}
+.ifa1 table{border-collapse:collapse;width:100%;table-layout:fixed;border:1.5pt solid #000}
+.ifa1 td,.ifa1 th{border:.5pt solid #000;padding:.6mm 1.6mm;font-weight:400;text-align:left;vertical-align:middle}
+.ifa1 th{font-weight:700}
+.ifa1 th.c{text-align:center}
+.ifa1 .h1{height:12mm}.ifa1 .h2{height:12mm}.ifa1 .h3{height:7mm}
+.ifa1 tr.h3 th{border-bottom:1.5pt solid #000}
+.ifa1 tr.cr{height:30mm}
+.ifa1 tr.cr td{border-bottom:1.5pt solid #000}
+.ifa1 tr.tr{height:10mm}
+.ifa1 tr.tr td{font-weight:700;border-top:1.5pt solid #000}
+.ifa1 .lb{border-right:1.5pt solid #000}      /* label column */
+.ifa1 .gb{border-right:1.5pt solid #000}      /* Girls | Boys split */
+.ifa1 td.v{font-size:11pt}
+.ifa1 td.vac{text-align:center;font-weight:700;font-size:20pt;letter-spacing:7pt}
+.ifa1 .note{height:12mm;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10pt;padding:0 6mm}
+.ifa1 .sig{flex:1;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;padding-right:4mm}
+.ifa1 .sig .sg{height:11mm;width:48mm;display:flex;justify-content:center;align-items:flex-end}
+.ifa1 .sig .sg img{max-height:11mm;max-width:46mm}
+.ifa1 .sig .st{width:48mm;height:15mm;display:flex;justify-content:center;margin-top:1mm}  /* space kept for the stamp */
+.ifa1 .sig .st img{height:15mm;max-width:48mm}
+/* ---------- Return placeholder ---------- */
+.soon{padding:40mm 20mm;text-align:center;font-family:var(--ui-font);color:var(--muted)}
+
+/* ---------- Print ---------- */
+@page{size:A4 portrait;margin:0}
+@media print{
+  body{background:#fff}
+  header.app,nav.tabs,.panel,.noprint{display:none!important}
+  main{padding:0}
+  .tab{display:none!important}
+  .tab.active{display:block!important}
+  .preview-wrap{overflow:visible;padding:0}
+  .paper{box-shadow:none;margin:0;width:210mm;min-height:0;height:296mm;overflow:hidden;page-break-after:always;break-after:page}
+  .paper:last-child{page-break-after:auto;break-after:auto}
+  .paper.skip{display:none}
+}
+</style>
+</head>
+<body>
+<header class="app">
+  <h1>Monthly Important Document <small>(MID)</small></h1>
+  <div class="hdr-actions">
+    <button class="btn ghost" id="btnExport" title="Download a backup of all saved data">⬇ Backup</button>
+    <button class="btn ghost" id="btnImport" title="Restore data from a backup file">⬆ Restore</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </div>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-tab="ret">Return</button>
+  <button data-tab="ifa">IFA Report</button>
+  <button data-tab="fwd">Forwarding</button>
+</nav>
+
+<main>
+  <!-- ================= RETURN ================= -->
+  <section class="tab" id="tab-ret">
+    <div class="panel">
+      <h2>Monthly Return</h2>
+      <p class="hint">This tab will be built in the next step (it has calculations).</p>
+    </div>
+    <div class="preview-wrap">
+      <div class="paper"><div class="soon"><h2>Monthly Return</h2><p>Coming soon.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ================= IFA ================= -->
+  <section class="tab" id="tab-ifa">
+    <div class="panel">
+      <h2>IFA Report</h2>
+      <div class="row">
+        <div><label>Year</label><select id="ifaYear"></select></div>
+      </div>
+      <label>Month (green dot = data saved)</label>
+      <div class="months" id="ifaMonths"></div>
+
+      <h3 id="ifaEditTitle">Data</h3>
+      <label>Month status</label>
+      <select id="ifaMode">
+        <option value="">Normal (tablet data)</option>
+        <option value="vac">Vacation (prints VACATION)</option>
+        <option value="nil">Nil – no tablets (all 00)</option>
+      </select>
+      <table class="ifa-entry">
+        <thead>
+          <tr><th rowspan="2">Class</th><th colspan="2">Enrolled</th><th rowspan="2" title="Maximum attendance in the reporting month">Max att.</th><th colspan="3">Girls – tablets</th><th colspan="3">Boys – tablets</th></tr>
+          <tr><th>G</th><th>B</th><th>0</th><th>1-3</th><th>≥4</th><th>0</th><th>1-3</th><th>≥4</th></tr>
+        </thead>
+        <tbody id="ifaEntry"></tbody>
+      </table>
+      <p class="hint">Type <b>≥4 tablet</b>. <b>0 tablet</b> = Enrolled − ≥4 (auto). 1-3 tablet is always 0. Red = ≥4 is more than enrolled. Saves automatically. A month with no enrolment entered uses the last month's enrolment.</p>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="ifaCopyEnroll" title="Copy this month's enrolment to every later month of the year">Enrolment → rest of year</button>
+        <button class="btn danger" id="ifaClear">Clear month</button>
+      </div>
+      <div class="saved" id="ifaSaved"></div>
+
+      <h3>Download / Print</h3>
+      <p class="hint" style="margin-top:0">Only the selected month is shown and downloaded.</p>
+      <button class="btn primary" style="width:100%;margin-top:4px" id="ifaDlMonth">⬇ Download PDF (this month)</button>
+      <button class="btn" style="width:100%;margin-top:6px" data-print>🖨 Print this month</button>
+    </div>
+    <div class="preview-wrap" id="ifaPreview"></div>
+  </section>
+
+  <!-- ================= FORWARDING ================= -->
+  <section class="tab" id="tab-fwd">
+    <div class="panel">
+      <h2>Forwarding Letter</h2>
+      <div class="row">
+        <div><label>Year</label><select id="fwdYear"></select></div>
+      </div>
+      <label>Month of U.C. (green dot = saved)</label>
+      <div class="months" id="fwdMonths"></div>
+
+      <h3 id="fwdEditTitle">Letter details</h3>
+      <div class="row">
+        <div><label>Ref No.</label><input id="fwdRef" placeholder="blank = dotted line"></div>
+        <div><label>Date</label><input id="fwdDate" type="date"></div>
+      </div>
+      <div class="saved" id="fwdSaved"></div>
+
+      <button class="btn primary" style="width:100%;margin-top:10px" id="fwdDl">⬇ Download PDF</button>
+      <button class="btn" style="width:100%;margin-top:6px" data-print>🖨 Print</button>
+
+      <details>
+        <summary>School &amp; letter settings</summary>
+        <label>School name</label><input id="sName">
+        <label>Address line</label><input id="sAddr">
+        <label>Second line</label><input id="sLine2">
+        <label>To (one line each)</label><textarea id="sTo" rows="4"></textarea>
+        <label>Subject — use {MONTH} and {YEAR}</label><textarea id="sSub" rows="3"></textarea>
+        <label>Body paragraphs (blank line between) — {MONTH} {YEAR}</label><textarea id="sBody" rows="6"></textarea>
+        <label>Enclosure</label><input id="sEncl">
+        <label>Signature block (one line each)</label><textarea id="sSign" rows="3"></textarea>
+        <label>Signature image (optional — space is kept empty until added)</label><input type="file" id="sSigImg" accept="image/*">
+        <label>Stamp image (optional — space is kept empty until added)</label><input type="file" id="sStampImg" accept="image/*">
+        <div class="row" style="margin-top:6px">
+          <button class="btn" id="rmSig">Remove signature</button>
+          <button class="btn" id="rmStamp">Remove stamp</button>
+        </div>
+        <p class="hint">Settings are shared by all months.</p>
+      </details>
+    </div>
+    <div class="preview-wrap" id="fwdPreview"></div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+<script>
+(function(){
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const SHORT=MONTHS.map(m=>m.slice(0,3));
+const CLASSES=["Class I","Class II","Class III","Class IV"];
+const KEY="mid-data-v1";
+const DEFAULT_SETTINGS={
+  name:"DESHBANDHU PRATHAMIK VIDYALAYA",
+  addr:"B.N. SEN ROAD   *   KHAGRA   *   MURSHIDABAD",
+  line2:"Dise Code: 19073102304   *   Circle: Sargachi",
+  to:"The Chairman / Executive\nBerhampore Municipality\nBerhampore, Murshidabad",
+  sub:"Sub: Submission of U.C. for Mid-Day Meal, Deshbandhu Prathamik Vidyalaya, Berhampore - {MONTH} {YEAR}.",
+  body:"Concerning the subject above, I am submitting the U.C. for Mid-Day Meal of Deshbandhu Prathamik Vidyalaya, Berhampore, for the month of {MONTH} {YEAR}.\n\nI kindly request that you acknowledge the receipt.",
+  encl:"As stated.",
+  sign:"Signature of H.T.\nDeshbandhu Prathamik Vidyalaya\nwith stamp",
+  sigImg:"", stampImg:""   // left empty on purpose: the head teacher adds them later
+};
+// IFA data taken from the IFA booklet docx (pages 1–44; page 19 = duplicate "Oct 2024" with all 00, not used)
+const SEED_IFA={"2023-04":{"cls":[{"g":"3","b":"4","g0":"1","g13":"0","b0":"1","b13":"1"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"0","b13":"2"},{"g":"4","b":"1","g0":"2","g13":"0","b0":"0","b13":"0"},{"g":"3","b":"3","g0":"1","g13":"1","b0":"1","b13":"1"}]},"2023-05":{"mode":"vac","cls":[{"g":"","b":"","g0":"","g13":"","b0":"","b13":""},{"g":"","b":"","g0":"","g13":"","b0":"","b13":""},{"g":"","b":"","g0":"","g13":"","b0":"","b13":""},{"g":"","b":"","g0":"","g13":"","b0":"","b13":""}]},"2023-06":{"cls":[{"g":"3","b":"4","g0":"1","g13":"0","b0":"1","b13":"1"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"0","b13":"2"},{"g":"4","b":"1","g0":"2","g13":"0","b0":"0","b13":"0"},{"g":"3","b":"3","g0":"1","g13":"1","b0":"1","b13":"1"}]},"2023-07":{"cls":[{"g":"3","b":"4","g0":"1","g13":"0","b0":"1","b13":"1"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"0","b13":"2"},{"g":"4","b":"1","g0":"2","g13":"0","b0":"0","b13":"0"},{"g":"3","b":"3","g0":"1","g13":"1","b0":"1","b13":"1"}]},"2023-08":{"cls":[{"g":"3","b":"4","g0":"1","g13":"0","b0":"1","b13":"1"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"0","b13":"2"},{"g":"4","b":"1","g0":"2","g13":"0","b0":"0","b13":"0"},{"g":"3","b":"3","g0":"1","g13":"1","b0":"1","b13":"1"}]},"2023-09":{"cls":[{"g":"3","b":"4","g0":"1","g13":"0","b0":"1","b13":"1"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"0","b13":"2"},{"g":"4","b":"1","g0":"2","g13":"0","b0":"0","b13":"0"},{"g":"3","b":"3","g0":"1","g13":"1","b0":"1","b13":"1"}]},"2023-10":{"cls":[{"g":"3","b":"4","g0":"1","g13":"0","b0":"1","b13":"1"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"0","b13":"2"},{"g":"4","b":"1","g0":"2","g13":"0","b0":"0","b13":"0"},{"g":"3","b":"3","g0":"1","g13":"1","b0":"1","b13":"1"}]},"2023-11":{"cls":[{"g":"3","b":"4","g0":"1","g13":"0","b0":"1","b13":"1"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"0","b13":"2"},{"g":"4","b":"1","g0":"2","g13":"0","b0":"0","b13":"0"},{"g":"3","b":"3","g0":"1","g13":"1","b0":"1","b13":"1"}]},"2023-12":{"cls":[{"g":"3","b":"4","g0":"1","g13":"0","b0":"1","b13":"1"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"0","b13":"2"},{"g":"4","b":"1","g0":"2","g13":"0","b0":"0","b13":"0"},{"g":"3","b":"3","g0":"1","g13":"1","b0":"1","b13":"1"}]},"2024-01":{"cls":[{"g":"0","b":"2","g0":"0","g13":"0","b0":"0","b13":"0"},{"g":"3","b":"4","g0":"1","g13":"1","b0":"1","b13":"0"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"0","b13":"1"},{"g":"4","b":"1","g0":"2","g13":"0","b0":"0","b13":"0"}]},"2024-02":{"cls":[{"g":"0","b":"2","g0":"0","g13":"0","b0":"0","b13":"0"},{"g":"3","b":"4","g0":"1","g13":"1","b0":"1","b13":"0"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"0","b13":"1"},{"g":"4","b":"1","g0":"2","g13":"0","b0":"0","b13":"0"}]},"2024-03":{"cls":[{"g":"0","b":"2","g0":"0","g13":"0","b0":"0","b13":"0"},{"g":"3","b":"4","g0":"1","g13":"1","b0":"1","b13":"0"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"0","b13":"1"},{"g":"4","b":"1","g0":"2","g13":"0","b0":"0","b13":"0"}]},"2024-04":{"cls":[{"g":"0","b":"2","g0":"0","g13":"0","b0":"0","b13":"0"},{"g":"3","b":"4","g0":"1","g13":"1","b0":"1","b13":"0"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"0","b13":"1"},{"g":"4","b":"1","g0":"2","g13":"0","b0":"0","b13":"0"}]},"2024-05":{"mode":"vac","cls":[{"g":"","b":"","g0":"","g13":"","b0":"","b13":""},{"g":"","b":"","g0":"","g13":"","b0":"","b13":""},{"g":"","b":"","g0":"","g13":"","b0":"","b13":""},{"g":"","b":"","g0":"","g13":"","b0":"","b13":""}]},"2024-06":{"cls":[{"g":"0","b":"2","g0":"0","g13":"0","b0":"0","b13":"0"},{"g":"3","b":"4","g0":"1","g13":"1","b0":"1","b13":"0"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"0","b13":"1"},{"g":"4","b":"1","g0":"2","g13":"0","b0":"0","b13":"0"}]},"2024-07":{"cls":[{"g":"0","b":"2","g0":"0","g13":"0","b0":"1","b13":"0"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"1","b13":"0"},{"g":"3","b":"4","g0":"2","g13":"0","b0":"1","b13":"0"},{"g":"4","b":"1","g0":"2","g13":"0","b0":"0","b13":"0"}]},"2024-08":{"cls":[{"g":"0","b":"2","g0":"0","g13":"0","b0":"0","b13":"0"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"1","b13":"0"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"2","b13":"0"},{"g":"4","b":"1","g0":"2","g13":"0","b0":"0","b13":"0"}]},"2024-09":{"cls":[{"g":"0","b":"2","g0":"0","g13":"0","b0":"0","b13":"0"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"2","b13":"0"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"2","b13":"0"},{"g":"4","b":"1","g0":"2","g13":"0","b0":"0","b13":"0"}]},"2024-10":{"cls":[{"g":"0","b":"2","g0":"0","g13":"0","b0":"0","b13":"2"},{"g":"3","b":"4","g0":"1","g13":"2","b0":"2","b13":"2"},{"g":"3","b":"4","g0":"1","g13":"2","b0":"2","b13":"2"},{"g":"4","b":"1","g0":"2","g13":"2","b0":"0","b13":"1"}]},"2024-11":{"cls":[{"g":"0","b":"2","g0":"0","g13":"0","b0":"0","b13":"0"},{"g":"3","b":"4","g0":"1","g13":"2","b0":"1","b13":"3"},{"g":"3","b":"4","g0":"1","g13":"2","b0":"1","b13":"3"},{"g":"4","b":"1","g0":"2","g13":"2","b0":"0","b13":"1"}]},"2024-12":{"cls":[{"g":"0","b":"2","g0":"0","g13":"0","b0":"0","b13":"0"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"1","b13":"0"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"1","b13":"0"},{"g":"4","b":"1","g0":"2","g13":"0","b0":"0","b13":"0"}]},"2025-01":{"cls":[{"g":"0","b":"2","g0":"0","g13":"0","b0":"1","b13":"0"},{"g":"0","b":"2","g0":"0","g13":"0","b0":"1","b13":"0"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"1","b13":"0"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"2","b13":"0"}]},"2025-02":{"cls":[{"g":"0","b":"2","g0":"0","g13":"0","b0":"1","b13":"0"},{"g":"0","b":"2","g0":"0","g13":"0","b0":"0","b13":"0"},{"g":"3","b":"4","g0":"1","g13":"0","b0":"1","b13":"0"},{"g":"3","b":"4","g0":"2","g13":"0","b0":"2","b13":"0"}]},"2025-03":{"cls":[{"g":"0","b":"2","g0":"0","g13":"0","b0":"1","b13":"0"},{"g":"1","b":"2","g0":"1","g13":"0","b0":"0","b13":"0"},{"g":"4","b":"4","g0":"2","g13":"0","b0":"1","b13":"0"},{"g":"4","b":"4","g0":"2","g13":"0","b0":"2","b13":"0"}]},"2025-04":{"cls":[{"g":"0","b":"2","g0":"0","g13":"0","b0":"2","b13":"0"},{"g":"1","b":"2","g0":"1","g13":"0","b0":"0","b13":"0"},{"g":"4","b":"4","g0":"2","g13":"0","b0":"1","b13":"0"},{"g":"4","b":"4","g0":"2","g13":"0","b0":"1","b13":"0"}]},"2025-05":{"cls":[{"g":"0","b":"2","g0":"","g13":"","b0":"","b13":""},{"g":"1","b":"2","g0":"","g13":"","b0":"","b13":""},{"g":"4","b":"4","g0":"","g13":"","b0":"","b13":""},{"g":"4","b":"4","g0":"","g13":"","b0":"","b13":""}],"mode":"nil"},"2025-06":{"cls":[{"g":"0","b":"2","g0":"","g13":"","b0":"","b13":""},{"g":"1","b":"2","g0":"","g13":"","b0":"","b13":""},{"g":"4","b":"4","g0":"","g13":"","b0":"","b13":""},{"g":"4","b":"4","g0":"","g13":"","b0":"","b13":""}],"mode":"nil"},"2025-07":{"cls":[{"g":"0","b":"2","g0":"0","g13":"0","b0":"0","b13":"1"},{"g":"1","b":"2","g0":"1","g13":"0","b0":"0","b13":"0"},{"g":"4","b":"4","g0":"2","g13":"0","b0":"1","b13":"0"},{"g":"4","b":"4","g0":"2","g13":"0","b0":"1","b13":"0"}]},"2025-08":{"cls":[{"g":"0","b":"2","g0":"0","g13":"0","b0":"1","b13":"0"},{"g":"1","b":"2","g0":"1","g13":"0","b0":"0","b13":"0"},{"g":"4","b":"4","g0":"2","g13":"0","b0":"1","b13":"0"},{"g":"4","b":"4","g0":"2","g13":"0","b0":"2","b13":"0"}]},"2025-09":{"cls":[{"g":"0","b":"2","g0":"0","g13":"0","b0":"2","b13":"0"},{"g":"1","b":"2","g0":"1","g13":"0","b0":"0","b13":"0"},{"g":"4","b":"4","g0":"2","g13":"0","b0":"1","b13":"0"},{"g":"4","b":"4","g0":"2","g13":"0","b0":"2","b13":"0"}]},"2025-10":{"cls":[{"g":"0","b":"2","g0":"","g13":"","b0":"","b13":""},{"g":"1","b":"2","g0":"","g13":"","b0":"","b13":""},{"g":"4","b":"4","g0":"","g13":"","b0":"","b13":""},{"g":"4","b":"4","g0":"","g13":"","b0":"","b13":""}],"mode":"nil"},"2025-11":{"cls":[{"g":"0","b":"2","g0":"0","g13":"0","b0":"2","b13":"0"},{"g":"1","b":"2","g0":"1","g13":"0","b0":"1","b13":"0"},{"g":"4","b":"4","g0":"2","g13":"0","b0":"2","b13":"0"},{"g":"4","b":"4","g0":"2","g13":"0","b0":"2","b13":"0"}]},"2025-12":{"cls":[{"g":"0","b":"2","g0":"0","g13":"0","b0":"2","b13":"0"},{"g":"1","b":"2","g0":"1","g13":"0","b0":"0","b13":"0"},{"g":"4","b":"4","g0":"2","g13":"0","b0":"2","b13":"0"},{"g":"4","b":"4","g0":"2","g13":"0","b0":"1","b13":"0"}]},"2026-01":{"cls":[{"g":"1","b":"3","g0":"1","g13":"0","b0":"0","b13":"0"},{"g":"0","b":"2","g0":"0","g13":"0","b0":"2","b13":"0"},{"g":"1","b":"2","g0":"1","g13":"0","b0":"0","b13":"0"},{"g":"4","b":"3","g0":"2","g13":"0","b0":"1","b13":"0"}]},"2026-02":{"cls":[{"g":"1","b":"3","g0":"1","g13":"0","b0":"0","b13":"0"},{"g":"0","b":"2","g0":"0","g13":"0","b0":"2","b13":"0"},{"g":"1","b":"2","g0":"1","g13":"0","b0":"0","b13":"0"},{"g":"4","b":"3","g0":"2","g13":"0","b0":"1","b13":"0"}]},"2026-03":{"cls":[{"g":"1","b":"3","g0":"1","g13":"0","b0":"1","b13":"0"},{"g":"0","b":"2","g0":"0","g13":"0","b0":"2","b13":"0"},{"g":"1","b":"2","g0":"0","g13":"0","b0":"0","b13":"0"},{"g":"4","b":"3","g0":"2","g13":"0","b0":"1","b13":"0"}]},"2026-04":{"cls":[{"g":"1","b":"3","g0":"1","g13":"0","b0":"0","b13":"0"},{"g":"0","b":"2","g0":"0","g13":"0","b0":"2","b13":"0"},{"g":"1","b":"2","g0":"0","g13":"0","b0":"0","b13":"0"},{"g":"4","b":"3","g0":"2","g13":"0","b0":"1","b13":"0"}]},"2026-05":{"cls":[{"g":"1","b":"3","g0":"1","g13":"0","b0":"0","b13":"0"},{"g":"0","b":"2","g0":"0","g13":"0","b0":"2","b13":"0"},{"g":"1","b":"2","g0":"0","g13":"0","b0":"0","b13":"0"},{"g":"4","b":"3","g0":"2","g13":"0","b0":"1","b13":"0"}]},"2026-06":{"cls":[{"g":"1","b":"3","g0":"1","g13":"0","b0":"1","b13":"0"},{"g":"0","b":"2","g0":"0","g13":"0","b0":"2","b13":"0"},{"g":"1","b":"2","g0":"0","g13":"0","b0":"1","b13":"0"},{"g":"4","b":"3","g0":"2","g13":"0","b0":"1","b13":"0"}]},"2026-07":{"cls":[{"g":"1","b":"3","g0":"1","g13":"0","b0":"0","b13":"0"},{"g":"0","b":"2","g0":"0","g13":"0","b0":"2","b13":"0"},{"g":"1","b":"2","g0":"0","g13":"0","b0":"0","b13":"0"},{"g":"4","b":"3","g0":"2","g13":"0","b0":"1","b13":"0"}]},"2026-08":{"cls":[{"g":"1","b":"3","g0":"1","g13":"0","b0":"0","b13":"0"},{"g":"0","b":"2","g0":"0","g13":"0","b0":"2","b13":"0"},{"g":"1","b":"2","g0":"0","g13":"0","b0":"0","b13":"0"},{"g":"4","b":"3","g0":"2","g13":"0","b0":"1","b13":"0"}]},"2026-09":{"cls":[{"g":"1","b":"3","g0":"1","g13":"0","b0":"1","b13":"0"},{"g":"0","b":"2","g0":"0","g13":"0","b0":"2","b13":"0"},{"g":"1","b":"2","g0":"0","g13":"0","b0":"0","b13":"0"},{"g":"4","b":"2","g0":"2","g13":"0","b0":"0","b13":"0"}]},"2026-10":{"cls":[{"g":"1","b":"3","g0":"1","g13":"0","b0":"1","b13":"0"},{"g":"0","b":"2","g0":"0","g13":"0","b0":"2","b13":"0"},{"g":"1","b":"2","g0":"0","g13":"0","b0":"0","b13":"0"},{"g":"4","b":"2","g0":"2","g13":"0","b0":"0","b13":"0"}]}};
+// "Maximum attendance in the reporting month" from the IFA booklet docx (Class I–IV)
+const SEED_MAX={"2023-04":["5","5","3","4"],"2023-06":["5","5","3","4"],"2023-07":["5","5","3","4"],"2023-08":["5","5","3","4"],"2023-09":["5","5","3","4"],"2023-10":["5","5","3","4"],"2023-11":["5","5","3","4"],"2023-12":["5","5","3","4"],"2024-01":["2","5","5","3"],"2024-02":["2","5","5","3"],"2024-03":["2","5","5","3"],"2024-04":["2","5","5","3"],"2024-06":["2","5","5","3"],"2024-07":["1","5","4","3"],"2024-08":["2","5","4","3"]};
+const DEFAULT_ENROLL=[{g:"0",b:"2"},{g:"0",b:"2"},{g:"3",b:"4"},{g:"3",b:"4"}];
+
+/* ---------- storage ---------- */
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(KEY)); if(s&&typeof s==="object") return s;}catch(e){}
+  return null;
+}
+let state=load()||{};
+state.settings=Object.assign({},DEFAULT_SETTINGS,state.settings||{});
+// "" = never set -> use the docx images; "none" = removed by the user
+// earlier versions filled in a signature/stamp automatically: clear those once, keep only the space
+if(!state.sigCleared){ state.settings.sigImg=""; state.settings.stampImg=""; state.sigCleared=1; }
+state.fwd=state.fwd||{}; state.ifa=state.ifa||{};
+// one-time import of IFA data from the IFA booklet docx (Apr 2023 – Oct 2026)
+if(!state.seededIfa){ for(const k in SEED_IFA){ if(!state.ifa[k]) state.ifa[k]=JSON.parse(JSON.stringify(SEED_IFA[k])); } state.seededIfa=1; }
+if(!state.seededMax){ for(const k in SEED_MAX){ const d=state.ifa[k]; if(d&&d.cls) d.cls.forEach((c,i)=>{ if(!c.mx) c.mx=SEED_MAX[k][i]; }); } state.seededMax=1; }
+// v2 rule: ≥4 tablet is typed in, 0 tablet = enrolled − ≥4 (− 1-3), 1-3 is 0.
+// Convert records saved the old way (0 tablet typed in) so every number stays the same.
+for(const k in state.ifa){ const d=state.ifa[k]; if(!d||!d.cls) continue;
+  d.cls.forEach(c=>{ if(!("g0" in c)&&!("b0" in c)) return;
+    const typed=["g0","g13","b0","b13"].some(f=>c[f]!==""&&c[f]!=null);
+    const N=v=>(v===""||v==null||isNaN(+v))?0:+v;
+    c.g4=typed? String(N(c.g)-N(c.g0)-N(c.g13)):""; c.b4=typed? String(N(c.b)-N(c.b0)-N(c.b13)):"";
+    c.g13=typed&&N(c.g13)?String(N(c.g13)):""; c.b13=typed&&N(c.b13)?String(N(c.b13)):"";
+    delete c.g0; delete c.b0; }); }
+state.ui=state.ui||{};
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(state)); return true;}
+  catch(e){alert("Could not save in this browser (storage full or blocked). Use Backup to keep a copy."); return false;}
+}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const key=(y,m)=>y+"-"+String(m+1).padStart(2,"0");
+function flash(el,msg){el.textContent=msg;clearTimeout(el._t);el._t=setTimeout(()=>el.textContent="",1800);}
+
+/* ---------- default selection: previous month ---------- */
+const now=new Date();
+let prev=new Date(now.getFullYear(),now.getMonth()-1,1);
+const sel={
+  fwd:{y:state.ui.fwdY??prev.getFullYear(), m:state.ui.fwdM??prev.getMonth()},
+  ifa:{y:state.ui.ifaY??prev.getFullYear(), m:state.ui.ifaM??prev.getMonth()}
+};
+function yearOptions(selectEl,cur){
+  const ys=new Set();
+  for(let y=now.getFullYear()-3;y<=now.getFullYear()+2;y++) ys.add(y);
+  [...Object.keys(state.fwd),...Object.keys(state.ifa)].forEach(k=>ys.add(+k.slice(0,4)));
+  ys.add(cur);
+  selectEl.innerHTML=[...ys].sort().map(y=>`<option ${y===cur?"selected":""}>${y}</option>`).join("");
+}
+function monthButtons(container,which,hasFn){
+  const s=sel[which];
+  container.innerHTML=SHORT.map((n,i)=>`<button data-m="${i}" class="${i===s.m?"sel":""} ${hasFn(key(s.y,i))?"has":""}">${n}</button>`).join("");
+}
+
+/* ---------- tabs ---------- */
+function showTab(t){
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));
+  document.querySelectorAll(".tab").forEach(s=>s.classList.toggle("active",s.id==="tab-"+t));
+  state.ui.tab=t; save();
+  if(t==="ifa") renderIfa();
+}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)showTab(b.dataset.tab);});
+document.querySelectorAll("[data-print]").forEach(b=>b.addEventListener("click",()=>window.print()));
+
+/* ================= FORWARDING ================= */
+function fmtDate(iso){ if(!iso) return ""; const [y,m,d]=iso.split("-"); return `${d}/${m}/${y}`; }
+function fill(t,y,m){return String(t).replace(/\{MONTH\}/g,MONTHS[m]).replace(/\{YEAR\}/g,y);}
+function renderFwdControls(){
+  yearOptions($("fwdYear"),sel.fwd.y);
+  monthButtons($("fwdMonths"),"fwd",k=>!!state.fwd[k]);
+  const d=state.fwd[key(sel.fwd.y,sel.fwd.m)]||{};
+  $("fwdRef").value=d.ref||""; $("fwdDate").value=d.date||"";
+  $("fwdEditTitle").textContent=`Letter details — ${MONTHS[sel.fwd.m]} ${sel.fwd.y}`;
+  const s=state.settings;
+  $("sName").value=s.name;$("sAddr").value=s.addr;$("sLine2").value=s.line2;$("sTo").value=s.to;
+  $("sSub").value=s.sub;$("sBody").value=s.body;$("sEncl").value=s.encl;$("sSign").value=s.sign;
+}
+function renderFwd(){
+  const {y,m}=sel.fwd, s=state.settings, d=state.fwd[key(y,m)]||{};
+  const dots="……………………..";
+  const paras=fill(s.body,y,m).split(/\n\s*\n/).map(p=>`<p>${esc(p.trim())}</p>`).join("");
+  const toLines=s.to.split("\n").filter(Boolean).map(l=>`<p>${esc(l)}</p>`).join("");
+  const sign=s.sign.split("\n").map(esc).join("<br>");
+  $("fwdPreview").innerHTML=`
+  <div class="paper"><div class="letter">
+    <div class="lh"><div class="nm">${esc(s.name)}</div><div class="ad">${esc(s.addr).replace(/ {2,}/g,m=>"&nbsp;".repeat(m.length))}</div><div class="ad">${esc(s.line2).replace(/ {2,}/g,m=>"&nbsp;".repeat(m.length))}</div></div>
+    <div class="refdate"><span>Ref No.- ${d.ref?esc(d.ref):dots}</span><span>Date- ${d.date?fmtDate(d.date):"………………….……"}</span></div>
+    <div class="to"><p>To,</p><div style="height:6px"></div>${toLines}</div>
+    <div class="sub">${esc(fill(s.sub,y,m))}</div>
+    <p><b>Sir,</b></p>
+    <div class="body">${paras}</div>
+    <p><b>Enclosure:</b> ${esc(s.encl)}</p>
+    <div class="sig">
+      <div>Yours faithfully,</div>
+      <div class="sigimg">${s.sigImg&&s.sigImg!=="none"?`<img src="${s.sigImg}" alt="">`:""}</div>
+      <div class="line">${sign}</div>
+      <div class="stamp">${s.stampImg&&s.stampImg!=="none"?`<img src="${s.stampImg}" alt="">`:""}</div>
+    </div>
+  </div></div>`;
+}
+function saveFwd(){
+  const k=key(sel.fwd.y,sel.fwd.m);
+  const ref=$("fwdRef").value.trim(), date=$("fwdDate").value;
+  state.fwd[k]={ref,date,saved:true};
+  save(); flash($("fwdSaved"),"✓ Saved "+MONTHS[sel.fwd.m]+" "+sel.fwd.y);
+  monthButtons($("fwdMonths"),"fwd",k=>!!state.fwd[k]); renderFwd();
+}
+$("fwdRef").addEventListener("input",saveFwd);
+$("fwdDate").addEventListener("change",saveFwd);
+$("fwdYear").addEventListener("change",e=>{sel.fwd.y=+e.target.value;state.ui.fwdY=sel.fwd.y;save();renderFwdControls();renderFwd();});
+$("fwdMonths").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sel.fwd.m=+b.dataset.m;state.ui.fwdM=sel.fwd.m;save();renderFwdControls();renderFwd();});
+[["sName","name"],["sAddr","addr"],["sLine2","line2"],["sTo","to"],["sSub","sub"],["sBody","body"],["sEncl","encl"],["sSign","sign"]].forEach(([id,f])=>{
+  $(id).addEventListener("input",e=>{state.settings[f]=e.target.value;save();renderFwd();});
+});
+function imgInput(id,field){
+  $(id).addEventListener("change",e=>{
+    const f=e.target.files[0]; if(!f) return;
+    const r=new FileReader();
+    r.onload=()=>{ // downscale to keep storage small
+      const img=new Image(); img.onload=()=>{
+        const c=document.createElement("canvas"); const sc=Math.min(1,400/img.width);
+        c.width=img.width*sc; c.height=img.height*sc; c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+        state.settings[field]=c.toDataURL("image/png"); save(); renderFwd();
+      }; img.src=r.result;
+    }; r.readAsDataURL(f);
+  });
+}
+imgInput("sSigImg","sigImg"); imgInput("sStampImg","stampImg");
+$("rmSig").onclick=()=>{state.settings.sigImg="none";$("sSigImg").value="";save();renderFwd();};
+$("rmStamp").onclick=()=>{state.settings.stampImg="none";$("sStampImg").value="";save();renderFwd();};
+
+/* ================= IFA ================= */
+const n=v=>(v===""||v==null||isNaN(+v))?null:+v;
+const pad=v=>v==null?"":String(v).padStart(2,"0");
+function hasEnroll(d){return d&&d.cls&&d.cls.some(c=>c.g!==""||c.b!=="");}
+function hasTabs(c){return ["g4","b4"].some(f=>c[f]!==""&&c[f]!=null);}
+function hasIfa(k){const d=state.ifa[k];return !!(d&&(d.mode||(d.cls&&d.cls.some(hasTabs))));}
+const modeOf=k=>(state.ifa[k]&&state.ifa[k].mode)||"";
+// enrolment for a month: its own, else latest earlier month that has one, else default
+function enrollFor(k){
+  if(hasEnroll(state.ifa[k])) return state.ifa[k].cls.map(c=>({g:c.g,b:c.b}));
+  const earlier=Object.keys(state.ifa).filter(x=>x<k&&hasEnroll(state.ifa[x])).sort();
+  if(earlier.length) return state.ifa[earlier.at(-1)].cls.map(c=>({g:c.g,b:c.b}));
+  return DEFAULT_ENROLL.map(c=>({...c}));
+}
+function monthData(k){
+  const e=enrollFor(k), d=state.ifa[k];
+  return CLASSES.map((_,i)=>{
+    const c=(d&&d.cls&&d.cls[i])||{};
+    return {g:e[i].g,b:e[i].b,g4:c.g4??"",b4:c.b4??"",g13:c.g13??"",b13:c.b13??"",mx:c.mx??""};
+  });
+}
+function calc(c){
+  const g=n(c.g)||0,b=n(c.b)||0, entered=hasTabs(c);
+  // ≥4 is typed in; 1-3 is always 0 (old booklet months may keep their recorded 1-3);
+  // 0 tablet = enrolled − ≥4 − 1-3
+  const g4=n(c.g4)||0, b4=n(c.b4)||0, g13=n(c.g13)||0, b13=n(c.b13)||0;
+  return {g,b,entered,
+    g4:entered?g4:null, b4:entered?b4:null, g13:entered?g13:null, b13:entered?b13:null,
+    g0:entered? g-g4-g13:null,
+    b0:entered? b-b4-b13:null};
+}
+function renderIfaControls(){
+  yearOptions($("ifaYear"),sel.ifa.y);
+  monthButtons($("ifaMonths"),"ifa",hasIfa);
+  $("ifaEditTitle").textContent=`Data — ${MONTHS[sel.ifa.m]} ${sel.ifa.y}`;
+  const rows=monthData(key(sel.ifa.y,sel.ifa.m));
+  const inp=(i,f,v)=>`<td><input inputmode="numeric" data-i="${i}" data-f="${f}" value="${esc(v)}"></td>`;
+  $("ifaEntry").innerHTML=rows.map((c,i)=>{
+    const r=calc(c);
+    return `<tr><td class="cls">${CLASSES[i].replace("Class ","")}</td>${inp(i,"g",c.g)}${inp(i,"b",c.b)}${inp(i,"mx",c.mx)}
+      <td class="calc ${r.g0<0?"neg":""}" id="g0-${i}">${r.g0??"–"}</td><td class="fixed">${n(c.g13)||0}</td>${inp(i,"g4",c.g4)}
+      <td class="calc ${r.b0<0?"neg":""}" id="b0-${i}">${r.b0??"–"}</td><td class="fixed">${n(c.b13)||0}</td>${inp(i,"b4",c.b4)}</tr>`;
+  }).join("");
+  $("ifaMode").value=modeOf(key(sel.ifa.y,sel.ifa.m));
+}
+$("ifaEntry").addEventListener("input",e=>{
+  const t=e.target; if(!t.dataset.f) return;
+  t.value=t.value.replace(/[^0-9]/g,"");
+  const k=key(sel.ifa.y,sel.ifa.m);
+  const rows=monthData(k);
+  // collect all inputs of the month (so inherited enrolment gets stored with it)
+  $("ifaEntry").querySelectorAll("input").forEach(x=>{rows[+x.dataset.i][x.dataset.f]=x.value;});
+  state.ifa[k]={...(state.ifa[k]||{}),cls:rows};
+  save(); flash($("ifaSaved"),"✓ Saved "+MONTHS[sel.ifa.m]+" "+sel.ifa.y);
+  rows.forEach((c,i)=>{const r=calc(c);
+    $("g0-"+i).textContent=r.g0??"–";$("g0-"+i).classList.toggle("neg",r.g0<0);
+    $("b0-"+i).textContent=r.b0??"–";$("b0-"+i).classList.toggle("neg",r.b0<0);});
+  monthButtons($("ifaMonths"),"ifa",hasIfa);
+  renderIfa();
+});
+$("ifaYear").addEventListener("change",e=>{sel.ifa.y=+e.target.value;state.ui.ifaY=sel.ifa.y;save();renderIfaControls();renderIfa();});
+$("ifaMonths").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sel.ifa.m=+b.dataset.m;state.ui.ifaM=sel.ifa.m;save();renderIfaControls();renderIfa();});
+$("ifaMode").addEventListener("change",e=>{
+  const k=key(sel.ifa.y,sel.ifa.m), v=e.target.value;
+  const d=state.ifa[k]||{cls:monthData(k)};
+  if(v) d.mode=v; else delete d.mode;
+  state.ifa[k]=d; save(); flash($("ifaSaved"),"✓ Saved "+MONTHS[sel.ifa.m]+" "+sel.ifa.y);
+  monthButtons($("ifaMonths"),"ifa",hasIfa); renderIfa();
+});
+/* ---------- PDF download (one file per page, like the original PDFs) ---------- */
+function printOnly(papers){
+  const all=[...document.querySelectorAll(".tab.active .paper")];
+  all.forEach(p=>{if(!papers.includes(p))p.classList.add("skip");});
+  const done=()=>{all.forEach(p=>p.classList.remove("skip"));window.removeEventListener("afterprint",done);};
+  window.addEventListener("afterprint",done); window.print(); setTimeout(done,1500);
+}
+function downloadPdf(papers,filename,btn){
+  if(typeof window.html2pdf!=="function"){ // library not loaded (offline): fall back to printing only these pages
+    alert("PDF tool could not load (no internet?). The print window will open — choose \"Save as PDF\".");
+    printOnly(papers); return;
+  }
+  const box=document.createElement("div");
+  papers.forEach((p,i)=>{const c=p.cloneNode(true);
+    Object.assign(c.style,{boxShadow:"none",margin:"0",width:"210mm",height:"296.5mm",minHeight:"0",overflow:"hidden"});
+    if(i) c.classList.add("pdf-break"); box.appendChild(c);});
+  const old=btn&&btn.textContent; if(btn){btn.disabled=true;btn.textContent="Making PDF…";}
+  html2pdf().set({margin:0,filename,image:{type:"jpeg",quality:0.98},
+      html2canvas:{scale:2.5,useCORS:true,backgroundColor:"#ffffff",scrollX:0,scrollY:0},
+      jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},
+      pagebreak:{mode:["css"],before:".pdf-break"}})
+    .from(box).save()
+    .catch(()=>alert("Could not make the PDF. Use Print → Save as PDF instead."))
+    .finally(()=>{if(btn){btn.disabled=false;btn.textContent=old;}});
+}
+$("ifaPreview").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  const paper=$("ifaPreview").querySelector(".paper");
+  if("ifadl" in b.dataset) downloadPdf([paper],ifaFile(),b);
+  else if("ifaprint" in b.dataset) window.print();
+});
+$("ifaDlMonth").onclick=e=>downloadPdf([$("ifaPreview").querySelector(".paper")],ifaFile(),e.currentTarget);
+$("fwdDl").onclick=e=>downloadPdf([$("fwdPreview").querySelector(".paper")],`MDM_UC_Forwarding_${MONTHS[sel.fwd.m]}_${sel.fwd.y}.pdf`,e.currentTarget);
+$("ifaClear").onclick=()=>{
+  const k=key(sel.ifa.y,sel.ifa.m);
+  if(!state.ifa[k]||!confirm(`Clear IFA data of ${MONTHS[sel.ifa.m]} ${sel.ifa.y}?`)) return;
+  delete state.ifa[k]; save(); renderIfaControls(); renderIfa();
+};
+$("ifaCopyEnroll").onclick=()=>{
+  const {y,m}=sel.ifa, src=enrollFor(key(y,m));
+  if(!confirm(`Copy this enrolment to ${MONTHS[m]}–December ${y}? (Tablet numbers stay as they are.)`)) return;
+  for(let i=m;i<12;i++){
+    const k=key(y,i), rows=monthData(k);
+    rows.forEach((c,j)=>{c.g=src[j].g;c.b=src[j].b;});
+    state.ifa[k]={...(state.ifa[k]||{}),cls:rows};
+  }
+  save(); renderIfaControls(); renderIfa(); flash($("ifaSaved"),"✓ Enrolment copied");
+};
+// one month per A4 page, like the IFA booklet docx; only the selected month is shown / printed / downloaded
+function ifaPage(y,m){
+  const k=key(y,m), md=modeOf(k);
+  const rows=monthData(k).map((c,i)=>Object.assign(calc(c),{mx:c.mx}));
+  const T={g0:0,g13:0,g4:0,b0:0,b13:0,b4:0}, any=rows.some(r=>r.entered);
+  rows.forEach(r=>{if(r.entered){for(const f in T)T[f]+=(r[f]||0);}});
+  const cells=v=>v.map((x,j)=>`<td class="v${j===2?" gb":""}">${x==null?"":pad(x)}</td>`).join("");
+  const six=(a,b,c,d,e,f)=>cells([a,b,c,d,e,f]), blank=cells([null,null,null,null,null,null]), zero=cells([0,0,0,0,0,0]);
+  const mxs=v=>v?`...${pad(+v)}.....`:"............";
+  const lab=(name,g,b,tot,mx)=>`<td class="lb">${name}<br>Girls …${g}…<br>Boys …${b}…<br>Total no. of student enrolled……${tot}……….<br>Maximum attendance&nbsp; in the reporting month ${mx}</td>`;
+  const vac=md==="vac";
+  let body=rows.map((r,i)=>`<tr class="cr">${lab(CLASSES[i],pad(r.g),pad(r.b),pad(r.g+r.b),mxs(r.mx))}
+      ${vac?(i===0?`<td class="vac" colspan="6" rowspan="6">V A C A T I O N</td>`:""):md==="nil"?zero:r.entered?six(r.g0,r.g13,r.g4,r.b0,r.b13,r.b4):blank}</tr>`).join("");
+  body+=`<tr class="cr">${lab("Class V","……","……","……………","............")}${vac?"":(md==="nil"||any)?zero:blank}</tr>`;
+  const s=state.settings, sig=s.sigImg&&s.sigImg!=="none"?`<img src="${s.sigImg}" alt="">`:"", st=s.stampImg&&s.stampImg!=="none"?`<img src="${s.stampImg}" alt="">`:"";
+  return `<div class="ifa1">
+    <div class="t">Monthly Compliance Report of&nbsp; IFA Supplementation under Junior Weekly Iron Folic Acid Supplementation Programme</div>
+    <div class="sch">Name of the school: ${esc(schoolTitle())}</div>
+    <div class="rep">Report for the month of <span class="u">${MONTHS[m]}</span> year <span class="u">${y}</span></div>
+    <table>
+      <colgroup><col style="width:29.1%"><col style="width:12.9%"><col style="width:11.3%"><col style="width:11.7%"><col style="width:9.9%"><col style="width:12.3%"><col style="width:12.8%"></colgroup>
+      <tr class="h1"><th rowspan="3" class="lb">Total no. of student enrolled in each class</th><th colspan="3" class="c gb">Girls</th><th colspan="3" class="c">Boys</th></tr>
+      <tr class="h2"><th colspan="3" class="gb">No. of tablets consumed in a month</th><th colspan="3">No. of tablets consumed in a month</th></tr>
+      <tr class="h3"><th>0&nbsp; tablet</th><th>1-3 tablet</th><th class="gb">≥ 4 tablet</th><th>0&nbsp; tablet</th><th>1-3 tablet</th><th>≥ 4 tablet</th></tr>
+      ${body}
+      <tr class="tr"><td class="lb">Total</td>${vac?"":md==="nil"?zero:any?six(T.g0,T.g13,T.g4,T.b0,T.b13,T.b4):blank}</tr>
+    </table>
+    <div class="note">This will a perforated booklet of 100 pages. One part to be kept with school and the other part to be submitted to the SI for Block level compilation.</div>
+    <div class="sig"><div class="sg">${sig}</div><div class="st">${st}</div></div>
+  </div>`;
+}
+// "DESHBANDHU PRATHAMIK VIDYALAYA" -> "Deshbandhu Prathamik Vidyalaya"
+const schoolTitle=()=>String(state.settings.name||"").toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+function renderIfa(){
+  const {y,m}=sel.ifa;
+  $("ifaPreview").innerHTML=`<div class="pagebar noprint"><span>${MONTHS[m]} ${y}</span>
+      <span><button class="btn" data-ifaprint>🖨 Print</button> <button class="btn primary" data-ifadl>⬇ Download PDF</button></span></div>
+    <div class="paper">${ifaPage(y,m)}</div>`;
+}
+const ifaFile=()=>`IFA_Report_${MONTHS[sel.ifa.m]}_${sel.ifa.y}.pdf`;
+
+/* ================= backup ================= */
+$("btnExport").onclick=()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="MID-backup-"+new Date().toISOString().slice(0,10)+".json"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$("btnImport").onclick=()=>$("importFile").click();
+$("importFile").onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  f.text().then(t=>{
+    const d=JSON.parse(t);
+    if(!d||typeof d!=="object"||!("fwd" in d||"ifa" in d)) throw new Error("bad");
+    if(!confirm("Replace current data with this backup?")) return;
+    state=d; state.settings=Object.assign({},DEFAULT_SETTINGS,d.settings||{});
+    state.fwd=d.fwd||{}; state.ifa=d.ifa||{}; state.ui=d.ui||{};
+    save(); location.reload();
+  }).catch(()=>alert("That file is not a valid MID backup."));
+  e.target.value="";
+};
+
+/* ---------- init ---------- */
+renderFwdControls(); renderFwd(); renderIfaControls(); renderIfa();
+showTab(state.ui.tab||"fwd");
+})();
+</script>
+</body>
+</html>
