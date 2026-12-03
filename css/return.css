@@ -1,0 +1,73 @@
+/* ---------- Monthly Return: 2 x A3 landscape, like monthly_return.docx ---------- */
+#tab-ret.tab.active{grid-template-columns:430px 1fr}
+@media (max-width:900px){#tab-ret.tab.active{grid-template-columns:1fr}}
+#tab-ret .panel{max-height:calc(100vh - 24px);overflow:auto}
+.rf fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 10px 10px;margin:10px 0 0}
+.rf legend{font-weight:600;font-size:13px;padding:0 4px}
+.rf .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.rf .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 8px}
+.rf .out{font-weight:600;color:var(--accent);padding:7px 0}
+.rf .out.big{font-size:15px}
+.rf details{margin-top:8px;border-top:0;padding-top:0}
+.rf details.t{border:1px solid var(--line);border-radius:10px;padding:6px 10px 10px;margin-top:10px}
+.rf details.t>summary{font-size:14px}
+.rf summary .nt{float:right;color:var(--accent);font-weight:600}
+.rf table.st{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px}
+.rf table.st th,.rf table.st td{border:1px solid var(--line);padding:2px;text-align:center}
+.rf table.st th{background:#f9fafb;font-weight:600;font-size:11px}
+.rf table.st input{padding:3px;text-align:center;border-radius:5px;min-width:0}
+.rf table.st td.cl{font-weight:600;white-space:nowrap;font-family:"Noto Sans Bengali",sans-serif}
+.pagebar.wide{width:auto;max-width:none}
+.zoomwrap{zoom:var(--rz,.6);width:420mm;margin:0 auto 16px}
+.paper.a3{width:420mm;min-height:297mm;margin:0}
+/* Fonts as in monthly_return.docx: SolaimanLipi (Bangla) + Aparajita (English values).
+   "MID Bangla"/"MID Latin" use the installed (or uploaded) font with size-adjust 133%, so a CSS size of
+   12pt prints at the docx size 16pt. Without those fonts, Noto/Tinos fallbacks render at the CSS size, which matches visually. */
+@font-face{font-family:"MID Bangla";src:local("SolaimanLipi"),local("SolaimanLipi Normal");size-adjust:133.3%}
+@font-face{font-family:"MID Latin";src:local("Aparajita"),local("Aparajita Regular");size-adjust:133.3%}
+@font-face{font-family:"MID Latin";font-weight:700;src:local("Aparajita Bold"),local("Aparajita");size-adjust:133.3%}
+.ret{--bn:"MID Bangla","Noto Serif Bengali","Vrinda",serif;--bnb:"MID Bangla","Noto Sans Bengali","Vrinda",sans-serif;--en:Tinos,"Times New Roman",serif;--ap:"MID Latin",Tinos,"Times New Roman",serif;
+  height:297mm;padding:6mm 5mm 5mm;display:flex;flex-direction:column;font-family:var(--bn);font-size:10.5pt;color:#000;line-height:1.25}
+.ret .en{font-family:var(--ap)}
+.ret b,.ret .b{font-family:var(--bnb);font-weight:700}
+.ret .dots{font-family:var(--en);letter-spacing:.5px}
+.ret .ttl{font-family:var(--bnb);font-weight:700;font-size:27pt;line-height:1.15}
+.ret .l{display:flex;align-items:baseline;justify-content:space-between;gap:4mm;font-size:12.5pt;margin:1.5mm 0;white-space:nowrap}
+.ret .l .v{font-family:var(--bn);font-size:10.5pt}
+.ret .l b{font-size:13pt}
+.ret .tick{position:relative}
+.ret .tick::before{content:"✓";position:absolute;left:35%;top:-.95em;font-size:12pt;font-family:var(--en)}
+.ret .part{font-family:var(--bn);font-size:19pt;text-align:center}
+.ret table{border-collapse:collapse;table-layout:fixed}
+.ret td,.ret th{border:.7pt solid #000;padding:0 1.2mm;font-weight:400;vertical-align:middle}
+.ret td.c,.ret th.c{text-align:center}
+.ret td.n{font-family:var(--ap);text-align:center;font-size:12pt}
+/* page 1 table */
+.ret table.tt{width:100%;font-size:12pt}
+.ret table.tt tr{height:6.95mm}
+.ret table.tt td.lab{white-space:nowrap}
+.ret table.tt td.in{padding-left:7mm;font-size:10.5pt}
+.ret table.tt td.in2{padding-left:12mm;font-size:10.5pt}
+.ret table.tt th.sm{font-size:10.5pt;font-weight:400;padding:0}
+.ret table.tt .fx{font-family:var(--ap);font-weight:700;font-size:10.5pt}
+.ret .sigs{display:flex;justify-content:space-around;align-items:flex-end;flex:1;padding:0 2mm 1mm}
+.ret .sigs div{font-family:var(--bnb);font-weight:700;font-size:10.5pt;text-align:center}
+/* page 2 */
+.ret .ctr{text-align:center}
+.ret table.kh{margin:3mm auto 0;width:230mm;font-size:10.5pt}
+.ret table.kh td{height:7.5mm;text-align:center}
+.ret table.kh tr.dash td{height:17mm;font-size:22pt;font-weight:700;font-family:var(--en)}
+.ret .p2sig{display:grid;grid-template-columns:1fr 1fr 1fr;width:330mm;margin:0 auto;align-items:end;font-size:12pt}
+.ret .p2sig .b{font-size:10.5pt}
+.ret .sp{height:24mm}
+.ret table.stt{width:100%;font-size:12pt;position:relative}
+.ret table.stt th{font-family:var(--bnb);font-weight:700}
+.ret table.stt th.s{font-family:var(--bn);font-weight:400}
+.ret table.stt td.cl{font-family:var(--bnb);font-weight:700;text-align:center}
+.ret table.stt tr.r td{height:9mm}
+/* class with no students (পঞ্চম): struck through with a double line */
+.ret table.stt tr.x td.e{position:relative}
+.ret table.stt tr.x td.e::before,.ret table.stt tr.x td.e::after{content:"";position:absolute;left:0;right:0;border-top:.7pt solid #000}
+.ret table.stt tr.x td.e::before{top:35%}.ret table.stt tr.x td.e::after{top:58%}
+.ret .stwrap{position:relative}
+.ret .stwrap .dg{position:absolute;height:0;border-top:1px solid #000;transform-origin:0 0;pointer-events:none}

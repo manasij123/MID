@@ -16,6 +16,28 @@ A single-page web app for preparing monthly school documents. Open `index.html` 
 
 Each page can be downloaded as a PDF (A4 for IFA and Forwarding, A3 for Return), or printed.
 
+## Files
+
+```
+index.html          page structure (tabs, forms)
+css/base.css        layout, controls, A4 paper
+css/forwarding.css  forwarding letter
+css/ifa.css         IFA booklet page
+css/return.css      Monthly Return (A3) and its fonts
+css/print.css       print / page sizes
+js/data.js          constants and IFA data from the booklet
+js/core.js          storage, helpers, month selection, tabs
+js/pdf.js           PDF download and print
+js/forwarding.js    Forwarding tab
+js/ifa.js           IFA tab
+js/return.js        Monthly Return tab
+js/fonts.js         SolaimanLipi / Aparajita upload
+js/backup.js        Backup / Restore
+js/main.js          start-up
+```
+
+Plain HTML, CSS and JavaScript with no build step: the app still opens by double-clicking `index.html`.
+
 ## Data
 
 Data is saved in the browser (localStorage). Use **Backup** to download a copy, and **Restore** to load it on another computer or browser.

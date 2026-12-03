@@ -1,0 +1,27 @@
+/* ---------- IFA: one month per A4 page, laid out like the IFA booklet docx ---------- */
+/* A4 with 1 cm margins -> 190 x 277 mm; every block has a fixed height so the page is filled evenly */
+.ifa1{padding:10mm;height:296mm;display:flex;flex-direction:column;font-family:Cambria,Caladea,"Noto Serif",Georgia,serif;font-size:10pt;line-height:1.25;color:#000}
+.ifa1 .t{height:12mm;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:11pt;line-height:1.2}
+.ifa1 .sch{height:9mm;display:flex;align-items:center;font-size:11pt}
+.ifa1 .rep{height:13mm;display:flex;align-items:center;font-size:11pt}
+.ifa1 .rep .u{min-width:38mm;border-bottom:.6pt solid #000;text-align:center;display:inline-block;margin:0 1mm}
+.ifa1 table{border-collapse:collapse;width:100%;table-layout:fixed;border:1.5pt solid #000}
+.ifa1 td,.ifa1 th{border:.5pt solid #000;padding:.6mm 1.6mm;font-weight:400;text-align:left;vertical-align:middle}
+.ifa1 th{font-weight:700}
+.ifa1 th.c{text-align:center}
+.ifa1 .h1{height:12mm}.ifa1 .h2{height:12mm}.ifa1 .h3{height:7mm}
+.ifa1 tr.h3 th{border-bottom:1.5pt solid #000}
+.ifa1 tr.cr{height:30mm}
+.ifa1 tr.cr td{border-bottom:1.5pt solid #000}
+.ifa1 tr.tr{height:10mm}
+.ifa1 tr.tr td{font-weight:700;border-top:1.5pt solid #000}
+.ifa1 .lb{border-right:1.5pt solid #000}      /* label column */
+.ifa1 .gb{border-right:1.5pt solid #000}      /* Girls | Boys split */
+.ifa1 td.v{font-size:11pt}
+.ifa1 td.vac{text-align:center;font-weight:700;font-size:20pt;letter-spacing:7pt}
+.ifa1 .note{height:12mm;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10pt;padding:0 6mm}
+.ifa1 .sig{flex:1;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;padding-right:4mm}
+.ifa1 .sig .sg{height:11mm;width:48mm;display:flex;justify-content:center;align-items:flex-end}
+.ifa1 .sig .sg img{max-height:11mm;max-width:46mm}
+.ifa1 .sig .st{width:48mm;height:15mm;display:flex;justify-content:center;margin-top:1mm}  /* space kept for the stamp */
+.ifa1 .sig .st img{height:15mm;max-width:48mm}
