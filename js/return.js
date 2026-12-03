@@ -165,14 +165,14 @@ function retPages(y,m){
   const hraRef=r.T[0]&&has(r.T[0].basic)?` (${Math.round(N(r.T[0].basic)*0.12)})`:"";
   const page1=`<div class="ret">
     <div style="display:flex;align-items:flex-end;justify-content:flex-end;gap:4mm">
-      <span class="ttl" style="margin-right:auto;margin-left:85mm">মুর্শিদাবাদ জেলা প্রাথমিক বিদ্যালয় সংসদ</span>
+      <span class="ttl" style="margin-right:auto;margin-left:58mm">মুর্শিদাবাদ জেলা প্রাথমিক বিদ্যালয় সংসদ</span>
       <span class="b" style="font-size:11pt;white-space:nowrap">বিদ্যালয়ের মাসিক বিবরণী<span class="dots">…</span><span class="v en" style="font-size:9pt;position:relative;top:-1.2mm">${d1}</span><span class="dots">……</span> তারিখ হতে<span class="dots">…</span><span class="v en" style="font-size:9pt;position:relative;top:-1.2mm">${d2}</span><span class="dots">……</span> তারিখ পর্যন্ত</span></div>
-    <div class="l"><span><b>মাসের মোট কার্য দিবস</b> ${fld(has(r.wd)?r.wd+" days":"",3,3)}</span><span><b>বিদ্যালয়ের নাম</b> ${fld(schoolTitle(),3,3)}</span><span><b>নং</b>${fld(sc.no,3,3)}</span><span><b>গ্রাম / শহর</b> ${fld(sc.village,3,3)}</span><span><b>ডাকঘর</b> ${fld(sc.po,3,3)}</span></div>
+    <div class="l"><span><b>মাসের মোট কার্য দিবস</b> ${fld(has(r.wd)?r.wd+" days":"",3,3)}</span><span><b>বিদ্যালয়ের নাম</b> ${fld(schoolTitle(),2,2)}</span><span><b>নং</b>${fld(sc.no,3,3)}</span><span><b>গ্রাম / শহর</b> ${fld(sc.village,3,3)}</span><span><b>ডাকঘর</b> ${fld(sc.po,3,3)}</span></div>
     <div class="l"><span><b>গ্রাম পঞ্চায়েত / পৌরসভা</b> ${fld(sc.gp,5,5)}</span><span><b>স্কুল কোড নং</b>${fld(sc.code,4,6)}</span><span><b>চক্রের নাম</b>${fld(sc.circle,4,4)}</span><span><b>পৌরসভা ও ওয়ার্ড নং</b> ${fld(sc.ward,4,4)}</span></div>
     <div class="l"><span><b>বিদ্যালয়ের জমির পরিমাণ</b> ${D("",10)} <span class="v">${v(sc.land)}</span> <span style="font-size:9pt">একর</span>${D("",10)}</span><span><b>বিদ্যালয়ের গৃহের অবস্থা : ${house}</b></span><span><b>ব্যবহার যোগ্য কক্ষের সংখ্যা</b> ${fld(sc.rooms,4,8)}</span></div>
     <div style="display:flex;align-items:baseline;margin:1mm 0 2mm"><span class="part" style="margin-left:145mm">‘ক’ অংশ : শিক্ষক / শিক্ষিকা সংক্রান্ত তথ্যাদি</span><span style="margin-left:auto;font-size:11.5pt"><b>পার্শ শিক্ষিকা/শিক্ষকের মোট সংখ্যা</b> ${fld(sc.para,3,5)}</span></div>
-    <table class="tt"><colgroup><col style="width:66mm">${"<col><col>".repeat(MAX_T)}</colgroup>
-      <tr><td class="lab"><b>শিক্ষিকা/শিক্ষকের&nbsp; নাম</b></td>${one("name")}</tr>
+    <table class="tt"><colgroup><col style="width:84mm">${"<col><col>".repeat(MAX_T)}</colgroup>
+      <tr class="nm"><td class="lab"><b>শিক্ষিকা/শিক্ষকের&nbsp; নাম</b></td>${one("name")}</tr>
       <tr><td class="lab">১)পদের নাম</td>${one("post")}</tr>
       <tr><td class="lab">২)শিক্ষাগত যোগ্যতা</td>${one("qual")}</tr>
       <tr><td class="lab">৩)জন্ম তারিখ</td>${one("dob")}</tr>
@@ -239,7 +239,7 @@ function retPages(y,m){
     <div class="ctr" style="margin-top:9mm;font-size:12.5pt">বিদ্যালয়ের পরিদর্শন সংক্রান্ত : বর্তমান মাসে বিদ্যালয়টি পরিদর্শিত হয়েছে কিনা ${ins(r.insp[0],31)} &nbsp;হয়ে থাকলে কার দ্বারা ${ins(r.insp[1],31)}বর্তমান বর্ষে পরিদর্শনের সংখ্যা ${ins(r.insp[2],31)}</div>
     <div class="part" style="margin-top:5mm">‘গ’ অংশ : ছাত্র-ছাত্রী সংক্রান্ত বিবরণ</div>
     <div class="stwrap" style="margin-top:2mm"><table class="stt">
-      <colgroup><col style="width:29mm">${"<col>".repeat(18)}<col style="width:22mm"><col style="width:58mm"><col style="width:20mm"></colgroup>
+      <colgroup><col style="width:38mm">${"<col>".repeat(18)}<col style="width:27mm"><col style="width:58mm"><col style="width:20mm"></colgroup>
       <tr style="height:10mm"><th rowspan="2">শ্রেণী</th><th colspan="3">মোট সংখ্যা</th>${SCATS.map(([,l])=>`<th colspan="3">${l}</th>`).join("")}<th colspan="3">সংখ্যালঘু</th>
         <th rowspan="2" class="s">মাসের গড়<br>উপস্থিতি</th><th rowspan="2" class="s">মাসের কার্যদিবসের অর্ধেক<br>বা তদুর্দ্ধ দিন অনুপস্থিত</th><th rowspan="2" class="s">মন্তব্য</th></tr>
       <tr style="height:7.5mm">${"<th class='s'>ছাত্র</th><th class='s'>ছাত্রী</th><th class='s'>মোট</th>".repeat(6)}</tr>
