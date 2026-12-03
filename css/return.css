@@ -20,13 +20,17 @@
 .pagebar.wide{width:auto;max-width:none}
 .zoomwrap{zoom:var(--rz,.6);width:420mm;margin:0 auto 16px}
 .paper.a3{width:420mm;min-height:297mm;margin:0}
-/* Fonts as in monthly_return.docx: SolaimanLipi (Bangla) + Aparajita (English values).
-   "MID Bangla"/"MID Latin" use the installed (or uploaded) font with size-adjust 133%, so a CSS size of
-   12pt prints at the docx size 16pt. Without those fonts, Noto/Tinos fallbacks render at the CSS size, which matches visually. */
-@font-face{font-family:"MID Bangla";src:local("SolaimanLipi"),local("SolaimanLipi Normal");size-adjust:133.3%}
-@font-face{font-family:"MID Latin";src:local("Aparajita"),local("Aparajita Regular");size-adjust:133.3%}
-@font-face{font-family:"MID Latin";font-weight:700;src:local("Aparajita Bold"),local("Aparajita");size-adjust:133.3%}
-.ret{--bn:"MID Bangla","Noto Serif Bengali","Vrinda",serif;--bnb:"MID Bangla","Noto Sans Bengali","Vrinda",sans-serif;--en:Tinos,"Times New Roman",serif;--ap:"MID Latin",Tinos,"Times New Roman",serif;
+/* Fonts as in monthly_return.docx: only SolaimanLipi and Aparajita, for Bangla and English text alike.
+   "MID Bangla"/"MID Latin" use the installed (or uploaded) font with size-adjust 117%/138% (measured against the original PDF), so a CSS size of
+   12pt prints at the docx size 16pt. No other named font is used: install or upload both (see the ফন্ট section). */
+@font-face{font-family:"MID Bangla";src:local("SolaimanLipi"),local("SolaimanLipi Normal");size-adjust:117%}
+@font-face{font-family:"MID Latin";src:local("Aparajita"),local("Aparajita Regular");size-adjust:138%}
+@font-face{font-family:"MID Latin";font-weight:700;src:local("Aparajita Bold"),local("Aparajita");size-adjust:138%}
+/* Aparajita for English letters, digits and punctuation only: put first in the Bangla stacks, so any English
+   inside Bangla text uses Aparajita and the Bangla letters still use SolaimanLipi */
+@font-face{font-family:"MID Eng";src:local("Aparajita"),local("Aparajita Regular");size-adjust:138%;unicode-range:U+0000-024F,U+2000-206F,U+20B9}
+@font-face{font-family:"MID Eng";font-weight:700;src:local("Aparajita Bold"),local("Aparajita");size-adjust:138%;unicode-range:U+0000-024F,U+2000-206F,U+20B9}
+.ret{--bn:"MID Eng","MID Bangla","MID Latin",sans-serif;--bnb:"MID Eng","MID Bangla","MID Latin",sans-serif;--en:"MID Latin","MID Bangla",serif;--ap:"MID Latin","MID Bangla",serif;
   height:297mm;padding:6mm 5mm 5mm;display:flex;flex-direction:column;font-family:var(--bn);font-size:10.5pt;color:#000;line-height:1.25}
 .ret .en{font-family:var(--ap)}
 .ret b,.ret .b{font-family:var(--bnb);font-weight:700}
@@ -34,34 +38,40 @@
 .ret .ttl{font-family:var(--bnb);font-weight:700;font-size:27pt;line-height:1.15;white-space:nowrap;flex-shrink:0}
 .ret .l{display:flex;align-items:baseline;justify-content:space-between;gap:2mm;font-size:12.5pt;margin:1.5mm 0;white-space:nowrap}
 .ret .l .v{font-family:var(--bn);font-size:10.5pt}
-.ret .l b{font-size:12.5pt}
+.ret .l b{font-size:13.8pt}
+.ret .l .dots{letter-spacing:-.6px}
 .ret .tick{position:relative}
-.ret .tick::before{content:"✓";position:absolute;left:35%;top:-.95em;font-size:12pt;font-family:var(--en)}
-.ret .part{font-family:var(--bn);font-size:19pt;text-align:center}
+/* tick drawn with borders, so it needs no symbol font */
+.ret .tick::before{content:"";position:absolute;left:38%;top:-3.6mm;width:1.8mm;height:3.6mm;border:solid #000;border-width:0 1.1pt 1.1pt 0;transform:rotate(40deg)}
+.ret .part{font-family:var(--bn);font-size:19.7pt;text-align:center}
 .ret table{border-collapse:collapse;table-layout:fixed}
 .ret td,.ret th{border:.7pt solid #000;padding:0 1.2mm;font-weight:400;vertical-align:middle}
 .ret td.c,.ret th.c{text-align:center}
-.ret td.n{font-family:var(--ap);text-align:center;font-size:12pt;padding:0 .4mm}
-/* page 1 table */
+.ret td.n{font-family:var(--ap);text-align:center;font-size:12pt}
+/* page 1 table: sizes as in the original PDF; every cell keeps an inner margin, and text that is still
+   too long is cut at the cell edge instead of running over the border */
 .ret table.tt{width:100%;font-size:12pt}
 .ret table.tt tr{height:6.95mm}
-.ret table.tt td.lab{white-space:nowrap}
-.ret table.tt tr.nm td.n{font-size:11pt;white-space:nowrap;overflow:hidden}
+.ret table.tt td,.ret table.tt th{white-space:nowrap;overflow:hidden;text-overflow:clip;padding:0 .5mm}
+.ret table.tt td.lab{padding-left:.5mm}
+.ret table.tt td.in .en{font-size:12pt}
 .ret table.tt td.in{padding-left:7mm;font-size:10.5pt}
 .ret table.tt td.in2{padding-left:12mm;font-size:10.5pt}
-.ret table.tt th.sm{font-size:9.5pt;font-weight:400;padding:0}
+.ret table.tt th.sm{font-size:10.5pt;font-weight:400;padding:0 .8mm}
 .ret table.tt .fx{font-family:var(--ap);font-weight:700;font-size:10.5pt}
 .ret .sigs{display:flex;justify-content:space-around;align-items:flex-end;flex:1;padding:0 2mm 1mm}
 .ret .sigs div{font-family:var(--bnb);font-weight:700;font-size:10.5pt;text-align:center}
 /* page 2 */
 .ret .ctr{text-align:center}
-.ret table.kh{margin:3mm auto 0;width:230mm;font-size:10.5pt}
+.ret table.kh{margin:3mm auto 0;width:225mm;font-size:10.5pt}
+.ret table.kh td{padding:0 1.9mm}
 .ret table.kh td{height:7.5mm;text-align:center}
-.ret table.kh tr.dash td{height:17mm;font-size:22pt;font-weight:700;font-family:var(--en)}
+.ret table.kh tr.dash td{height:17mm;font-size:27pt;font-weight:700;font-family:var(--bnb)}
 .ret .p2sig{display:grid;grid-template-columns:1fr 1fr 1fr;width:330mm;margin:0 auto;align-items:end;font-size:12pt}
 .ret .p2sig .b{font-size:10.5pt}
 .ret .sp{height:24mm}
-.ret table.stt{width:100%;font-size:12pt;position:relative}
+.ret table.stt{width:390mm;margin:0 auto;font-size:12pt;position:relative}
+.ret table.stt td,.ret table.stt th{padding:0 1.9mm}
 .ret table.stt th{font-family:var(--bnb);font-weight:700}
 .ret table.stt th.s{font-family:var(--bn);font-weight:400}
 .ret table.stt td.cl{font-family:var(--bnb);font-weight:700;text-align:center}

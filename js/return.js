@@ -165,13 +165,13 @@ function retPages(y,m){
   const hraRef=r.T[0]&&has(r.T[0].basic)?` (${Math.round(N(r.T[0].basic)*0.12)})`:"";
   const page1=`<div class="ret">
     <div style="display:flex;align-items:flex-end;justify-content:flex-end;gap:4mm">
-      <span class="ttl" style="margin-right:auto;margin-left:58mm">মুর্শিদাবাদ জেলা প্রাথমিক বিদ্যালয় সংসদ</span>
-      <span class="b" style="font-size:11pt;white-space:nowrap">বিদ্যালয়ের মাসিক বিবরণী<span class="dots">…</span><span class="v en" style="font-size:9pt;position:relative;top:-1.2mm">${d1}</span><span class="dots">……</span> তারিখ হতে<span class="dots">…</span><span class="v en" style="font-size:9pt;position:relative;top:-1.2mm">${d2}</span><span class="dots">……</span> তারিখ পর্যন্ত</span></div>
+      <span class="ttl" style="margin-right:auto;margin-left:72mm">মুর্শিদাবাদ জেলা প্রাথমিক বিদ্যালয় সংসদ</span>
+      <span class="b" style="font-size:12.5pt;white-space:nowrap">বিদ্যালয়ের মাসিক বিবরণী<span class="dots">…</span><span class="v en" style="font-size:9pt;position:relative;top:-1.2mm">${d1}</span><span class="dots">……</span> তারিখ হতে<span class="dots">…</span><span class="v en" style="font-size:9pt;position:relative;top:-1.2mm">${d2}</span><span class="dots">……</span> তারিখ পর্যন্ত</span></div>
     <div class="l"><span><b>মাসের মোট কার্য দিবস</b> ${fld(has(r.wd)?r.wd+" days":"",3,3)}</span><span><b>বিদ্যালয়ের নাম</b> ${fld(schoolTitle(),2,2)}</span><span><b>নং</b>${fld(sc.no,3,3)}</span><span><b>গ্রাম / শহর</b> ${fld(sc.village,3,3)}</span><span><b>ডাকঘর</b> ${fld(sc.po,3,3)}</span></div>
     <div class="l"><span><b>গ্রাম পঞ্চায়েত / পৌরসভা</b> ${fld(sc.gp,5,5)}</span><span><b>স্কুল কোড নং</b>${fld(sc.code,4,6)}</span><span><b>চক্রের নাম</b>${fld(sc.circle,4,4)}</span><span><b>পৌরসভা ও ওয়ার্ড নং</b> ${fld(sc.ward,4,4)}</span></div>
     <div class="l"><span><b>বিদ্যালয়ের জমির পরিমাণ</b> ${D("",10)} <span class="v">${v(sc.land)}</span> <span style="font-size:9pt">একর</span>${D("",10)}</span><span><b>বিদ্যালয়ের গৃহের অবস্থা : ${house}</b></span><span><b>ব্যবহার যোগ্য কক্ষের সংখ্যা</b> ${fld(sc.rooms,4,8)}</span></div>
-    <div style="display:flex;align-items:baseline;margin:1mm 0 2mm"><span class="part" style="margin-left:145mm">‘ক’ অংশ : শিক্ষক / শিক্ষিকা সংক্রান্ত তথ্যাদি</span><span style="margin-left:auto;font-size:11.5pt"><b>পার্শ শিক্ষিকা/শিক্ষকের মোট সংখ্যা</b> ${fld(sc.para,3,5)}</span></div>
-    <table class="tt"><colgroup><col style="width:84mm">${"<col><col>".repeat(MAX_T)}</colgroup>
+    <div style="display:flex;align-items:baseline;margin:1mm 0 2mm"><span class="part" style="margin-left:145mm">‘ক’ অংশ : শিক্ষক / শিক্ষিকা সংক্রান্ত তথ্যাদি</span><span style="margin-left:auto;font-size:12.7pt"><b>পার্শ শিক্ষিকা/শিক্ষকের মোট সংখ্যা</b> ${fld(sc.para,3,5)}</span></div>
+    <table class="tt"><colgroup><col style="width:71mm">${"<col><col>".repeat(MAX_T)}</colgroup>
       <tr class="nm"><td class="lab"><b>শিক্ষিকা/শিক্ষকের&nbsp; নাম</b></td>${one("name")}</tr>
       <tr><td class="lab">১)পদের নাম</td>${one("post")}</tr>
       <tr><td class="lab">২)শিক্ষাগত যোগ্যতা</td>${one("qual")}</tr>
@@ -187,7 +187,7 @@ function retPages(y,m){
       <tr><td class="lab in">ক) মূল বেতন <span class="en">(PB + GP)</span></td>${money("basic")}</tr>
       <tr><td class="lab in">খ) মহার্ঘ ভাতা&nbsp; <span class="en">(${v(r.da)}%)</span></td>${money("da")}</tr>
       <tr><td class="lab in">গ) স্পেশাল পে/ভাতা <span class="en">(H.T.)</span></td>${money("sp")}</tr>
-      <tr><td class="lab"><span class="fx">Fixed</span> ঘ) বাড়ি ভাড়া ভাতা <span class="en">(12%)</span><span class="fx" style="font-size:12pt">${hraRef}</span></td>${money("hra")}</tr>
+      <tr><td class="lab"><span class="fx">Fixed</span> <span style="font-size:10.5pt">ঘ) বাড়ি ভাড়া ভাতা</span> <span class="en">(12%)</span><span class="fx" style="font-size:12pt">${hraRef}</span></td>${money("hra")}</tr>
       <tr><td class="lab in">ঙ) চিকিৎসা ভাতা</td>${money("med")}</tr>
       <tr><td class="lab in">চ) নৈমিত্তিক ভাতা</td>${money("ca")}</tr>
       <tr><td class="lab in2">মোট বেতন</td>${money("gross")}</tr>
@@ -195,7 +195,7 @@ function retPages(y,m){
       <tr><td class="lab in">ক) ভবিষ্যনিধি</td>${money("gpf")}</tr>
       <tr><td class="lab in">খ) বৃত্তিকর</td>${money("ptax")}</tr>
       <tr><td class="lab in">গ) ভবিষ্যনিধি ঋণশোধ</td>${money("loan")}</tr>
-      <tr><td class="lab in">ঘ) অন্যান্য বাদ <span class="fx" style="font-family:Cambria,Caladea,serif">(IT)</span></td>${money("it")}</tr>
+      <tr><td class="lab in">ঘ) অন্যান্য বাদ <span class="fx">(IT)</span></td>${money("it")}</tr>
       <tr><td class="lab in2">মোট বাদ</td>${money("ded")}</tr>
       <tr><td class="lab in2">নিট&nbsp; বেতন</td>${money("net")}</tr>
       <tr><td class="lab in2">মোবাইল নং</td>${one("mobile")}</tr>
@@ -225,7 +225,7 @@ function retPages(y,m){
   const ins=(x,n)=>has(x)||String(x||"").trim()?`<span class="v en">&nbsp;${v(x)}&nbsp;</span>`:`<span class="dots">${".".repeat(n)}</span>`;
   const page2=`<div class="ret">
     <div class="ctr ttl" style="margin-top:2mm">মুর্শিদাবাদ জেলা প্রাথমিক বিদ্যালয় সংসদ</div>
-    <div class="ctr" style="font-size:15pt;margin-top:1mm">বিদ্যালয়ের মাসিক বিবরণী<span class="dots">…</span><span class="en" style="font-size:11pt;position:relative;top:-2mm">${d1}</span><span class="dots">……</span> তারিখ হতে<span class="dots">…</span><span class="en" style="font-size:11pt;position:relative;top:-2mm">${d2}</span><span class="dots">……</span> তারিখ পর্যন্ত</div>
+    <div class="ctr" style="font-size:18pt;margin-top:1mm">বিদ্যালয়ের মাসিক বিবরণী<span class="dots">…</span><span class="en" style="font-size:11pt;position:relative;top:-2mm">${d1}</span><span class="dots">……</span> তারিখ হতে<span class="dots">…</span><span class="en" style="font-size:11pt;position:relative;top:-2mm">${d2}</span><span class="dots">……</span> তারিখ পর্যন্ত</div>
     <div class="part" style="margin-top:1mm">‘খ’ অংশ : নৈমিত্তিক বায়ের হিসাব</div>
     <table class="kh"><tr><td colspan="2">শুরুতে মজুত</td><td colspan="2">গত মাসে প্রাপ্তি</td><td colspan="2">মোট প্রাপ্তি</td><td colspan="2"></td><td colspan="2"></td></tr>
       <tr>${"<td>টাঃ</td><td>পঃ</td>".repeat(5)}</tr>
@@ -236,7 +236,7 @@ function retPages(y,m){
     <div class="p2sig"><div class="ctr b" style="line-height:1.5">সম্পাদক ও অপর একজন সদস্য/ সম্পাদকের<br>অবর্তমানে দুইজন সদস্যের স্বাক্ষর<br>(বিদ্যালয়ের শিক্ষক/শিক্ষিকা ছাড়া)</div>
       <div class="ctr b"><div class="sp"></div>প্রধান শিক্ষক / ভারপ্রাপ্ত শিক্ষক/শিক্ষিকা</div>
       <div class="ctr b" style="line-height:1.5">অবর বিদ্যালয় পরিদর্শক<br>(শীলমোহর)</div></div>
-    <div class="ctr" style="margin-top:9mm;font-size:12.5pt">বিদ্যালয়ের পরিদর্শন সংক্রান্ত : বর্তমান মাসে বিদ্যালয়টি পরিদর্শিত হয়েছে কিনা ${ins(r.insp[0],31)} &nbsp;হয়ে থাকলে কার দ্বারা ${ins(r.insp[1],31)}বর্তমান বর্ষে পরিদর্শনের সংখ্যা ${ins(r.insp[2],31)}</div>
+    <div class="ctr" style="margin-top:9mm;font-size:12pt">বিদ্যালয়ের পরিদর্শন সংক্রান্ত : বর্তমান মাসে বিদ্যালয়টি পরিদর্শিত হয়েছে কিনা ${ins(r.insp[0],31)} &nbsp;হয়ে থাকলে কার দ্বারা ${ins(r.insp[1],31)}বর্তমান বর্ষে পরিদর্শনের সংখ্যা ${ins(r.insp[2],31)}</div>
     <div class="part" style="margin-top:5mm">‘গ’ অংশ : ছাত্র-ছাত্রী সংক্রান্ত বিবরণ</div>
     <div class="stwrap" style="margin-top:2mm"><table class="stt">
       <colgroup><col style="width:38mm">${"<col>".repeat(18)}<col style="width:27mm"><col style="width:58mm"><col style="width:20mm"></colgroup>
@@ -244,7 +244,7 @@ function retPages(y,m){
         <th rowspan="2" class="s">মাসের গড়<br>উপস্থিতি</th><th rowspan="2" class="s">মাসের কার্যদিবসের অর্ধেক<br>বা তদুর্দ্ধ দিন অনুপস্থিত</th><th rowspan="2" class="s">মন্তব্য</th></tr>
       <tr style="height:7.5mm">${"<th class='s'>ছাত্র</th><th class='s'>ছাত্রী</th><th class='s'>মোট</th>".repeat(6)}</tr>
       ${rows}${totRow}</table></div>
-    <div style="font-size:11pt;margin:1mm 0 0 14mm"><sup>*</sup>যারা দ্বিতীয় শ্রেণীতে যাবে</div>
+    <div style="font-size:12pt;margin:1mm 0 0 14mm"><sup>*</sup>যারা দ্বিতীয় শ্রেণীতে যাবে</div>
     <div style="display:flex;justify-content:space-between;width:330mm;margin:0 auto;flex:1;align-items:center">
       <div class="ctr b" style="line-height:1.5;font-size:12pt"><div class="sp" style="height:12mm"></div>স্বাক্ষর<br>প্রধান শিক্ষক / ভারপ্রাপ্ত শিক্ষক/শিক্ষিকা<br>(শীলমোহর)<div class="sp" style="height:14mm"></div></div>
       <div class="ctr b" style="line-height:1.5;font-size:12pt">স্বাক্ষর<br>অবর বিদ্যালয় পরিদর্শক<br>(শীলমোহর)</div></div>
