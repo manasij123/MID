@@ -21,7 +21,8 @@
 .ifa1 td.vac{text-align:center;font-weight:700;font-size:20pt;letter-spacing:7pt}
 .ifa1 .note{height:12mm;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10pt;padding:0 6mm}
 .ifa1 .sig{flex:1;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;padding-right:4mm}
-.ifa1 .sig .sg{height:11mm;width:48mm;display:flex;justify-content:center;align-items:flex-end}
-.ifa1 .sig .sg img{max-height:11mm;max-width:46mm}
-.ifa1 .sig .st{width:48mm;height:15mm;display:flex;justify-content:center;margin-top:1mm}  /* space kept for the stamp */
-.ifa1 .sig .st img{height:15mm;max-width:48mm}
+/* actual size on A4: signature fits in 3.13 x 0.9 cm, stamp in 4.9 x 1.42 cm (never stretched) */
+.ifa1 .sig .sg{height:9mm;width:50mm;display:flex;justify-content:center;align-items:flex-end}
+.ifa1 .sig .sg img{width:auto;height:auto;max-width:31.3mm;max-height:9mm}
+.ifa1 .sig .st{width:50mm;height:14.2mm;display:flex;justify-content:center;align-items:flex-start;margin-top:1mm}  /* space kept for the stamp */
+.ifa1 .sig .st img{width:auto;height:auto;max-width:49mm;max-height:14.2mm}

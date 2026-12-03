@@ -59,7 +59,8 @@
 .ret table.tt td.in2{padding-left:12mm;font-size:10.5pt}
 .ret table.tt th.sm{font-size:10.5pt;font-weight:400;padding:0 .8mm}
 .ret table.tt .fx{font-family:var(--ap);font-weight:700;font-size:10.5pt}
-.ret .sigs{display:flex;justify-content:space-around;align-items:flex-end;flex:1;padding:0 2mm 1mm}
+.ret .sigs{display:flex;justify-content:space-around;align-items:flex-end;flex:1;padding:0 2mm 1mm;position:relative}
+.ret .sigs img.tsig{position:absolute;bottom:5mm;width:auto}   /* teacher signatures, just above the captions */
 .ret .sigs div{font-family:var(--bnb);font-weight:700;font-size:10.5pt;text-align:center}
 /* page 2 */
 .ret .ctr{text-align:center}
@@ -70,12 +71,21 @@
 .ret .p2sig{display:grid;grid-template-columns:1fr 1fr 1fr;width:330mm;margin:0 auto;align-items:end;font-size:12pt}
 .ret .p2sig .b{font-size:10.5pt}
 .ret .sp{height:24mm}
+/* page 2 signature (1.7 x 6.15 cm) and stamp (1.7 x 6.06 cm): height fixed, width follows the image */
+/* signature, a small gap, then the stamp; raised into the empty space beside "২)" so the page still fits */
+.ret .ss{height:37mm;margin-top:-8mm;padding-bottom:1mm;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.ret .ss img{height:17mm;width:auto}
+.ret .ss img.s2{margin-top:2mm}
+.ret .ss1{height:17mm;display:flex;justify-content:center;align-items:flex-end}
+.ret .ss1.st{align-items:flex-start}
+.ret .ss1 img{height:17mm;width:auto}
 .ret table.stt{width:390mm;margin:0 auto;font-size:12pt;position:relative}
 .ret table.stt td,.ret table.stt th{padding:0 1.9mm}
 .ret table.stt th{font-family:var(--bnb);font-weight:700}
 .ret table.stt th.s{font-family:var(--bn);font-weight:400}
+.ret table.stt td.dsh{font-family:"MID Bangla","MID Latin",sans-serif}
 .ret table.stt td.cl{font-family:var(--bnb);font-weight:700;text-align:center}
-.ret table.stt tr.r td{height:9mm}
+.ret table.stt tr.r td{height:6.85mm}   /* as in the original: rows 6.85 mm apart, table ends at ~228 mm */
 /* class with no students (পঞ্চম): struck through with a double line */
 .ret table.stt tr.x td.e{position:relative}
 .ret table.stt tr.x td.e::before,.ret table.stt tr.x td.e::after{content:"";position:absolute;left:0;right:0;border-top:.7pt solid #000}

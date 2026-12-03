@@ -27,6 +27,16 @@ function save(){
   try{localStorage.setItem(KEY,JSON.stringify(state)); return true;}
   catch(e){alert("Could not save in this browser (storage full or blocked). Use Backup to keep a copy."); return false;}
 }
+// head teacher's signature and the stamp: an uploaded image if there is one, nothing after "Remove",
+// otherwise the built-in ones from js/signs.js. signs.js is a private file that is never put online:
+// on the hosted site there is none, and the images are uploaded in the browser (kept only in this browser).
+const BUILTIN=(typeof SIGN!=="undefined")?SIGN:{};
+const pickImg=(v,def)=>v==="none"?"":(v||def||"");
+const sigSrc=()=>pickImg(state.settings.sigImg,BUILTIN.dipen);
+const stampSrc=()=>pickImg(state.settings.stampImg,BUILTIN.stamp);
+const ajmiraSrc=()=>pickImg(state.settings.ajmiraImg,BUILTIN.ajmira);
+// only embedded images (data:image/...) are used, so a changed backup file cannot inject anything
+const imgTag=(src,cls)=>src&&/^data:image\/[\w.+-]+;base64,[A-Za-z0-9+/=]+$/.test(src)?`<img class="${cls||""}" src="${src}" alt="">`:"";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const key=(y,m)=>y+"-"+String(m+1).padStart(2,"0");

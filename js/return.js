@@ -158,6 +158,14 @@ function retPages(y,m){
   const fld=(val,a=4,b=4)=>`${D("",a)}<span class="v">${v(val)}</span>${D("",b)}`;
   const house=[["pakka","পাকা"],["kacha","কাঁচা"],["semi","অর্দ্ধপাকা"]].map(([h,l])=>`<span class="${sc.house===h?"tick":""}">${l}</span>`).join(" / ");
   const one=(f)=>T.map(t=>`<td colspan="2" class="n">${t?v(typeof f==="function"?f(t):t[f]):""}</td>`).join("");
+  // page 1: each teacher's signature under their own table column, as in the original form
+  // (Dipen 4.49 x 1.24 cm, Ajmira 4.81 x 1.21 cm; the column starts 71 mm in, each teacher has 42.375 mm)
+  // [image, height mm, width mm]; if a signature would run into the next one it moves left, keeping a 3 mm gap
+  const sgs=T.map((t,i)=>{ const n=(t&&t.name||"").toLowerCase();
+      const sg=n.includes("dipen")?[sigSrc(),12.4,44.9]:n.includes("ajmira")?[ajmiraSrc(),12.1,48.1]:null;
+      return sg&&sg[0]?{src:sg[0],h:sg[1],w:sg[2],x:65+i*42.375}:null; });
+  for(let i=MAX_T-2,next=null;i>=0;i--){ if(sgs[i+1]) next=sgs[i+1]; if(sgs[i]&&next) sgs[i].x=Math.min(sgs[i].x,next.x-3-sgs[i].w); }
+  const tSigns=sgs.map(s=>s?`<img class="tsig" src="${s.src}" alt="" style="left:${s.x.toFixed(2)}mm;height:${s.h}mm">`:"").join("");
   const lv=l=>T.map((t,i)=>{ if(!t) return `<td class="n"></td><td class="n"></td>`;
       const m=t.lv[l].m, yy=leaveYear(k,i,l); return (has(m)||yy)?`<td class="n">${p2(N(m))}</td><td class="n">${p2(yy)}</td>`:`<td class="n"></td><td class="n"></td>`;}).join("");
   const P=T.map(t=>t?pay(r,t):null);
@@ -166,7 +174,7 @@ function retPages(y,m){
   const page1=`<div class="ret">
     <div style="display:flex;align-items:flex-end;justify-content:flex-end;gap:4mm">
       <span class="ttl" style="margin-right:auto;margin-left:72mm">মুর্শিদাবাদ জেলা প্রাথমিক বিদ্যালয় সংসদ</span>
-      <span class="b" style="font-size:12.5pt;white-space:nowrap">বিদ্যালয়ের মাসিক বিবরণী<span class="dots">…</span><span class="v en" style="font-size:9pt;position:relative;top:-1.2mm">${d1}</span><span class="dots">……</span> তারিখ হতে<span class="dots">…</span><span class="v en" style="font-size:9pt;position:relative;top:-1.2mm">${d2}</span><span class="dots">……</span> তারিখ পর্যন্ত</span></div>
+      <span class="b" style="font-size:12.5pt;white-space:nowrap">বিদ্যালয়ের মাসিক বিবরণী<span class="dots">…</span><span class="v en" style="font-size:10.5pt;position:relative;top:-1.2mm">${d1}</span><span class="dots">……</span> তারিখ হতে<span class="dots">…</span><span class="v en" style="font-size:10.5pt;position:relative;top:-1.2mm">${d2}</span><span class="dots">……</span> তারিখ পর্যন্ত</span></div>
     <div class="l"><span><b>মাসের মোট কার্য দিবস</b> ${fld(has(r.wd)?r.wd+" days":"",3,3)}</span><span><b>বিদ্যালয়ের নাম</b> ${fld(schoolTitle(),2,2)}</span><span><b>নং</b>${fld(sc.no,3,3)}</span><span><b>গ্রাম / শহর</b> ${fld(sc.village,3,3)}</span><span><b>ডাকঘর</b> ${fld(sc.po,3,3)}</span></div>
     <div class="l"><span><b>গ্রাম পঞ্চায়েত / পৌরসভা</b> ${fld(sc.gp,5,5)}</span><span><b>স্কুল কোড নং</b>${fld(sc.code,4,6)}</span><span><b>চক্রের নাম</b>${fld(sc.circle,4,4)}</span><span><b>পৌরসভা ও ওয়ার্ড নং</b> ${fld(sc.ward,4,4)}</span></div>
     <div class="l"><span><b>বিদ্যালয়ের জমির পরিমাণ</b> ${D("",10)} <span class="v">${v(sc.land)}</span> <span style="font-size:9pt">একর</span>${D("",10)}</span><span><b>বিদ্যালয়ের গৃহের অবস্থা : ${house}</b></span><span><b>ব্যবহার যোগ্য কক্ষের সংখ্যা</b> ${fld(sc.rooms,4,8)}</span></div>
@@ -200,7 +208,7 @@ function retPages(y,m){
       <tr><td class="lab in2">নিট&nbsp; বেতন</td>${money("net")}</tr>
       <tr><td class="lab in2">মোবাইল নং</td>${one("mobile")}</tr>
     </table>
-    <div class="sigs">${"<div>শিক্ষক/শিক্ষিকার স্বাক্ষর</div>".repeat(MAX_T)}</div>
+    <div class="sigs">${"<div>শিক্ষক/শিক্ষিকার স্বাক্ষর</div>".repeat(MAX_T)}${tSigns}</div>
   </div>`;
   // ---- page 2 ----
   const S=r.S, sum=(a)=>a.reduce((x,y)=>x+y,0);
@@ -209,7 +217,7 @@ function retPages(y,m){
   const emptyCat=c=>!S.some(s=>N(s[c][0])>0||N(s[c][1])>0);
   const cell=(val,cls="n")=>`<td class="${cls}">${val}</td>`;
   const catCells=(s,c,live)=>{ if(c==="gen") return [0,1].map(g=>cell(p2(cnt(s,c,g)))).join("")+cell(p2(cnt(s,c,0)+cnt(s,c,1)));
-    if(c==="min") return (cnt(s,c,0)+cnt(s,c,1))?[0,1].map(g=>cell(p2(cnt(s,c,g)))).join("")+cell(p2(cnt(s,c,0)+cnt(s,c,1))):cell("-").repeat(3);
+    if(c==="min") return (cnt(s,c,0)+cnt(s,c,1))?[0,1].map(g=>cell(p2(cnt(s,c,g)))).join("")+cell(p2(cnt(s,c,0)+cnt(s,c,1))):cell("-","n dsh").repeat(3);
     if(emptyCat(c)) return `<td class="e" data-dg="${c}"></td><td class="e" data-dg="${c}"></td><td class="e" data-dg="${c}"></td>`;
     return [0,1].map(g=>cell(p2(cnt(s,c,g)))).join("")+cell(p2(cnt(s,c,0)+cnt(s,c,1))); };
   const rows=S.map((s,j)=>{ const live=hasRow(s);
@@ -218,14 +226,14 @@ function retPages(y,m){
       ${SCATS.map(([c])=>catCells(s,c,live)).join("")}${catCells(s,"min",live)}${cell(has(s.att)?N(s.att).toFixed(2):"")}${cell(v(s.half))}${cell(v(s.rem))}</tr>`; }).join("");
   const live=S.filter(hasRow), TT=(c,g)=>sum(live.map(s=>cnt(s,c,g)));
   const totCat=c=>{ if(c!=="gen"&&c!=="min"&&emptyCat(c)) return cell("","e").repeat(3);
-    const a=TT(c,0),b=TT(c,1); if(c==="min"&&!(a+b)) return cell("-").repeat(3); return cell(p2(a))+cell(p2(b))+cell(p2(a+b)); };
+    const a=TT(c,0),b=TT(c,1); if(c==="min"&&!(a+b)) return cell("-","n dsh").repeat(3); return cell(p2(a))+cell(p2(b))+cell(p2(a+b)); };
   const attSum=sum(live.map(s=>N(s.att))), attAny=live.some(s=>has(s.att));
   const totRow=`<tr class="r"><td class="cl">মোট</td>${cell(p2(sum(live.map(s=>tot(s,0)))))}${cell(p2(sum(live.map(s=>tot(s,1)))))}${cell(p2(sum(live.map(s=>tot(s,0)+tot(s,1)))))}
      ${SCATS.map(([c])=>totCat(c)).join("")}${totCat("min")}${cell(attAny?(attSum<10?"0":"")+attSum.toFixed(2):"")}${cell("")}${cell("")}</tr>`;
   const ins=(x,n)=>has(x)||String(x||"").trim()?`<span class="v en">&nbsp;${v(x)}&nbsp;</span>`:`<span class="dots">${".".repeat(n)}</span>`;
   const page2=`<div class="ret">
     <div class="ctr ttl" style="margin-top:2mm">মুর্শিদাবাদ জেলা প্রাথমিক বিদ্যালয় সংসদ</div>
-    <div class="ctr" style="font-size:18pt;margin-top:1mm">বিদ্যালয়ের মাসিক বিবরণী<span class="dots">…</span><span class="en" style="font-size:11pt;position:relative;top:-2mm">${d1}</span><span class="dots">……</span> তারিখ হতে<span class="dots">…</span><span class="en" style="font-size:11pt;position:relative;top:-2mm">${d2}</span><span class="dots">……</span> তারিখ পর্যন্ত</div>
+    <div class="ctr" style="font-size:18pt;margin-top:1mm">বিদ্যালয়ের মাসিক বিবরণী<span class="dots">…</span><span class="en" style="font-size:10.5pt;position:relative;top:-2mm">${d1}</span><span class="dots">……</span> তারিখ হতে<span class="dots">…</span><span class="en" style="font-size:10.5pt;position:relative;top:-2mm">${d2}</span><span class="dots">……</span> তারিখ পর্যন্ত</div>
     <div class="part" style="margin-top:1mm">‘খ’ অংশ : নৈমিত্তিক বায়ের হিসাব</div>
     <table class="kh"><tr><td colspan="2">শুরুতে মজুত</td><td colspan="2">গত মাসে প্রাপ্তি</td><td colspan="2">মোট প্রাপ্তি</td><td colspan="2"></td><td colspan="2"></td></tr>
       <tr>${"<td>টাঃ</td><td>পঃ</td>".repeat(5)}</tr>
@@ -234,20 +242,20 @@ function retPages(y,m){
     <div style="width:330mm;margin:2mm auto 0;display:flex;font-size:12pt"><span>১)</span><span style="margin-left:95mm">উপযুক্ত বিবরণ আমার জ্ঞান ও বিশ্বাসমতে সত্য</span><span style="margin-left:auto;margin-top:5mm">পরিক্ষিত</span></div>
     <div style="width:330mm;margin:4mm auto 0;font-size:12pt">২)</div>
     <div class="p2sig"><div class="ctr b" style="line-height:1.5">সম্পাদক ও অপর একজন সদস্য/ সম্পাদকের<br>অবর্তমানে দুইজন সদস্যের স্বাক্ষর<br>(বিদ্যালয়ের শিক্ষক/শিক্ষিকা ছাড়া)</div>
-      <div class="ctr b"><div class="sp"></div>প্রধান শিক্ষক / ভারপ্রাপ্ত শিক্ষক/শিক্ষিকা</div>
+      <div class="ctr b"><div class="ss">${imgTag(sigSrc(),"s1")}${imgTag(stampSrc(),"s2")}</div>প্রধান শিক্ষক / ভারপ্রাপ্ত শিক্ষক/শিক্ষিকা</div>
       <div class="ctr b" style="line-height:1.5">অবর বিদ্যালয় পরিদর্শক<br>(শীলমোহর)</div></div>
     <div class="ctr" style="margin-top:9mm;font-size:12pt">বিদ্যালয়ের পরিদর্শন সংক্রান্ত : বর্তমান মাসে বিদ্যালয়টি পরিদর্শিত হয়েছে কিনা ${ins(r.insp[0],31)} &nbsp;হয়ে থাকলে কার দ্বারা ${ins(r.insp[1],31)}বর্তমান বর্ষে পরিদর্শনের সংখ্যা ${ins(r.insp[2],31)}</div>
     <div class="part" style="margin-top:5mm">‘গ’ অংশ : ছাত্র-ছাত্রী সংক্রান্ত বিবরণ</div>
     <div class="stwrap" style="margin-top:2mm"><table class="stt">
       <colgroup><col style="width:38mm">${"<col>".repeat(18)}<col style="width:27mm"><col style="width:58mm"><col style="width:20mm"></colgroup>
-      <tr style="height:10mm"><th rowspan="2">শ্রেণী</th><th colspan="3">মোট সংখ্যা</th>${SCATS.map(([,l])=>`<th colspan="3">${l}</th>`).join("")}<th colspan="3">সংখ্যালঘু</th>
+      <tr style="height:9.5mm"><th rowspan="2">শ্রেণী</th><th colspan="3">মোট সংখ্যা</th>${SCATS.map(([,l])=>`<th colspan="3">${l}</th>`).join("")}<th colspan="3">সংখ্যালঘু</th>
         <th rowspan="2" class="s">মাসের গড়<br>উপস্থিতি</th><th rowspan="2" class="s">মাসের কার্যদিবসের অর্ধেক<br>বা তদুর্দ্ধ দিন অনুপস্থিত</th><th rowspan="2" class="s">মন্তব্য</th></tr>
-      <tr style="height:7.5mm">${"<th class='s'>ছাত্র</th><th class='s'>ছাত্রী</th><th class='s'>মোট</th>".repeat(6)}</tr>
+      <tr style="height:6.8mm">${"<th class='s'>ছাত্র</th><th class='s'>ছাত্রী</th><th class='s'>মোট</th>".repeat(6)}</tr>
       ${rows}${totRow}</table></div>
-    <div style="font-size:12pt;margin:1mm 0 0 14mm"><sup>*</sup>যারা দ্বিতীয় শ্রেণীতে যাবে</div>
+    <div style="font-size:12pt;margin:1mm 0 0 14mm"><sup style="font-size:13.5pt">*</sup>যারা দ্বিতীয় শ্রেণীতে যাবে</div>
     <div style="display:flex;justify-content:space-between;width:330mm;margin:0 auto;flex:1;align-items:center">
-      <div class="ctr b" style="line-height:1.5;font-size:12pt"><div class="sp" style="height:12mm"></div>স্বাক্ষর<br>প্রধান শিক্ষক / ভারপ্রাপ্ত শিক্ষক/শিক্ষিকা<br>(শীলমোহর)<div class="sp" style="height:14mm"></div></div>
-      <div class="ctr b" style="line-height:1.5;font-size:12pt">স্বাক্ষর<br>অবর বিদ্যালয় পরিদর্শক<br>(শীলমোহর)</div></div>
+      <div class="ctr b" style="line-height:1.5;font-size:10.5pt"><div class="ss1">${imgTag(sigSrc())}</div>স্বাক্ষর<br>প্রধান শিক্ষক / ভারপ্রাপ্ত শিক্ষক/শিক্ষিকা<br>(শীলমোহর)<div class="ss1 st">${imgTag(stampSrc())}</div></div>
+      <div class="ctr b" style="line-height:1.5;font-size:10.5pt">স্বাক্ষর<br>অবর বিদ্যালয় পরিদর্শক<br>(শীলমোহর)</div></div>
   </div>`;
   return [page1,page2];
 }

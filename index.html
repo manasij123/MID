@@ -123,13 +123,17 @@
         <label>Body paragraphs (blank line between) — {MONTH} {YEAR}</label><textarea id="sBody" rows="6"></textarea>
         <label>Enclosure</label><input id="sEncl">
         <label>Signature block (one line each)</label><textarea id="sSign" rows="3"></textarea>
-        <label>Signature image (optional — space is kept empty until added)</label><input type="file" id="sSigImg" accept="image/*">
-        <label>Stamp image (optional — space is kept empty until added)</label><input type="file" id="sStampImg" accept="image/*">
+        <label>Head teacher's signature (SVG or picture) <span class="hint" id="stSig"></span></label><input type="file" id="sSigImg" accept="image/svg+xml,image/*">
+        <label>Stamp (SVG or picture) <span class="hint" id="stStamp"></span></label><input type="file" id="sStampImg" accept="image/svg+xml,image/*">
+        <label>Ajmira's signature, for Monthly Return page 1 (SVG or picture) <span class="hint" id="stAjmira"></span></label><input type="file" id="sAjmiraImg" accept="image/svg+xml,image/*">
         <div class="row" style="margin-top:6px">
           <button class="btn" id="rmSig">Remove signature</button>
           <button class="btn" id="rmStamp">Remove stamp</button>
+          <button class="btn" id="rmAjmira">Remove Ajmira's signature</button>
         </div>
-        <p class="hint">Settings are shared by all months.</p>
+        <p class="hint">Settings are shared by all months. The signature and stamp appear on Forwarding, IFA and Monthly Return.
+          They are not part of the website: upload them once in each browser and they stay only in that browser.
+          An SVG is cropped to the ink and the signatures are coloured #001CAB. Backup files contain the signatures, so keep them private.</p>
       </details>
     </div>
     <div class="preview-wrap" id="fwdPreview"></div>
@@ -138,6 +142,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 <script src="js/data.js"></script>
+<script src="js/signs.js"></script>
 <script src="js/core.js"></script>
 <script src="js/pdf.js"></script>
 <script src="js/forwarding.js"></script>

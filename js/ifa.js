@@ -103,7 +103,7 @@ function ifaPage(y,m){
   let body=rows.map((r,i)=>`<tr class="cr">${lab(CLASSES[i],pad(r.g),pad(r.b),pad(r.g+r.b),mxs(r.mx))}
       ${vac?(i===0?`<td class="vac" colspan="6" rowspan="6">V A C A T I O N</td>`:""):md==="nil"?zero:r.entered?six(r.g0,r.g13,r.g4,r.b0,r.b13,r.b4):blank}</tr>`).join("");
   body+=`<tr class="cr">${lab("Class V","……","……","……………","............")}${vac?"":(md==="nil"||any)?zero:blank}</tr>`;
-  const s=state.settings, sig=s.sigImg&&s.sigImg!=="none"?`<img src="${s.sigImg}" alt="">`:"", st=s.stampImg&&s.stampImg!=="none"?`<img src="${s.stampImg}" alt="">`:"";
+  const sig=imgTag(sigSrc()), st=imgTag(stampSrc());
   return `<div class="ifa1">
     <div class="t">Monthly Compliance Report of&nbsp; IFA Supplementation under Junior Weekly Iron Folic Acid Supplementation Programme</div>
     <div class="sch">Name of the school: ${esc(schoolTitle())}</div>

@@ -1,0 +1,4 @@
+# private: real signatures and stamp. Never put online; upload them in the browser instead.
+js/signs.js
+items/
+*backup*.json
