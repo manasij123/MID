@@ -4,14 +4,17 @@ A single-page web app for preparing monthly school documents. Open `index.html` 
 
 ## Tabs
 
-- **Return**: Monthly Return. Coming soon.
+- **Return**: Monthly Return, two A3 landscape pages.
+  - Enter working days, leave, pay and student data for each month. A new month starts from a copy of the last saved month.
+  - Calculated automatically: the date range, leave totals for the year, DA (38%), gross pay, deductions, net pay, student totals and the attendance total.
+  - Fonts follow the docx: SolaimanLipi for Bangla and Aparajita for English values. They are used when installed on the computer, or when uploaded once under Return → *ফন্ট*. Otherwise Noto Serif Bengali and Times are used.
 - **IFA Report**: Monthly Compliance Report of IFA Supplementation, one month per A4 page.
   - Type **≥ 4 tablet** for each class. **0 tablet** is calculated as Enrolled − ≥ 4 tablet, and 1-3 tablet is always 0.
   - A month can be marked as *Vacation* or *Nil (all 00)*.
   - Includes data from April 2023 to October 2026.
 - **Forwarding**: U.C. forwarding letter for the Mid-Day Meal. The month and year change per letter, and the Ref No. and Date are saved for each month.
 
-Each page can be downloaded as a one-page A4 PDF, or printed.
+Each page can be downloaded as a PDF (A4 for IFA and Forwarding, A3 for Return), or printed.
 
 ## Data
 
