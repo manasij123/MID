@@ -14,7 +14,7 @@
 .rf summary .nt{float:right;color:var(--accent);font-weight:600}
 .rf table.st{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px}
 .rf table.st th,.rf table.st td{border:1px solid var(--line);padding:2px;text-align:center}
-.rf table.st th{background:#f9fafb;font-weight:600;font-size:11px}
+.rf table.st th{background:var(--bg);font-weight:600;font-size:11px}
 .rf table.st input{padding:3px;text-align:center;border-radius:5px;min-width:0}
 .rf table.st td.cl{font-weight:600;white-space:nowrap;font-family:"Noto Sans Bengali",sans-serif}
 .pagebar.wide{width:auto;max-width:none}

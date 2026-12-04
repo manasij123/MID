@@ -1,45 +1,75 @@
 # Monthly Important Document (MID)
 
-A single-page web app for preparing monthly school documents. Open `index.html` in a browser (Chrome recommended). No installation is needed.
+A web app for preparing monthly school documents. It is plain HTML, CSS and JavaScript with no build step: `index.html` also opens by double-clicking.
 
 ## Tabs
 
+- **Dashboard**: which document is done in which month of the year. Click a cell to open that document and month.
 - **Return**: Monthly Return, two A3 landscape pages.
-  - Enter working days, leave, pay and student data for each month. A new month starts from a copy of the last saved month.
-  - Calculated automatically: the date range, leave totals for the year, DA (38%), gross pay, deductions, net pay, student totals and the attendance total.
-  - Fonts follow the docx: SolaimanLipi for Bangla and Aparajita for English values. They are used when installed on the computer, or when uploaded once under Return → *ফন্ট*. Otherwise Noto Serif Bengali and Times are used.
-- **IFA Report**: Monthly Compliance Report of IFA Supplementation, one month per A4 page.
-  - Type **≥ 4 tablet** for each class. **0 tablet** is calculated as Enrolled − ≥ 4 tablet, and 1-3 tablet is always 0.
-  - A month can be marked as *Vacation* or *Nil (all 00)*.
-  - Includes data from April 2023 to October 2026.
-- **Forwarding**: U.C. forwarding letter for the Mid-Day Meal. The month and year change per letter, and the Ref No. and Date are saved for each month.
+  - The form is in four steps: this month, teachers, students, school. A step shows ✓ when its main data is in, and ! when a value cannot be right (for example more working days than the month has).
+  - A new month starts from a copy of the last saved month.
+  - Calculated automatically: the date range, leave totals for the year, DA, gross pay, deductions, net pay, student totals and the attendance total.
+  - Fonts follow the docx: SolaimanLipi for Bangla, Aparajita for English values, Calibri for the dates. They are used when installed on the computer, or when uploaded once under Settings → Fonts.
+- **IFA Report**: Monthly Compliance Report of IFA Supplementation, one month per A4 page. Type **≥ 4 tablet** for each class; **0 tablet** = enrolled − ≥ 4 tablet; 1-3 tablet is always 0. A month can be marked as vacation or nil.
+- **Forwarding**: U.C. forwarding letter for the Mid-Day Meal; Ref No. and date are saved per month.
+- **Settings**: school and letter text, signatures and stamp, fonts, backup, server and account.
 
-Each page can be downloaded as a PDF (A4 for IFA and Forwarding, A3 for Return), or printed.
+One month bar at the top selects the month for every tab. **Whole month PDF** puts the Return (A3), IFA and Forwarding (A4) of the month into one PDF. On a phone, the **Form | Preview** switch shows the form or the pages. The moon button switches dark mode (the paper pages stay white).
+
+The paper pages (Return, IFA, Forwarding) follow the original documents exactly; the app around them does not change them.
+
+## Data: without or with a server
+
+**Without a server** (`js/config.js` empty, the default): data is kept only in this browser. Use Settings → Backup to keep a copy.
+
+**With a server** (Supabase): sign-in, the same data on every device, live updates, and a client who can only view until the admin switches **Client editing** on. The database itself enforces this (`supabase/setup.sql`):
+
+| | admin | client |
+|---|---|---|
+| see all documents | yes | yes |
+| change data | yes | only while Client editing is on |
+| change signatures/stamp | yes | never |
+| switch client editing | yes | no |
+| see the change history | yes | no |
+
+### Setting up the server (Supabase)
+
+1. Create a free account at supabase.com and a **New project** (region: Mumbai). Keep the database password safe.
+2. **SQL Editor → New query**: paste all of `supabase/setup.sql` and **Run**.
+3. **Authentication → Users → Add user**: create yourself and the client with email and password (tick "Auto confirm user").
+4. **SQL Editor**: put the two emails into `supabase/members.sql` and **Run**. It ends by listing both people with their role (admin / client).
+5. **Authentication → Sign In / Providers → Email**: turn off "Allow new users to sign up", so nobody else can create an account.
+6. **Project Settings → API**: put the **Project URL** and the **anon public** key into `js/config.js`. **Never put the `service_role` key anywhere.**
+7. Open the site and sign in as admin. If the server is empty it asks whether to upload this browser's earlier data — answer yes. Then upload the signatures and stamp under Settings → Signature & stamp.
+
+On Supabase's free plan a project pauses after a week without any use; it can be restarted from the dashboard.
+
+## Signatures and stamp
+
+They are never part of the website or this repository (`js/signs.js` and `items/` are in `.gitignore`). Upload them under Settings → Signature & stamp: without a server they stay in that browser; with a server they are stored there and only signed-in members can read them. An uploaded SVG is cropped to its ink, and signatures are recoloured #001CAB. Backup files contain the signatures: keep them private.
 
 ## Files
 
 ```
-index.html          page structure (tabs, forms)
-css/base.css        layout, controls, A4 paper
-css/forwarding.css  forwarding letter
-css/ifa.css         IFA booklet page
+index.html          page structure (top bar, tabs, forms, dialogs)
+css/base.css        look of the app, dark mode, phone layout
+css/forwarding.css  forwarding letter page
+css/ifa.css         IFA page
 css/return.css      Monthly Return (A3) and its fonts
 css/print.css       print / page sizes
+js/config.js        server address (empty = no server)
 js/data.js          constants and IFA data from the booklet
-js/core.js          storage, helpers, month selection, tabs
-js/pdf.js           PDF download and print
+js/core.js          storage, the month bar, tabs, save status, read-only mode
+js/pdf.js           PDF download (one page, one document, or the whole month)
 js/forwarding.js    Forwarding tab
 js/ifa.js           IFA tab
-js/return.js        Monthly Return tab
+js/return.js        Monthly Return tab (steps and checks)
+js/dashboard.js     Dashboard tab
+js/settings.js      Settings tab, signature/stamp upload
 js/fonts.js         SolaimanLipi / Aparajita upload
 js/backup.js        Backup / Restore
+js/cloud.js         server: sign-in, saving, live updates, client editing
 js/main.js          start-up
+supabase/setup.sql  database tables and rules (run once in Supabase)
+supabase/members.sql who may sign in, and as admin or client
 ```
-
-Plain HTML, CSS and JavaScript with no build step: the app still opens by double-clicking `index.html`.
-
-## Data
-
-Data is saved in the browser (localStorage). Use **Backup** to download a copy, and **Restore** to load it on another computer or browser.
-
-Signature and stamp images are not included. Add them under Forwarding → *School & letter settings*.

@@ -4,12 +4,12 @@
 .paper.a3{page:a3l}
 @media print{
   body{background:#fff}
-  header.app,nav.tabs,.panel,.noprint{display:none!important}
+  header.app,nav.tabs,.panel,.noprint,.mview,dialog,.login{display:none!important}
   main{padding:0}
   .tab{display:none!important}
   .tab.active{display:block!important}
-  .preview-wrap{overflow:visible;padding:0}
-  .paper{box-shadow:none;margin:0;width:210mm;min-height:0;height:296mm;overflow:hidden;page-break-after:always;break-after:page}
+  .preview-wrap{display:block!important;overflow:visible;padding:0}
+  .paper{box-shadow:none;margin:0;width:210mm;min-height:0;height:296mm;overflow:hidden;page-break-after:always;break-after:page;zoom:1!important}
   .paper:last-child{page-break-after:auto;break-after:auto}
   .paper.skip{display:none}
   .paper.a3{width:420mm;height:296mm}

@@ -24,10 +24,12 @@ function seedRet(){
   nov.T[0].lv.cl={m:"1",yb:""}; nov.T[1].lv.cl={m:"1",yb:""};      // -> 13 and 10, as in the November docx
   return {"2026-10":oct,"2026-11":nov};
 }
-state.ret=state.ret||{};
-if(!state.ret.months){ state.ret.months=seedRet(); }
-state.ret.school=Object.assign({},DEFAULT_SCHOOL,state.ret.school||{});
-sel.ret={y:state.ui.retY??prev.getFullYear(), m:state.ui.retM??prev.getMonth()};
+function normalizeRet(){
+  state.ret=state.ret||{};
+  if(!state.ret.months) state.ret.months=CLOUD_ON?{}:seedRet();   // with a server the data comes from there
+  state.ret.school=Object.assign({},DEFAULT_SCHOOL,state.ret.school||{});
+}
+normalizeRet();
 
 const N=v=>{const x=parseFloat(String(v??"").replace(/[^0-9.]/g,""));return isNaN(x)?0:x;};
 const has=v=>/\d/.test(String(v??""));
@@ -65,18 +67,20 @@ const retDate=(y,m,d)=>`${p2(d)}-${p2(m+1)}-${y}`;
 
 /* ---------- form ---------- */
 function retInput(label,path,val,attrs=""){return `<div><label>${label}</label><input data-p="${path}" value="${esc(val??"")}" ${attrs}></div>`;}
+const RSTEPS=["This month","Teachers","Students","School"];
 function renderRetControls(){
-  yearOptions($("retYear"),sel.ret.y);
-  monthButtons($("retMonths"),"ret",k=>!!state.ret.months[k]);
   const k=key(sel.ret.y,sel.ret.m), r=retRec(k);
-  $("retTitle").textContent=`Data — ${MONTHS[sel.ret.m]} ${sel.ret.y}`+(state.ret.months[k]?"":" (not saved yet — copied from last month)");
-  const sc=state.ret.school;
+  $("retTitle").innerHTML=`Data — ${monthName(sel.ret.y,sel.ret.m)}`+(state.ret.months[k]?"":`<span class="sub">not saved yet — copied from last month</span>`);
+  if($("retForm").contains(document.activeElement)&&document.activeElement.matches("input,select,textarea")) return;   // typing: keep the inputs
+  const sc=state.ret.school, next=i=>i<3?`<button class="btn next" data-go="${i+1}">Next: ${RSTEPS[i+1]} →</button>`:"";
   let h=`<div class="rf">
+  <div data-step="0">
   <fieldset><legend>এই মাস</legend>
     <div class="g3">${retInput("মোট কার্য দিবস","wd",r.wd,'inputmode="numeric"')}${retInput("মহার্ঘ ভাতা %","da",r.da,'inputmode="decimal"')}
       <div><label>তারিখ</label><div class="out">01 – ${daysIn(sel.ret.y,sel.ret.m)} ${MONTHS[sel.ret.m].slice(0,3)}</div></div></div>
     <div class="g3">${retInput("পরিদর্শিত হয়েছে কিনা","insp.0",r.insp[0])}${retInput("কার দ্বারা","insp.1",r.insp[1])}${retInput("বর্ষে পরিদর্শন সংখ্যা","insp.2",r.insp[2])}</div>
-  </fieldset>`;
+  </fieldset>${next(0)}</div>
+  <div data-step="1">`;
   r.T.forEach((t,i)=>{
     const P=`T.${i}.`, c=pay(r,t);
     h+=`<details class="t" ${i<2?"open":""}><summary>${esc(t.name||"Teacher "+(i+1))} <span class="nt" data-c="net.${i}">${c.net??""}</span></summary>
@@ -102,34 +106,67 @@ function renderRetControls(){
       </details></details>`;
   });
   if(r.T.length<MAX_T) h+=`<button class="btn" style="margin-top:8px;width:100%" id="retAddT">+ Add teacher</button>`;
+  h+=`${next(1)}</div>
+  <div data-step="2">`;
   // students
   h+=`<fieldset><legend>ছাত্র-ছাত্রী (ছাত্র / ছাত্রী)</legend>
-    <table class="st"><tr><th>শ্রেণী</th><th></th>${SCATS.map(([,l])=>`<th>${l}</th>`).join("")}<th>সংখ্যালঘু</th><th>গড় উপস্থিতি</th></tr>
+    <div class="tablewrap"><table class="st"><tr><th>শ্রেণী</th><th></th>${SCATS.map(([,l])=>`<th>${l}</th>`).join("")}<th>সংখ্যালঘু</th><th>গড় উপস্থিতি</th></tr>
     ${r.S.map((s,j)=>[0,1].map(g=>`<tr>${g?"":`<td class="cl" rowspan="2">${SCLASSES[j].replace("*","")}</td>`}<td>${g?"ছাত্রী":"ছাত্র"}</td>
       ${[...SCATS.map(([c])=>c),"min"].map(c=>`<td><input inputmode="numeric" data-p="S.${j}.${c}.${g}" value="${esc(s[c][g])}"></td>`).join("")}
       ${g?"":`<td rowspan="2"><input inputmode="decimal" data-p="S.${j}.att" value="${esc(s.att)}"></td>`}</tr>`).join("")).join("")}
-    </table><p class="hint">মোট সংখ্যা = সাধারণ + তপশিলী জাতি + তপশিলী উপজাতি + অনগ্রসর (auto)। গড় উপস্থিতির "মোট" auto।</p>
-  </fieldset>
-  <details><summary>বিদ্যালয়ের তথ্য</summary><div class="g2">
+    </table></div><p class="hint">মোট সংখ্যা = সাধারণ + তপশিলী জাতি + তপশিলী উপজাতি + অনগ্রসর (auto)। গড় উপস্থিতির "মোট" auto।</p>
+  </fieldset>${next(2)}</div>
+  <div data-step="3"><fieldset><legend>বিদ্যালয়ের তথ্য</legend><div class="g2">
     ${[["no","নং"],["village","গ্রাম / শহর"],["po","ডাকঘর"],["gp","গ্রাম পঞ্চায়েত / পৌরসভা"],["code","স্কুল কোড নং"],["circle","চক্রের নাম"],["ward","পৌরসভা ও ওয়ার্ড নং"],["land","জমির পরিমাণ (একর)"],["rooms","ব্যবহার যোগ্য কক্ষ"],["para","পার্শ শিক্ষক সংখ্যা"]]
       .map(([f,l])=>`<div><label>${l}</label><input data-s="${f}" value="${esc(sc[f])}"></div>`).join("")}
     <div><label>গৃহের অবস্থা</label><select data-s="house">${[["pakka","পাকা"],["kacha","কাঁচা"],["semi","অর্দ্ধপাকা"]].map(([v,l])=>`<option value="${v}" ${sc.house===v?"selected":""}>${l}</option>`).join("")}</select></div>
-  </div></details>
+  </div></fieldset></div>
   ${state.ret.months[k]?`<button class="btn danger" style="margin-top:10px" id="retClear">Clear this month</button>`:""}</div>`;
   $("retForm").innerHTML=h;
+  retShowStep(); retValidate();
+}
+// which part of the form is shown; ✓ when the part has its main data, ! when something is wrong
+function retShowStep(){ const s=state.ui.retStep||0;
+  $("retForm").querySelectorAll(".rf>[data-step]").forEach(x=>x.hidden=+x.dataset.step!==s); }
+function retSteps(bad){
+  const s=state.ui.retStep||0, r=retRec(key(sel.ret.y,sel.ret.m));
+  const done=[has(r.wd), r.T.length>0&&r.T.every(t=>!t.name||has(t.basic)), r.S.some(x=>has(x.att)), !!state.ret.school.code];
+  $("retSteps").innerHTML=RSTEPS.map((n,i)=>`<button role="tab" data-step="${i}" aria-selected="${i===s}" class="${i===s?"on":""} ${bad[i]?"err":done[i]?"done":""}">${i+1} ${n}${bad[i]?" !":done[i]?" ✓":""}</button>`).join("");
+}
+function retGo(i){ state.ui.retStep=i; saveUi(); retShowStep(); retValidate(); $("retSteps").scrollIntoView({block:"nearest"}); }
+$("retSteps").addEventListener("click",e=>{const b=e.target.closest("button"); if(b) retGo(+b.dataset.step);});
+// red mark and a short note under a value that cannot be right
+function retValidate(){
+  const k=key(sel.ret.y,sel.ret.m), r=retRec(k), dim=daysIn(sel.ret.y,sel.ret.m), bad=[0,0,0,0];
+  $("retForm").querySelectorAll("input[data-p],input[data-yl]").forEach(inp=>{
+    const v=inp.value.trim(), p=inp.dataset.p||""; let msg="";
+    const numeric=inp.inputMode==="numeric"||inp.inputMode==="decimal";
+    if(v&&numeric&&!/^[0-9]*\.?[0-9]*$/.test(v)) msg="Numbers only (0-9)";
+    else if((p==="wd"||/\.lv\.\w+\.m$/.test(p))&&v&&N(v)>dim) msg=`This month has ${dim} days`;
+    else if(/^S\.\d+\.att$/.test(p)&&v){ const s=r.S[+p.split(".")[1]];
+      const tot=[0,1].reduce((a,g)=>a+SCATS.reduce((x,[c])=>x+N(s[c][g]),0),0);
+      if(tot&&N(v)>tot) msg=`This class has ${tot} students`; }
+    inp.classList.toggle("bad",!!msg); inp.setAttribute("aria-invalid",msg?"true":"false");
+    let em=inp.nextElementSibling;
+    if(!em||!em.classList.contains("errmsg")){ if(!msg) return; em=document.createElement("span"); em.className="errmsg"; inp.after(em); }
+    em.textContent=msg;
+    if(msg){ const st=inp.closest(".rf>[data-step]"); if(st) bad[+st.dataset.step]++; }
+  });
+  retSteps(bad); return bad;
 }
 function setPath(o,path,v){const ps=path.split(".");let x=o;for(let i=0;i<ps.length-1;i++)x=x[ps[i]];x[ps.at(-1)]=v;}
 function retChanged(){
-  save(); flash($("retSaved"),"✓ Saved "+MONTHS[sel.ret.m]+" "+sel.ret.y);
+  save(); flash($("retSaved"),"✓ Saved "+monthName(sel.ret.y,sel.ret.m));
   const k=key(sel.ret.y,sel.ret.m), r=retRec(k);
   r.T.forEach((t,i)=>{const c=pay(r,t);
     document.querySelectorAll(`[data-c$=".${i}"]`).forEach(el=>{const f=el.dataset.c.split(".")[0];
       el.textContent=f==="net"?(c.net??""):(f==="net2"?c.net:c[f])??"–";});
     LEAVES.forEach(([l])=>{const el=document.querySelector(`[data-yl="${i}.${l}"]`); if(el&&document.activeElement!==el) el.value=leaveYear(k,i,l)||"";});});
-  monthButtons($("retMonths"),"ret",k=>!!state.ret.months[k]);
-  renderRet();
+  $("retTitle").querySelector(".sub")?.remove();
+  retValidate(); renderRet();
 }
 $("retForm").addEventListener("input",e=>{
+  if(READONLY) return;
   const t=e.target, k=key(sel.ret.y,sel.ret.m);
   if(t.dataset.p){ const r=retStore(k); setPath(r,t.dataset.p,t.value); retChanged(); }
   else if(t.dataset.yl){ // typed a year total by hand: keep it as an adjustment on top of last month's total
@@ -137,18 +174,17 @@ $("retForm").addEventListener("input",e=>{
     lv.yb=""; const without=leaveYear(k,+i,l); lv.yb=has(t.value)?String(N(t.value)-without):""; retChanged(); }
   else if(t.dataset.s){ state.ret.school[t.dataset.s]=t.value; save(); renderRet(); }
 });
-$("retForm").addEventListener("change",e=>{ if(e.target.dataset.s){ state.ret.school[e.target.dataset.s]=e.target.value; save(); renderRet(); } });
+$("retForm").addEventListener("change",e=>{ if(READONLY) return; if(e.target.dataset.s){ state.ret.school[e.target.dataset.s]=e.target.value; save(); renderRet(); } });
 $("retForm").addEventListener("click",e=>{
-  const b=e.target.closest("button"); if(!b) return; const k=key(sel.ret.y,sel.ret.m);
+  const b=e.target.closest("button"); if(!b||READONLY) return; const k=key(sel.ret.y,sel.ret.m);
+  if(b.dataset.go){ retGo(+b.dataset.go); return; }
   if(b.id==="retAddT"){ const r=retStore(k); r.T.push(blankTeacher()); save(); renderRetControls(); renderRet(); }
   else if(b.dataset.rmt){ const r=retStore(k), i=+b.dataset.rmt;
-    if(!confirm(`Remove ${r.T[i].name||"this teacher"} from ${MONTHS[sel.ret.m]} ${sel.ret.y}? (Later new months copy this list.)`)) return;
+    if(!confirm(`Remove ${r.T[i].name||"this teacher"} from ${monthName(sel.ret.y,sel.ret.m)}? (Later new months copy this list.)`)) return;
     r.T.splice(i,1); save(); renderRetControls(); renderRet(); }
-  else if(b.id==="retClear"){ if(!confirm(`Clear Monthly Return of ${MONTHS[sel.ret.m]} ${sel.ret.y}?`)) return;
+  else if(b.id==="retClear"){ if(!confirm(`Clear Monthly Return of ${monthName(sel.ret.y,sel.ret.m)}?`)) return;
     delete state.ret.months[k]; save(); renderRetControls(); renderRet(); }
 });
-$("retYear").addEventListener("change",e=>{sel.ret.y=+e.target.value;state.ui.retY=sel.ret.y;save();renderRetControls();renderRet();});
-$("retMonths").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sel.ret.m=+b.dataset.m;state.ui.retM=sel.ret.m;save();renderRetControls();renderRet();});
 
 /* ---------- the two A3 pages ---------- */
 function retPages(y,m){
@@ -281,10 +317,10 @@ function fitRetZoom(){
 }
 function renderRet(){
   const {y,m}=sel.ret, [a,b]=retPages(y,m);
-  $("retPreview").innerHTML=`<div class="pagebar wide noprint"><span>${MONTHS[m]} ${y} — Page 1 (‘ক’ অংশ)</span>
-      <span><button class="btn primary" data-retdl="0">⬇ Download page 1</button></span></div>
+  $("retPreview").innerHTML=`<div class="pagebar wide noprint"><span>${monthName(y,m)} — Page 1 (‘ক’ অংশ)</span>
+      <span><button class="btn primary" data-retdl="0">${ICON.dl}Download page 1</button></span></div>
     <div class="zoomwrap"><div class="paper a3">${a}</div></div>
-    <div class="pagebar wide noprint"><span>Page 2 (‘খ’ ও ‘গ’ অংশ)</span><span><button class="btn primary" data-retdl="1">⬇ Download page 2</button></span></div>
+    <div class="pagebar wide noprint"><span>Page 2 (‘খ’ ও ‘গ’ অংশ)</span><span><button class="btn primary" data-retdl="1">${ICON.dl}Download page 2</button></span></div>
     <div class="zoomwrap"><div class="paper a3">${b}</div></div>`;
   fitRetZoom(); drawDiagonals($("retPreview"));
 }
@@ -293,4 +329,4 @@ const retFile=s=>`Monthly_Return_${MONTHS[sel.ret.m]}_${sel.ret.y}${s||""}.pdf`;
 $("retPreview").addEventListener("click",e=>{const b=e.target.closest("button[data-retdl]"); if(!b) return;
   const i=+b.dataset.retdl; downloadPdf([$("retPreview").querySelectorAll(".paper")[i]],retFile("_page"+(i+1)),b,A3);});
 $("retDl").onclick=e=>downloadPdf([...$("retPreview").querySelectorAll(".paper")],retFile(),e.currentTarget,A3);
-window.addEventListener("resize",()=>{ if(state.ui.tab==="ret"){fitRetZoom();drawDiagonals($("retPreview"));} });
+window.addEventListener("resize",()=>{ if(activeTab()==="ret"){fitRetZoom();drawDiagonals($("retPreview"));} });

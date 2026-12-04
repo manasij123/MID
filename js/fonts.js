@@ -15,7 +15,7 @@ function applyFonts(){
   const show=()=>{ const bn=fontAvail("SolaimanLipi","monospace")||!!f.bn, ap=fontAvail("Aparajita","monospace")||!!f.ap;
     $("fontStatus").innerHTML=`SolaimanLipi: ${bn?"✓ আছে":"✗ নেই — ইনস্টল বা আপলোড করুন"}<br>Aparajita: ${ap?"✓ আছে":"✗ নেই — ইনস্টল বা আপলোড করুন"}`;};
   (document.fonts?document.fonts.load('12pt "MID Bangla"').then(()=>document.fonts.load('12pt "MID Latin"')):Promise.resolve())
-    .catch(()=>{}).then(()=>{show(); if(state.ui.tab==="ret"){fitRetZoom();drawDiagonals($("retPreview"));}});
+    .catch(()=>{}).then(()=>{show(); if(activeTab()==="ret"){fitRetZoom();drawDiagonals($("retPreview"));}});
 }
 [["fontBn","bn"],["fontAp","ap"]].forEach(([id,k])=>$(id).addEventListener("change",e=>{
   const file=e.target.files[0]; if(!file) return; const rd=new FileReader();

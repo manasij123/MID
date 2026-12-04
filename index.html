@@ -5,51 +5,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monthly Important Document (MID)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Noto+Serif+Bengali:wght@400;700&family=Noto+Sans+Bengali:wght@400;700&family=Tinos:wght@400;700&family=Noto+Serif:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Noto+Serif+Bengali:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Tinos:wght@400;700&family=Noto+Serif:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/forwarding.css">
 <link rel="stylesheet" href="css/ifa.css">
 <link rel="stylesheet" href="css/return.css">
 <link rel="stylesheet" href="css/print.css">
 </head>
-<body>
+<body data-tab="dash" data-mview="form">
 <header class="app">
-  <h1>Monthly Important Document <small>(MID)</small></h1>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg>
+    <h1>Monthly Important Document <small>MID</small></h1>
+  </div>
+  <div class="monthbar" role="group" aria-label="Choose month">
+    <button class="ib" id="mPrev" aria-label="Previous month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+    <select id="mMonth" aria-label="Month"></select>
+    <select id="mYear" aria-label="Year"></select>
+    <button class="ib" id="mNext" aria-label="Next month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
   <div class="hdr-actions">
-    <button class="btn ghost" id="btnExport" title="Download a backup of all saved data">⬇ Backup</button>
-    <button class="btn ghost" id="btnImport" title="Restore data from a backup file">⬆ Restore</button>
-    <input type="file" id="importFile" accept="application/json,.json" hidden>
+    <span class="status" id="saveStatus" role="status" aria-live="polite"></span>
+    <label class="switch admin-only cloud-only" title="When on, the client can change the data">
+      <input type="checkbox" id="editSwitch"><span class="knob" aria-hidden="true"></span>Client editing
+    </label>
+    <span class="who cloud-only" id="whoAmI"></span>
+    <button class="btn ghost" id="btnAll"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Whole month PDF</button>
+    <button class="btn ghost ib" id="btnDark" aria-label="Dark mode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+    <button class="btn ghost cloud-only" id="btnLogout">Log out</button>
   </div>
 </header>
-<nav class="tabs" id="tabs">
-  <button data-tab="ret">Return</button>
-  <button data-tab="ifa">IFA Report</button>
-  <button data-tab="fwd">Forwarding</button>
+<nav class="tabs" id="tabs" role="tablist">
+  <button data-tab="dash" role="tab">Dashboard</button>
+  <button data-tab="ret" role="tab">Return</button>
+  <button data-tab="ifa" role="tab">IFA Report</button>
+  <button data-tab="fwd" role="tab">Forwarding</button>
+  <button data-tab="set" role="tab">Settings</button>
 </nav>
+<div class="mview" id="mview" role="group" aria-label="Show on phone">
+  <button data-v="form" class="edit-only">Form</button><button data-v="preview">Preview</button>
+</div>
 
 <main>
+  <!-- ================= DASHBOARD ================= -->
+  <section class="tab" id="tab-dash"><div id="dash"></div></section>
+
   <!-- ================= RETURN ================= -->
   <section class="tab" id="tab-ret">
     <div class="panel">
-      <h2>Monthly Return</h2>
-      <div class="row">
-        <div><label>Year</label><select id="retYear"></select></div>
+      <h2 id="retTitle">Monthly Return</h2>
+      <div class="edit-only">
+        <div class="steps" id="retSteps" role="tablist" aria-label="Form parts"></div>
+        <div id="retForm"></div>
+        <div class="saved" id="retSaved"></div>
       </div>
-      <label>Month (green dot = saved)</label>
-      <div class="months" id="retMonths"></div>
-      <h3 id="retTitle">Data</h3>
-      <div id="retForm"></div>
-      <div class="saved" id="retSaved"></div>
-      <details class="fonts"><summary>ফন্ট (SolaimanLipi / Aparajita)</summary>
-        <p class="hint">পেজগুলো docx-এর মতো <b>SolaimanLipi</b> (বাংলা) আর <b>Aparajita</b> (ইংরেজি সংখ্যা/লেখা) ফন্টে দেখায়। কম্পিউটারে ফন্ট ইনস্টল থাকলে নিজে থেকেই কাজ করবে। না থাকলে .ttf ফাইল এখানে একবার দিন, ব্রাউজারে সেভ থাকবে।</p>
-        <div class="row"><div><label>SolaimanLipi.ttf</label><input type="file" id="fontBn" accept=".ttf,.otf,.woff,.woff2"></div>
-        <div><label>Aparajita (aparaj.ttf)</label><input type="file" id="fontAp" accept=".ttf,.otf,.woff,.woff2"></div></div>
-        <div class="hint" id="fontStatus"></div>
-        <button class="btn" id="fontClear" style="margin-top:6px">Remove uploaded fonts</button>
-      </details>
+      <p class="hint ro-note">View only: you do not have permission to change the data.</p>
       <h3>Download / Print</h3>
-      <button class="btn primary" style="width:100%" id="retDl">⬇ Download PDF (2 pages, A3)</button>
-      <button class="btn" style="width:100%;margin-top:6px" data-print>🖨 Print (A3 landscape)</button>
+      <button class="btn primary wide" id="retDl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Download PDF (2 pages, A3)</button>
+      <button class="btn wide" data-print>Print (A3 landscape)</button>
     </div>
     <div class="preview-wrap" id="retPreview"></div>
   </section>
@@ -57,38 +70,34 @@
   <!-- ================= IFA ================= -->
   <section class="tab" id="tab-ifa">
     <div class="panel">
-      <h2>IFA Report</h2>
-      <div class="row">
-        <div><label>Year</label><select id="ifaYear"></select></div>
+      <h2 id="ifaEditTitle">IFA Report</h2>
+      <div class="edit-only">
+        <label for="ifaMode">Month status</label>
+        <select id="ifaMode">
+          <option value="">Normal (tablet data)</option>
+          <option value="vac">Vacation (prints VACATION)</option>
+          <option value="nil">Nil – no tablets (all 00)</option>
+        </select>
+        <div class="tablewrap">
+        <table class="ifa-entry">
+          <thead>
+            <tr><th rowspan="2">Class</th><th colspan="2">Enrolled</th><th rowspan="2" title="Maximum attendance in the reporting month">Max att.</th><th colspan="3">Girls – tablets</th><th colspan="3">Boys – tablets</th></tr>
+            <tr><th>G</th><th>B</th><th>0</th><th>1-3</th><th>≥4</th><th>0</th><th>1-3</th><th>≥4</th></tr>
+          </thead>
+          <tbody id="ifaEntry"></tbody>
+        </table>
+        </div>
+        <p class="hint">Type <b>≥4 tablet</b>. <b>0 tablet</b> = Enrolled − ≥4 (auto). 1-3 tablet is always 0. Red = ≥4 is more than enrolled. Saves automatically. A month with no enrolment entered uses the last month's enrolment.</p>
+        <div class="row" style="margin-top:8px">
+          <button class="btn" id="ifaCopyEnroll" title="Copy this month's enrolment to every later month of the year">Enrolment → rest of year</button>
+          <button class="btn danger" id="ifaClear">Clear month</button>
+        </div>
+        <div class="saved" id="ifaSaved"></div>
       </div>
-      <label>Month (green dot = data saved)</label>
-      <div class="months" id="ifaMonths"></div>
-
-      <h3 id="ifaEditTitle">Data</h3>
-      <label>Month status</label>
-      <select id="ifaMode">
-        <option value="">Normal (tablet data)</option>
-        <option value="vac">Vacation (prints VACATION)</option>
-        <option value="nil">Nil – no tablets (all 00)</option>
-      </select>
-      <table class="ifa-entry">
-        <thead>
-          <tr><th rowspan="2">Class</th><th colspan="2">Enrolled</th><th rowspan="2" title="Maximum attendance in the reporting month">Max att.</th><th colspan="3">Girls – tablets</th><th colspan="3">Boys – tablets</th></tr>
-          <tr><th>G</th><th>B</th><th>0</th><th>1-3</th><th>≥4</th><th>0</th><th>1-3</th><th>≥4</th></tr>
-        </thead>
-        <tbody id="ifaEntry"></tbody>
-      </table>
-      <p class="hint">Type <b>≥4 tablet</b>. <b>0 tablet</b> = Enrolled − ≥4 (auto). 1-3 tablet is always 0. Red = ≥4 is more than enrolled. Saves automatically. A month with no enrolment entered uses the last month's enrolment.</p>
-      <div class="row" style="margin-top:8px">
-        <button class="btn" id="ifaCopyEnroll" title="Copy this month's enrolment to every later month of the year">Enrolment → rest of year</button>
-        <button class="btn danger" id="ifaClear">Clear month</button>
-      </div>
-      <div class="saved" id="ifaSaved"></div>
-
+      <p class="hint ro-note">View only: you do not have permission to change the data.</p>
       <h3>Download / Print</h3>
-      <p class="hint" style="margin-top:0">Only the selected month is shown and downloaded.</p>
-      <button class="btn primary" style="width:100%;margin-top:4px" id="ifaDlMonth">⬇ Download PDF (this month)</button>
-      <button class="btn" style="width:100%;margin-top:6px" data-print>🖨 Print this month</button>
+      <button class="btn primary wide" id="ifaDlMonth"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Download PDF (this month)</button>
+      <button class="btn wide" data-print>Print</button>
     </div>
     <div class="preview-wrap" id="ifaPreview"></div>
   </section>
@@ -96,51 +105,108 @@
   <!-- ================= FORWARDING ================= -->
   <section class="tab" id="tab-fwd">
     <div class="panel">
-      <h2>Forwarding Letter</h2>
-      <div class="row">
-        <div><label>Year</label><select id="fwdYear"></select></div>
-      </div>
-      <label>Month of U.C. (green dot = saved)</label>
-      <div class="months" id="fwdMonths"></div>
-
-      <h3 id="fwdEditTitle">Letter details</h3>
-      <div class="row">
-        <div><label>Ref No.</label><input id="fwdRef" placeholder="blank = dotted line"></div>
-        <div><label>Date</label><input id="fwdDate" type="date"></div>
-      </div>
-      <div class="saved" id="fwdSaved"></div>
-
-      <button class="btn primary" style="width:100%;margin-top:10px" id="fwdDl">⬇ Download PDF</button>
-      <button class="btn" style="width:100%;margin-top:6px" data-print>🖨 Print</button>
-
-      <details>
-        <summary>School &amp; letter settings</summary>
-        <label>School name</label><input id="sName">
-        <label>Address line</label><input id="sAddr">
-        <label>Second line</label><input id="sLine2">
-        <label>To (one line each)</label><textarea id="sTo" rows="4"></textarea>
-        <label>Subject — use {MONTH} and {YEAR}</label><textarea id="sSub" rows="3"></textarea>
-        <label>Body paragraphs (blank line between) — {MONTH} {YEAR}</label><textarea id="sBody" rows="6"></textarea>
-        <label>Enclosure</label><input id="sEncl">
-        <label>Signature block (one line each)</label><textarea id="sSign" rows="3"></textarea>
-        <label>Head teacher's signature (SVG or picture) <span class="hint" id="stSig"></span></label><input type="file" id="sSigImg" accept="image/svg+xml,image/*">
-        <label>Stamp (SVG or picture) <span class="hint" id="stStamp"></span></label><input type="file" id="sStampImg" accept="image/svg+xml,image/*">
-        <label>Ajmira's signature, for Monthly Return page 1 (SVG or picture) <span class="hint" id="stAjmira"></span></label><input type="file" id="sAjmiraImg" accept="image/svg+xml,image/*">
-        <div class="row" style="margin-top:6px">
-          <button class="btn" id="rmSig">Remove signature</button>
-          <button class="btn" id="rmStamp">Remove stamp</button>
-          <button class="btn" id="rmAjmira">Remove Ajmira's signature</button>
+      <h2 id="fwdEditTitle">Forwarding Letter</h2>
+      <div class="edit-only">
+        <div class="row">
+          <div><label for="fwdRef">Ref No.</label><input id="fwdRef" placeholder="blank = dotted line"></div>
+          <div><label for="fwdDate">Date</label><input id="fwdDate" type="date"></div>
         </div>
-        <p class="hint">Settings are shared by all months. The signature and stamp appear on Forwarding, IFA and Monthly Return.
-          They are not part of the website: upload them once in each browser and they stay only in that browser.
-          An SVG is cropped to the ink and the signatures are coloured #001CAB. Backup files contain the signatures, so keep them private.</p>
-      </details>
+        <p class="hint">School name, address, letter text and signature: <a href="#" data-goset="school">Settings</a>.</p>
+        <div class="saved" id="fwdSaved"></div>
+      </div>
+      <p class="hint ro-note">View only: you do not have permission to change the data.</p>
+      <h3>Download / Print</h3>
+      <button class="btn primary wide" id="fwdDl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Download PDF</button>
+      <button class="btn wide" data-print>Print</button>
     </div>
     <div class="preview-wrap" id="fwdPreview"></div>
   </section>
+
+  <!-- ================= SETTINGS ================= -->
+  <section class="tab" id="tab-set">
+    <nav class="setnav" id="setNav" aria-label="Settings sections">
+      <button data-sec="school" class="edit-only">School &amp; letter</button>
+      <button data-sec="signs" class="edit-only admin-only">Signature &amp; stamp</button>
+      <button data-sec="fonts">Fonts</button>
+      <button data-sec="backup">Backup</button>
+      <button data-sec="server">Server &amp; account</button>
+    </nav>
+    <div class="setbody">
+      <div class="setsec edit-only" data-sec="school">
+        <h2>School &amp; letter</h2>
+        <p class="hint">Shared by all months. The school name is also printed on IFA and Return.</p>
+        <label for="sName">School name</label><input id="sName">
+        <label for="sAddr">Address line</label><input id="sAddr">
+        <label for="sLine2">Second line</label><input id="sLine2">
+        <label for="sTo">To (one line each)</label><textarea id="sTo" rows="4"></textarea>
+        <label for="sSub">Subject — use {MONTH} and {YEAR}</label><textarea id="sSub" rows="3"></textarea>
+        <label for="sBody">Body paragraphs (blank line between) — {MONTH} {YEAR}</label><textarea id="sBody" rows="6"></textarea>
+        <label for="sEncl">Enclosure</label><input id="sEncl">
+        <label for="sSign">Signature block (one line each)</label><textarea id="sSign" rows="3"></textarea>
+      </div>
+      <div class="setsec edit-only admin-only" data-sec="signs">
+        <h2>Signature &amp; stamp</h2>
+        <p class="hint">Used on Forwarding, IFA and Monthly Return. An SVG is cropped to the ink and signatures are coloured #001CAB. PNG or JPG also work.</p>
+        <div class="sigslots">
+          <div class="sigslot"><div class="sigprev" id="pvSig"></div><label for="sSigImg">Head teacher's signature <span id="stSig"></span></label><input type="file" id="sSigImg" accept="image/svg+xml,image/*"><button class="btn small" id="rmSig">Remove</button></div>
+          <div class="sigslot"><div class="sigprev" id="pvStamp"></div><label for="sStampImg">Stamp <span id="stStamp"></span></label><input type="file" id="sStampImg" accept="image/svg+xml,image/*"><button class="btn small" id="rmStamp">Remove</button></div>
+          <div class="sigslot"><div class="sigprev" id="pvAjmira"></div><label for="sAjmiraImg">Ajmira's signature (Return page 1) <span id="stAjmira"></span></label><input type="file" id="sAjmiraImg" accept="image/svg+xml,image/*"><button class="btn small" id="rmAjmira">Remove</button></div>
+        </div>
+        <p class="hint" id="signWhere"></p>
+      </div>
+      <div class="setsec" data-sec="fonts">
+        <h2>Fonts (SolaimanLipi / Aparajita)</h2>
+        <p class="hint">পেজগুলো docx-এর মতো <b>SolaimanLipi</b> (বাংলা) আর <b>Aparajita</b> (ইংরেজি সংখ্যা/লেখা) ফন্টে দেখায়। কম্পিউটারে ফন্ট ইনস্টল থাকলে নিজে থেকেই কাজ করবে। না থাকলে .ttf ফাইল এখানে একবার দিন, ব্রাউজারে সেভ থাকবে।</p>
+        <div class="row"><div><label for="fontBn">SolaimanLipi.ttf</label><input type="file" id="fontBn" accept=".ttf,.otf,.woff,.woff2"></div>
+        <div><label for="fontAp">Aparajita (aparaj.ttf)</label><input type="file" id="fontAp" accept=".ttf,.otf,.woff,.woff2"></div></div>
+        <div class="hint" id="fontStatus"></div>
+        <button class="btn" id="fontClear" style="margin-top:8px">Remove uploaded fonts</button>
+      </div>
+      <div class="setsec" data-sec="backup">
+        <h2>Backup</h2>
+        <p class="hint">Download a copy of all data as a file. It also contains the signatures and stamp, so keep it private.</p>
+        <div class="row">
+          <button class="btn" id="btnExport"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Download backup</button>
+          <button class="btn edit-only admin-only" id="btnImport">Restore from backup</button>
+        </div>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+      <div class="setsec" data-sec="server">
+        <h2>Server &amp; account</h2>
+        <div id="serverInfo"></div>
+      </div>
+    </div>
+  </section>
 </main>
 
+<!-- whole month in one PDF -->
+<dialog id="allDlg" aria-labelledby="allTitle">
+  <form method="dialog" class="dlg">
+    <h2 id="allTitle">Whole month in one PDF</h2>
+    <label class="chk"><input type="checkbox" id="allRet" checked> Monthly Return (2 pages, A3)</label>
+    <label class="chk"><input type="checkbox" id="allIfa" checked> IFA Report (1 page, A4)</label>
+    <label class="chk"><input type="checkbox" id="allFwd" checked> Forwarding letter (1 page, A4)</label>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" value="cancel">Cancel</button>
+      <button class="btn primary" id="allGo" value="go">Download PDF</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- sign in (only when a server is set up) -->
+<div class="login" id="login" hidden>
+  <form id="loginForm" class="dlg">
+    <h2>Sign in</h2>
+    <p class="hint">Monthly Important Document (MID)</p>
+    <label for="lEmail">Email</label><input type="email" id="lEmail" autocomplete="username" required>
+    <label for="lPass">Password</label><input type="password" id="lPass" autocomplete="current-password" required>
+    <button class="btn primary wide" style="margin-top:14px">Sign in</button>
+    <p class="err" id="lErr" role="alert"></p>
+  </form>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+<script src="js/config.js"></script>
 <script src="js/data.js"></script>
 <script src="js/signs.js"></script>
 <script src="js/core.js"></script>
@@ -148,8 +214,11 @@
 <script src="js/forwarding.js"></script>
 <script src="js/ifa.js"></script>
 <script src="js/return.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/settings.js"></script>
 <script src="js/fonts.js"></script>
 <script src="js/backup.js"></script>
+<script src="js/cloud.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

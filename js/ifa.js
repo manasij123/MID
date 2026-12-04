@@ -30,9 +30,8 @@ function calc(c){
     b0:entered? b-b4-b13:null};
 }
 function renderIfaControls(){
-  yearOptions($("ifaYear"),sel.ifa.y);
-  monthButtons($("ifaMonths"),"ifa",hasIfa);
-  $("ifaEditTitle").textContent=`Data — ${MONTHS[sel.ifa.m]} ${sel.ifa.y}`;
+  $("ifaEditTitle").textContent=`Data — ${monthName(sel.ifa.y,sel.ifa.m)}`;
+  if($("ifaEntry").contains(document.activeElement)) return;   // typing in it: keep the inputs
   const rows=monthData(key(sel.ifa.y,sel.ifa.m));
   const inp=(i,f,v)=>`<td><input inputmode="numeric" data-i="${i}" data-f="${f}" value="${esc(v)}"></td>`;
   $("ifaEntry").innerHTML=rows.map((c,i)=>{
@@ -44,28 +43,26 @@ function renderIfaControls(){
   $("ifaMode").value=modeOf(key(sel.ifa.y,sel.ifa.m));
 }
 $("ifaEntry").addEventListener("input",e=>{
-  const t=e.target; if(!t.dataset.f) return;
+  const t=e.target; if(!t.dataset.f||READONLY) return;
   t.value=t.value.replace(/[^0-9]/g,"");
   const k=key(sel.ifa.y,sel.ifa.m);
   const rows=monthData(k);
   // collect all inputs of the month (so inherited enrolment gets stored with it)
   $("ifaEntry").querySelectorAll("input").forEach(x=>{rows[+x.dataset.i][x.dataset.f]=x.value;});
   state.ifa[k]={...(state.ifa[k]||{}),cls:rows};
-  save(); flash($("ifaSaved"),"✓ Saved "+MONTHS[sel.ifa.m]+" "+sel.ifa.y);
+  save(); flash($("ifaSaved"),"✓ Saved "+monthName(sel.ifa.y,sel.ifa.m));
   rows.forEach((c,i)=>{const r=calc(c);
     $("g0-"+i).textContent=r.g0??"–";$("g0-"+i).classList.toggle("neg",r.g0<0);
     $("b0-"+i).textContent=r.b0??"–";$("b0-"+i).classList.toggle("neg",r.b0<0);});
-  monthButtons($("ifaMonths"),"ifa",hasIfa);
   renderIfa();
 });
-$("ifaYear").addEventListener("change",e=>{sel.ifa.y=+e.target.value;state.ui.ifaY=sel.ifa.y;save();renderIfaControls();renderIfa();});
-$("ifaMonths").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sel.ifa.m=+b.dataset.m;state.ui.ifaM=sel.ifa.m;save();renderIfaControls();renderIfa();});
 $("ifaMode").addEventListener("change",e=>{
+  if(READONLY) return;
   const k=key(sel.ifa.y,sel.ifa.m), v=e.target.value;
   const d=state.ifa[k]||{cls:monthData(k)};
   if(v) d.mode=v; else delete d.mode;
-  state.ifa[k]=d; save(); flash($("ifaSaved"),"✓ Saved "+MONTHS[sel.ifa.m]+" "+sel.ifa.y);
-  monthButtons($("ifaMonths"),"ifa",hasIfa); renderIfa();
+  state.ifa[k]=d; save(); flash($("ifaSaved"),"✓ Saved "+monthName(sel.ifa.y,sel.ifa.m));
+  renderIfa();
 });
 $("ifaPreview").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return;
@@ -76,12 +73,12 @@ $("ifaPreview").addEventListener("click",e=>{
 $("ifaDlMonth").onclick=e=>downloadPdf([$("ifaPreview").querySelector(".paper")],ifaFile(),e.currentTarget);
 $("ifaClear").onclick=()=>{
   const k=key(sel.ifa.y,sel.ifa.m);
-  if(!state.ifa[k]||!confirm(`Clear IFA data of ${MONTHS[sel.ifa.m]} ${sel.ifa.y}?`)) return;
+  if(READONLY||!state.ifa[k]||!confirm(`Clear IFA data of ${monthName(sel.ifa.y,sel.ifa.m)}?`)) return;
   delete state.ifa[k]; save(); renderIfaControls(); renderIfa();
 };
 $("ifaCopyEnroll").onclick=()=>{
   const {y,m}=sel.ifa, src=enrollFor(key(y,m));
-  if(!confirm(`Copy this enrolment to ${MONTHS[m]}–December ${y}? (Tablet numbers stay as they are.)`)) return;
+  if(READONLY||!confirm(`Copy this enrolment to ${MONTHS[m]}–December ${y}? (Tablet numbers stay as they are.)`)) return;
   for(let i=m;i<12;i++){
     const k=key(y,i), rows=monthData(k);
     rows.forEach((c,j)=>{c.g=src[j].g;c.b=src[j].b;});
@@ -124,8 +121,9 @@ function ifaPage(y,m){
 const schoolTitle=()=>String(state.settings.name||"").toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
 function renderIfa(){
   const {y,m}=sel.ifa;
-  $("ifaPreview").innerHTML=`<div class="pagebar noprint"><span>${MONTHS[m]} ${y}</span>
-      <span><button class="btn" data-ifaprint>🖨 Print</button> <button class="btn primary" data-ifadl>⬇ Download PDF</button></span></div>
+  $("ifaPreview").innerHTML=`<div class="pagebar noprint"><span>${monthName(y,m)}</span>
+      <span><button class="btn" data-ifaprint>${ICON.print}Print</button> <button class="btn primary" data-ifadl>${ICON.dl}Download PDF</button></span></div>
     <div class="paper">${ifaPage(y,m)}</div>`;
+  fitPaperZoom();
 }
 const ifaFile=()=>`IFA_Report_${MONTHS[sel.ifa.m]}_${sel.ifa.y}.pdf`;
