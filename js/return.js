@@ -174,7 +174,7 @@ function retPages(y,m){
   const page1=`<div class="ret">
     <div style="display:flex;align-items:flex-end;justify-content:flex-end;gap:4mm">
       <span class="ttl" style="margin-right:auto;margin-left:72mm">মুর্শিদাবাদ জেলা প্রাথমিক বিদ্যালয় সংসদ</span>
-      <span class="b" style="font-size:12.5pt;white-space:nowrap">বিদ্যালয়ের মাসিক বিবরণী<span class="dots">…</span><span class="v en" style="font-size:10.5pt;position:relative;top:-1.2mm">${d1}</span><span class="dots">……</span> তারিখ হতে<span class="dots">…</span><span class="v en" style="font-size:10.5pt;position:relative;top:-1.2mm">${d2}</span><span class="dots">……</span> তারিখ পর্যন্ত</span></div>
+      <span class="b" style="font-size:12.5pt;white-space:nowrap">বিদ্যালয়ের মাসিক বিবরণী<span class="dots">…</span><span class="v dt" style="position:relative;top:-1.2mm">${d1}</span><span class="dots">……</span> তারিখ হতে<span class="dots">…</span><span class="v dt" style="position:relative;top:-1.2mm">${d2}</span><span class="dots">……</span> তারিখ পর্যন্ত</span></div>
     <div class="l"><span><b>মাসের মোট কার্য দিবস</b> ${fld(has(r.wd)?r.wd+" days":"",3,3)}</span><span><b>বিদ্যালয়ের নাম</b> ${fld(schoolTitle(),2,2)}</span><span><b>নং</b>${fld(sc.no,3,3)}</span><span><b>গ্রাম / শহর</b> ${fld(sc.village,3,3)}</span><span><b>ডাকঘর</b> ${fld(sc.po,3,3)}</span></div>
     <div class="l"><span><b>গ্রাম পঞ্চায়েত / পৌরসভা</b> ${fld(sc.gp,5,5)}</span><span><b>স্কুল কোড নং</b>${fld(sc.code,4,6)}</span><span><b>চক্রের নাম</b>${fld(sc.circle,4,4)}</span><span><b>পৌরসভা ও ওয়ার্ড নং</b> ${fld(sc.ward,4,4)}</span></div>
     <div class="l"><span><b>বিদ্যালয়ের জমির পরিমাণ</b> ${D("",10)} <span class="v">${v(sc.land)}</span> <span style="font-size:9pt">একর</span>${D("",10)}</span><span><b>বিদ্যালয়ের গৃহের অবস্থা : ${house}</b></span><span><b>ব্যবহার যোগ্য কক্ষের সংখ্যা</b> ${fld(sc.rooms,4,8)}</span></div>
@@ -233,7 +233,7 @@ function retPages(y,m){
   const ins=(x,n)=>has(x)||String(x||"").trim()?`<span class="v en">&nbsp;${v(x)}&nbsp;</span>`:`<span class="dots">${".".repeat(n)}</span>`;
   const page2=`<div class="ret">
     <div class="ctr ttl" style="margin-top:2mm">মুর্শিদাবাদ জেলা প্রাথমিক বিদ্যালয় সংসদ</div>
-    <div class="ctr" style="font-size:18pt;margin-top:1mm">বিদ্যালয়ের মাসিক বিবরণী<span class="dots">…</span><span class="en" style="font-size:10.5pt;position:relative;top:-2mm">${d1}</span><span class="dots">……</span> তারিখ হতে<span class="dots">…</span><span class="en" style="font-size:10.5pt;position:relative;top:-2mm">${d2}</span><span class="dots">……</span> তারিখ পর্যন্ত</div>
+    <div class="ctr" style="font-size:18pt;margin-top:1mm">বিদ্যালয়ের মাসিক বিবরণী<span class="dots">…</span><span class="dt" style="position:relative;top:-1mm">${d1}</span><span class="dots">……</span> তারিখ হতে<span class="dots">…</span><span class="dt" style="position:relative;top:-1mm">${d2}</span><span class="dots">……</span> তারিখ পর্যন্ত</div>
     <div class="part" style="margin-top:1mm">‘খ’ অংশ : নৈমিত্তিক বায়ের হিসাব</div>
     <table class="kh"><tr><td colspan="2">শুরুতে মজুত</td><td colspan="2">গত মাসে প্রাপ্তি</td><td colspan="2">মোট প্রাপ্তি</td><td colspan="2"></td><td colspan="2"></td></tr>
       <tr>${"<td>টাঃ</td><td>পঃ</td>".repeat(5)}</tr>

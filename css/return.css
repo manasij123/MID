@@ -33,6 +33,8 @@
 .ret{--bn:"MID Eng","MID Bangla","MID Latin",sans-serif;--bnb:"MID Eng","MID Bangla","MID Latin",sans-serif;--en:"MID Latin","MID Bangla",serif;--ap:"MID Latin","MID Bangla",serif;
   height:297mm;padding:6mm 5mm 5mm;display:flex;flex-direction:column;font-family:var(--bn);font-size:10.5pt;color:#000;line-height:1.25}
 .ret .en{font-family:var(--ap)}
+/* the only exception to SolaimanLipi/Aparajita: the dates in the header are Calibri 14pt, as in the original PDF */
+.ret .dt,.ret .l .v.dt{font-family:Calibri,Carlito,"MID Latin",sans-serif;font-size:14pt;font-weight:400}
 .ret b,.ret .b{font-family:var(--bnb);font-weight:700}
 .ret .dots{font-family:var(--en);letter-spacing:.5px}
 .ret .ttl{font-family:var(--bnb);font-weight:700;font-size:27pt;line-height:1.15;white-space:nowrap;flex-shrink:0}
