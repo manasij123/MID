@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monthly Important Document (MID)</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Noto+Serif+Bengali:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Tinos:wght@400;700&family=Noto+Serif:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Noto+Serif+Bengali:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Tinos:wght@400;700&family=Noto+Serif:wght@400;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/forwarding.css">
 <link rel="stylesheet" href="css/ifa.css">
@@ -15,7 +16,7 @@
 <body data-tab="dash" data-mview="form">
 <header class="app">
   <div class="brand">
-    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg>
+    <span class="logo-tile"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-91 -91 5048 3858" fill="none" stroke="currentColor" stroke-width="240" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M49 3625V875.5L812 49H1765.5L2433 875.5L3100.5 49H4054L4817 875.5V3625H4054V1066.5L3625 589.5L2846 1543.5V2338H2020V1543.5L1241 589.5L812 1066.5V3625Z"/><path d="M2020 2631H2550.5L2846 3011V3626.5H2020Z" stroke-width="144"/></svg></span>
     <h1>Monthly Important Document <small>MID</small></h1>
   </div>
   <div class="monthbar" role="group" aria-label="Choose month">
@@ -32,16 +33,16 @@
     <span class="who cloud-only" id="whoAmI"></span>
     <button class="btn ghost" id="btnAll"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Whole month PDF</button>
     <button class="btn ghost ib" id="btnDark" aria-label="Dark mode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
-    <button class="btn ghost cloud-only" id="btnLogout">Log out</button>
+    <button class="ib logout cloud-only" id="btnLogout" title="Log out" aria-label="Log out"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 8V4H5v16h8v-4M10 12h11m-3.5-3.5L21 12l-3.5 3.5"/></svg></button>
   </div>
+  <nav class="tabs" id="tabs" role="tablist">
+    <button data-tab="dash" role="tab"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM14 4v4h6V4zM4 20h6v-4H4z"/></svg>Dashboard</button>
+    <button data-tab="ret" role="tab"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M9 10v9M15 10v9"/></svg>Return</button>
+    <button data-tab="ifa" role="tab"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 20.5a5 5 0 0 1-7-7l6-6a5 5 0 0 1 7 7zM8.5 8.5l7 7"/></svg>IFA Report</button>
+    <button data-tab="fwd" role="tab"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>Forwarding</button>
+    <button data-tab="set" role="tab" class="admin-only"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+  </nav>
 </header>
-<nav class="tabs" id="tabs" role="tablist">
-  <button data-tab="dash" role="tab">Dashboard</button>
-  <button data-tab="ret" role="tab">Return</button>
-  <button data-tab="ifa" role="tab">IFA Report</button>
-  <button data-tab="fwd" role="tab">Forwarding</button>
-  <button data-tab="set" role="tab">Settings</button>
-</nav>
 <div class="mview" id="mview" role="group" aria-label="Show on phone">
   <button data-v="form" class="edit-only">Form</button><button data-v="preview">Preview</button>
 </div>
@@ -125,11 +126,11 @@
   <!-- ================= SETTINGS ================= -->
   <section class="tab" id="tab-set">
     <nav class="setnav" id="setNav" aria-label="Settings sections">
-      <button data-sec="school" class="edit-only">School &amp; letter</button>
-      <button data-sec="signs" class="edit-only admin-only">Signature &amp; stamp</button>
-      <button data-sec="fonts">Fonts</button>
-      <button data-sec="backup">Backup</button>
-      <button data-sec="server">Server &amp; account</button>
+      <button data-sec="school" class="edit-only"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v9h14v-9M10 19v-5h4v5"/></svg>School &amp; letter</button>
+      <button data-sec="signs" class="edit-only admin-only"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-3 5-9 7-9s-1 9 1 9 3-4 4-4 1 3 3 3 2-1 3-2M3 21h18"/></svg>Signature &amp; stamp</button>
+      <button data-sec="fonts"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 10 4h1l6 16M6.5 14h8"/></svg>Fonts</button>
+      <button data-sec="backup"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7c0-2 4-3 8-3s8 1 8 3-4 3-8 3-8-1-8-3zM4 7v10c0 2 4 3 8 3s8-1 8-3V7M4 12c0 2 4 3 8 3s8-1 8-3"/></svg>Backup</button>
+      <button data-sec="server"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/></svg>Server &amp; account</button>
     </nav>
     <div class="setbody">
       <div class="setsec edit-only" data-sec="school">
@@ -155,10 +156,9 @@
         <p class="hint" id="signWhere"></p>
       </div>
       <div class="setsec" data-sec="fonts">
-        <h2>Fonts (SolaimanLipi / Aparajita)</h2>
-        <p class="hint">পেজগুলো docx-এর মতো <b>SolaimanLipi</b> (বাংলা) আর <b>Aparajita</b> (ইংরেজি সংখ্যা/লেখা) ফন্টে দেখায়। কম্পিউটারে ফন্ট ইনস্টল থাকলে নিজে থেকেই কাজ করবে। না থাকলে .ttf ফাইল এখানে একবার দিন, ব্রাউজারে সেভ থাকবে।</p>
-        <div class="row"><div><label for="fontBn">SolaimanLipi.ttf</label><input type="file" id="fontBn" accept=".ttf,.otf,.woff,.woff2"></div>
-        <div><label for="fontAp">Aparajita (aparaj.ttf)</label><input type="file" id="fontAp" accept=".ttf,.otf,.woff,.woff2"></div></div>
+        <h2>Fonts</h2>
+        <p class="hint">The pages use <b>SolaimanLipi</b> and <b>Aparajita</b> (Return), <b>Calibri</b> (Return dates) and <b>Cambria</b> (IFA). A phone does not have them, so its PDF looks different. Upload the font files here once: with a server they are saved there, and every device you sign in on uses them.</p>
+        <div><label for="fontFiles">Font files (you can choose several at once; the name must contain SolaimanLipi, Aparajita, Calibri or Cambria)</label><input type="file" id="fontFiles" multiple accept=".ttf,.otf,.woff,.woff2"></div>
         <div class="hint" id="fontStatus"></div>
         <button class="btn" id="fontClear" style="margin-top:8px">Remove uploaded fonts</button>
       </div>
@@ -186,9 +186,21 @@
     <label class="chk"><input type="checkbox" id="allRet" checked> Monthly Return (2 pages, A3)</label>
     <label class="chk"><input type="checkbox" id="allIfa" checked> IFA Report (1 page, A4)</label>
     <label class="chk"><input type="checkbox" id="allFwd" checked> Forwarding letter (1 page, A4)</label>
+    <p class="hint" id="allShareNote" hidden>Share (WhatsApp, …) works only on the secure https site, not on this http address.</p>
     <div class="row" style="margin-top:14px">
       <button class="btn" value="cancel">Cancel</button>
+      <button class="btn" id="allShare" value="share" hidden>Share as separate PDFs</button>
       <button class="btn primary" id="allGo" value="go">Download PDF</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="shareDlg" aria-labelledby="shareTitle">
+  <form method="dialog" class="dlg">
+    <h2 id="shareTitle">PDFs ready</h2>
+    <p class="hint" id="shareName"></p>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" value="cancel">Cancel</button>
+      <button class="btn primary" value="share">Share</button>
     </div>
   </form>
 </dialog>
@@ -196,6 +208,7 @@
 <!-- sign in (only when a server is set up) -->
 <div class="login" id="login" hidden>
   <form id="loginForm" class="dlg">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4878 4853" fill="none" stroke="currentColor" stroke-width="98" stroke-miterlimit="10" class="mid-logo" aria-hidden="true"><mask id="mid-cut-login" maskUnits="userSpaceOnUse" x="-200" y="-200" width="5300" height="5300"><rect x="-200" y="-200" width="5300" height="5300" fill="#fff" stroke="none"/><g fill="#000" stroke="none"><path d="M2020 2631H2550.5L2846 3011V3626.5H2020Z"/><path d="M119 4754.5V4039.5H253L584 4271.5H589L920 4039.5H1054V4754.5H894V4239.5L667 4391.5V4754.5H507V4391.5L279 4239.5V4754.5H119Z"/><path d="M2414.2 4754.5V4039.5H2574.2V4754.5H2414.2Z"/><path d="M3934 4754.5V4039.5H4052L4372 4038.5C4501.33 4038.5 4601.67 4068.83 4673 4129.5C4744.33 4190.17 4780 4279.17 4780 4396.5C4780 4513.83 4744.33 4602.83 4673 4663.5C4601.67 4724.17 4501.33 4754.5 4372 4754.5H3934ZM4361 4168.5H4094V4624.5H4361C4445 4624.5 4508.67 4606.17 4552 4569.5C4595.33 4532.83 4617 4475.17 4617 4396.5C4617 4317.17 4595.33 4259.5 4552 4223.5C4508.67 4186.83 4445 4168.5 4361 4168.5Z"/></g></mask><path d="M49 3625V875.5L812 49H1765.5L2433 875.5L3100.5 49H4054L4817 875.5V3625H4054V1066.5L3625 589.5L2846 1543.5V2338H2020V1543.5L1241 589.5L812 1066.5V3625Z"/><g mask="url(#mid-cut-login)" stroke-width="196"><path d="M2020 2631H2550.5L2846 3011V3626.5H2020Z"/><path d="M119 4754.5V4039.5H253L584 4271.5H589L920 4039.5H1054V4754.5H894V4239.5L667 4391.5V4754.5H507V4391.5L279 4239.5V4754.5H119Z"/><path d="M2414.2 4754.5V4039.5H2574.2V4754.5H2414.2Z"/><path d="M3934 4754.5V4039.5H4052L4372 4038.5C4501.33 4038.5 4601.67 4068.83 4673 4129.5C4744.33 4190.17 4780 4279.17 4780 4396.5C4780 4513.83 4744.33 4602.83 4673 4663.5C4601.67 4724.17 4501.33 4754.5 4372 4754.5H3934ZM4361 4168.5H4094V4624.5H4361C4445 4624.5 4508.67 4606.17 4552 4569.5C4595.33 4532.83 4617 4475.17 4617 4396.5C4617 4317.17 4595.33 4259.5 4552 4223.5C4508.67 4186.83 4445 4168.5 4361 4168.5Z"/></g></svg>
     <h2>Sign in</h2>
     <p class="hint">Monthly Important Document (MID)</p>
     <label for="lEmail">Email</label><input type="email" id="lEmail" autocomplete="username" required>

@@ -1,6 +1,10 @@
 /* ================= MONTHLY RETURN ================= */
 // One record per month (state.ret.months["YYYY-MM"]). A month that has not been saved yet is shown as a
-// copy of the last saved month, with the month-only fields (working days, leave taken, attendance) emptied.
+// copy of the last saved month (or, before the first one, of the first saved month), with the month-only
+// fields (working days, leave taken, attendance) emptied.
+// A change carries on into the later saved months that still had the old value (it stops at a month that
+// has its own value); earlier months stay as they are. A teacher's own details (name, qualification,
+// dates, mobile) are the same in every month, so a change there goes into all months.
 const LEAVES=[["cl","ক) নৈমিত্তিক"],["sv","খ) সবেতন"],["hv","গ) অর্ধবেতন"],["wv","ঘ) বিনাবেতন"]];
 const SCLASSES=["প্রাক-প্রাথমিক","প্রথম*","দ্বিতীয়","তৃতীয়","চতুর্থ","পঞ্চম"];
 const SCATS=[["gen","সাধারণ"],["sc","তপশিলী জাতি"],["st","তপশিলী উপজাতি"],["obc","অনগ্রসর শ্রেণী"]]; // these four add up to মোট সংখ্যা
@@ -9,36 +13,22 @@ const DEFAULT_SCHOOL={no:"09",village:"Berhampore",po:"Khagra",gp:"Berhampore",c
 const blankTeacher=()=>({name:"",post:"",qual:"",dob:"",join:"",retire:"",scale:"",incr:"",mobile:"",
   lv:{cl:{m:"",yb:""},sv:{m:"",yb:""},hv:{m:"",yb:""},wv:{m:"",yb:""}},days:"",basic:"",sp:"",hra:"",med:"",ca:"",gpf:"",ptax:"",loan:"",it:""});
 const srow=(gen,min,att)=>({gen,sc:["",""],st:["",""],obc:["",""],min,att,half:"",rem:""});
-function seedRet(){
-  const T=[
-    Object.assign(blankTeacher(),{name:"Dipen Kumar Mandal",post:"H.T.",qual:"M.A. JBT",dob:"22/02/1969",join:"11/11/1995",retire:"28/02/2029",scale:"7100 - 37600",incr:"01/07/2025",mobile:"9434653359",
-      basic:"60600",sp:"400",hra:"6000",med:"500",gpf:"25000",ptax:"170"}),
-    Object.assign(blankTeacher(),{name:"Ajmira Khatun",post:"A.T.",qual:"B.Sc. D.El.Ed.",dob:"21/01/1978",join:"26/11/2002",retire:"31.01.2038",scale:"7100 - 37600",incr:"01/07/2025",mobile:"8926830340",
-      basic:"54900",sp:"-",hra:"6588",med:"500",gpf:"12000",ptax:"170"})];
-  const S=(att)=>[srow(["0","2"],["",""],att[0]),srow(["3","1"],["",""],att[1]),srow(["2","0"],["1","0"],att[2]),srow(["2","1"],["",""],att[3]),srow(["2","4"],["",""],att[4]),srow(["",""],["",""],"")];
-  const oct={wd:"10",da:"38",insp:["","",""],T:JSON.parse(JSON.stringify(T)),S:S(["1.10","2.70","1.20","2.50","4.00"])};
-  oct.T[0].days="31 Days"; oct.T[1].days="31 Days";
-  oct.T[0].lv.cl={m:"1",yb:"11"}; oct.T[1].lv.cl={m:"2",yb:"7"};   // year totals 12 and 09 (from the October 2026 PDF)
-  const nov={wd:"13",da:"38",insp:["","",""],T:JSON.parse(JSON.stringify(T)),S:S(["1.00","2.25","1.00","2.00","3.50"])};
-  nov.T[0].days="30 Days"; nov.T[1].days="30 Days";
-  nov.T[0].lv.cl={m:"1",yb:""}; nov.T[1].lv.cl={m:"1",yb:""};      // -> 13 and 10, as in the November docx
-  return {"2026-10":oct,"2026-11":nov};
-}
 function normalizeRet(){
   state.ret=state.ret||{};
-  if(!state.ret.months) state.ret.months=CLOUD_ON?{}:seedRet();   // with a server the data comes from there
+  if(!state.ret.months) state.ret.months={};   // teachers' details are typed once in the form (or come from the server); none are kept in the code
   state.ret.school=Object.assign({},DEFAULT_SCHOOL,state.ret.school||{});
 }
 normalizeRet();
 
 const N=v=>{const x=parseFloat(String(v??"").replace(/[^0-9.]/g,""));return isNaN(x)?0:x;};
 const has=v=>/\d/.test(String(v??""));
+const NS=v=>{const x=parseFloat(String(v??"").replace(/[^0-9.\-]/g,""));return isNaN(x)?0:x;};   // like N, but keeps a minus sign
 const p2=v=>String(v).padStart(2,"0");
 const daysIn=(y,m)=>new Date(y,m+1,0).getDate();
 const prevKey=k=>{let y=+k.slice(0,4),m=+k.slice(5)-1; if(m===0){y--;m=12;} return y+"-"+p2(m);};
 function retTemplate(k){
-  const keys=Object.keys(state.ret.months).filter(x=>x<k).sort();
-  const src=keys.length?state.ret.months[keys.at(-1)]:{wd:"",da:"38",insp:["","",""],T:[blankTeacher(),blankTeacher()],S:SCLASSES.map(()=>srow(["",""],["",""],""))};
+  const all=Object.keys(state.ret.months).sort(), before=all.filter(x=>x<k), after=all.filter(x=>x>k);
+  const src=before.length?state.ret.months[before.at(-1)]:after.length?state.ret.months[after[0]]:{wd:"",da:"38",insp:["","",""],T:[blankTeacher(),blankTeacher()],S:SCLASSES.map(()=>srow(["",""],["",""],""))};
   const r=JSON.parse(JSON.stringify(src)), y=+k.slice(0,4), m=+k.slice(5)-1;
   r.wd=""; r.insp=["","",""];
   r.T.forEach(t=>{LEAVES.forEach(([l])=>t.lv[l]={m:"",yb:""}); if(t.name) t.days=daysIn(y,m)+" Days";});
@@ -47,10 +37,28 @@ function retTemplate(k){
 }
 const retRec=k=>state.ret.months[k]||retTemplate(k);
 function retStore(k){ if(!state.ret.months[k]) state.ret.months[k]=retTemplate(k); return state.ret.months[k]; }
+const MONTH_ONLY=/^(wd|insp\.\d|T\.\d+\.(lv\..*|days)|S\.\d+\.(att|half|rem))$/;   // belong to one month only
+const T_OWN=["name","qual","dob","join","retire","mobile"];   // a teacher's own details: the same in every month
+const getPath=(o,path)=>path.split(".").reduce((x,q)=>x==null?x:x[q],o);
+const laterKeys=k=>Object.keys(state.ret.months).filter(x=>x>k).sort();
+// the same teacher in another month: found by name; a teacher without a name by place in the list
+function sameTeacher(r,name,i){ if(name) return r.T.findIndex(t=>t.name===name); return r.T[i]&&!r.T[i].name?i:-1; }
+// month k's value at path changed from old to v: carry it into the other months (see the note at the top)
+function retSpread(k,path,old,v){
+  if(MONTH_ONLY.test(path)) return;
+  const same=x=>String(x??"")===String(old??""), t=path.match(/^T\.(\d+)\.(\w+)$/);
+  if(t){ const i=+t[1], f=t[2], name=f==="name"?old:state.ret.months[k].T[i].name;
+    if(T_OWN.includes(f)){ Object.keys(state.ret.months).forEach(k2=>{ if(k2===k) return;
+      const r2=state.ret.months[k2], j=sameTeacher(r2,name,i); if(j>=0) r2.T[j][f]=v; }); return; }
+    for(const k2 of laterKeys(k)){ const r2=state.ret.months[k2], j=sameTeacher(r2,name,i);
+      if(j<0||!same(r2.T[j][f])) break; r2.T[j][f]=v; }
+    return; }
+  for(const k2 of laterKeys(k)){ const r2=state.ret.months[k2]; if(!same(getPath(r2,path))) break; setPath(r2,path,v); }
+}
 // leave taken this calendar year = (previous month's year total, 0 in January) + adjustment + this month
 function leaveYear(k,i,l){
   const r=retRec(k), t=r.T[i]; if(!t) return 0;
-  const m=N(t.lv[l].m), yb=N(t.lv[l].yb), pk=prevKey(k);
+  const m=N(t.lv[l].m), yb=NS(t.lv[l].yb), pk=prevKey(k);   // the adjustment can be below 0
   const prevY=(k.slice(5)==="01"||!state.ret.months[pk])?0:leaveYear(pk,i,l);
   return prevY+yb+m;
 }
@@ -70,7 +78,7 @@ function retInput(label,path,val,attrs=""){return `<div><label>${label}</label><
 const RSTEPS=["This month","Teachers","Students","School"];
 function renderRetControls(){
   const k=key(sel.ret.y,sel.ret.m), r=retRec(k);
-  $("retTitle").innerHTML=`Data — ${monthName(sel.ret.y,sel.ret.m)}`+(state.ret.months[k]?"":`<span class="sub">not saved yet — copied from last month</span>`);
+  $("retTitle").innerHTML=`Data — ${monthName(sel.ret.y,sel.ret.m)}`+(state.ret.months[k]?"":`<span class="sub">${Object.keys(state.ret.months).some(x=>x<k)?"not saved yet — copied from last month":Object.keys(state.ret.months).length?"not saved yet — copied from the first saved month":"not saved yet — fill in the form"}</span>`);
   if($("retForm").contains(document.activeElement)&&document.activeElement.matches("input,select,textarea")) return;   // typing: keep the inputs
   const sc=state.ret.school, next=i=>i<3?`<button class="btn next" data-go="${i+1}">Next: ${RSTEPS[i+1]} →</button>`:"";
   let h=`<div class="rf">
@@ -131,7 +139,7 @@ function retShowStep(){ const s=state.ui.retStep||0;
 function retSteps(bad){
   const s=state.ui.retStep||0, r=retRec(key(sel.ret.y,sel.ret.m));
   const done=[has(r.wd), r.T.length>0&&r.T.every(t=>!t.name||has(t.basic)), r.S.some(x=>has(x.att)), !!state.ret.school.code];
-  $("retSteps").innerHTML=RSTEPS.map((n,i)=>`<button role="tab" data-step="${i}" aria-selected="${i===s}" class="${i===s?"on":""} ${bad[i]?"err":done[i]?"done":""}">${i+1} ${n}${bad[i]?" !":done[i]?" ✓":""}</button>`).join("");
+  $("retSteps").innerHTML=RSTEPS.map((n,i)=>`<button role="tab" data-step="${i}" aria-selected="${i===s}" class="${i===s?"on":""} ${bad[i]?"err":done[i]?"done":""}"><b class="n">${bad[i]?"!":done[i]?"✓":i+1}</b><span>${n}</span></button>`).join("");
 }
 function retGo(i){ state.ui.retStep=i; saveUi(); retShowStep(); retValidate(); $("retSteps").scrollIntoView({block:"nearest"}); }
 $("retSteps").addEventListener("click",e=>{const b=e.target.closest("button"); if(b) retGo(+b.dataset.step);});
@@ -168,7 +176,7 @@ function retChanged(){
 $("retForm").addEventListener("input",e=>{
   if(READONLY) return;
   const t=e.target, k=key(sel.ret.y,sel.ret.m);
-  if(t.dataset.p){ const r=retStore(k); setPath(r,t.dataset.p,t.value); retChanged(); }
+  if(t.dataset.p){ const r=retStore(k), old=getPath(r,t.dataset.p); setPath(r,t.dataset.p,t.value); retSpread(k,t.dataset.p,old,t.value); retChanged(); }
   else if(t.dataset.yl){ // typed a year total by hand: keep it as an adjustment on top of last month's total
     const r=retStore(k); const [i,l]=t.dataset.yl.split("."); const lv=r.T[i].lv[l];
     lv.yb=""; const without=leaveYear(k,+i,l); lv.yb=has(t.value)?String(N(t.value)-without):""; retChanged(); }
@@ -178,9 +186,11 @@ $("retForm").addEventListener("change",e=>{ if(READONLY) return; if(e.target.dat
 $("retForm").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b||READONLY) return; const k=key(sel.ret.y,sel.ret.m);
   if(b.dataset.go){ retGo(+b.dataset.go); return; }
-  if(b.id==="retAddT"){ const r=retStore(k); r.T.push(blankTeacher()); save(); renderRetControls(); renderRet(); }
-  else if(b.dataset.rmt){ const r=retStore(k), i=+b.dataset.rmt;
-    if(!confirm(`Remove ${r.T[i].name||"this teacher"} from ${monthName(sel.ret.y,sel.ret.m)}? (Later new months copy this list.)`)) return;
+  if(b.id==="retAddT"){ const r=retStore(k); [k,...laterKeys(k)].forEach(k2=>{ const r2=state.ret.months[k2]; if(r2.T.length<MAX_T) r2.T.push(blankTeacher()); });   // from this month on
+    save(); renderRetControls(); renderRet(); }
+  else if(b.dataset.rmt){ const r=retStore(k), i=+b.dataset.rmt, name=r.T[i].name;
+    if(!confirm(`Remove ${name||"this teacher"} from ${monthName(sel.ret.y,sel.ret.m)} and the later months? (Earlier months keep them.)`)) return;
+    laterKeys(k).forEach(k2=>{ const r2=state.ret.months[k2], j=sameTeacher(r2,name,i); if(j>=0) r2.T.splice(j,1); });
     r.T.splice(i,1); save(); renderRetControls(); renderRet(); }
   else if(b.id==="retClear"){ if(!confirm(`Clear Monthly Return of ${monthName(sel.ret.y,sel.ret.m)}?`)) return;
     delete state.ret.months[k]; save(); renderRetControls(); renderRet(); }
@@ -312,13 +322,13 @@ function drawDiagonals(root){
   });
 }
 function fitRetZoom(){
-  const w=$("retPreview").clientWidth; if(!w) return;
+  const w=innerW($("retPreview")); if(!w) return;
   $("retPreview").style.setProperty("--rz",Math.min(1,(w-4)/(420*96/25.4)).toFixed(3));
 }
 function renderRet(){
   const {y,m}=sel.ret, [a,b]=retPages(y,m);
   $("retPreview").innerHTML=`<div class="pagebar wide noprint"><span>${monthName(y,m)} — Page 1 (‘ক’ অংশ)</span>
-      <span><button class="btn primary" data-retdl="0">${ICON.dl}Download page 1</button></span></div>
+      <span><button class="btn" data-retprint>${ICON.print}Print (2 pages)</button> <button class="btn primary" data-retdl="0">${ICON.dl}Download page 1</button></span></div>
     <div class="zoomwrap"><div class="paper a3">${a}</div></div>
     <div class="pagebar wide noprint"><span>Page 2 (‘খ’ ও ‘গ’ অংশ)</span><span><button class="btn primary" data-retdl="1">${ICON.dl}Download page 2</button></span></div>
     <div class="zoomwrap"><div class="paper a3">${b}</div></div>`;
@@ -326,7 +336,9 @@ function renderRet(){
 }
 const A3={format:"a3",orientation:"landscape",w:"420mm",h:"296.5mm"};
 const retFile=s=>`Monthly_Return_${MONTHS[sel.ret.m]}_${sel.ret.y}${s||""}.pdf`;
-$("retPreview").addEventListener("click",e=>{const b=e.target.closest("button[data-retdl]"); if(!b) return;
+$("retPreview").addEventListener("click",e=>{
+  if(e.target.closest("button[data-retprint]")){ window.print(); return; }   // both pages, A3 landscape
+  const b=e.target.closest("button[data-retdl]"); if(!b) return;
   const i=+b.dataset.retdl; downloadPdf([$("retPreview").querySelectorAll(".paper")[i]],retFile("_page"+(i+1)),b,A3);});
 $("retDl").onclick=e=>downloadPdf([...$("retPreview").querySelectorAll(".paper")],retFile(),e.currentTarget,A3);
 window.addEventListener("resize",()=>{ if(activeTab()==="ret"){fitRetZoom();drawDiagonals($("retPreview"));} });

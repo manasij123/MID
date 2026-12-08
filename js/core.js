@@ -95,6 +95,7 @@ $("mNext").onclick=()=>setMonth(cur.y,cur.m+1);
 function activeTab(){ return state.ui.tab||"dash"; }
 function showTab(t){
   if(!$("tab-"+t)) t="dash";
+  if(t==="set"&&document.body.classList.contains("role-client")) t="dash";   // the client has no Settings
   document.querySelectorAll("nav.tabs button").forEach(b=>{b.classList.toggle("active",b.dataset.tab===t);b.setAttribute("aria-selected",b.dataset.tab===t);});
   document.querySelectorAll(".tab").forEach(s=>s.classList.toggle("active",s.id==="tab-"+t));
   document.body.dataset.tab=t;
@@ -124,11 +125,28 @@ function setMview(v){ state.ui.mview=v; document.body.dataset.mview=v; saveUi();
   fitPaperZoom(); if(activeTab()==="ret"&&v==="preview") renderRet(); }
 $("mview").addEventListener("click",e=>{const b=e.target.closest("button"); if(b) setMview(b.dataset.v);});
 // A4 pages shrink to the screen width (on a phone); the A3 Return has its own zoom
+// width inside the padding of a preview box
+function innerW(el){ if(!el.clientWidth) return 0; const s=getComputedStyle(el); return el.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight); }
 function fitPaperZoom(){
-  document.querySelectorAll("#fwdPreview,#ifaPreview").forEach(w=>{ if(!w.clientWidth) return;
-    w.style.setProperty("--pz",Math.min(1,(w.clientWidth-2)/(210*96/25.4)).toFixed(3)); });
+  document.querySelectorAll("#fwdPreview,#ifaPreview").forEach(w=>{ const iw=innerW(w); if(!iw) return;
+    w.style.setProperty("--pz",Math.min(1,(iw-2)/(210*96/25.4)).toFixed(3)); });
 }
 window.addEventListener("resize",fitPaperZoom);
+
+/* ---------- header: when the page scrolls, only the row of tabs stays at the top ---------- */
+function fitStickyHeader(){
+  const h=document.querySelector("header.app"), n=$("tabs"); if(!h||!n) return;
+  const r=document.documentElement.style;
+  r.setProperty("--hdr-top",(n.offsetHeight-h.offsetHeight)+"px");   // header sticks with only its last row (the tabs) in view
+  r.setProperty("--tabs-h",n.offsetHeight+"px");
+  markStuck();
+}
+function markStuck(){ const h=document.querySelector("header.app"); if(!h) return;
+  document.body.classList.toggle("stuck",h.getBoundingClientRect().top<-1); }
+if(window.ResizeObserver) new ResizeObserver(fitStickyHeader).observe(document.querySelector("header.app"));
+window.addEventListener("resize",fitStickyHeader);
+window.addEventListener("scroll",markStuck,{passive:true});
+fitStickyHeader();
 
 /* ---------- light / dark ---------- */
 function applyTheme(){ const t=state.ui.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");

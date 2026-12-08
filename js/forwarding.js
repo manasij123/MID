@@ -17,7 +17,7 @@ function renderFwd(){
       <span><button class="btn" data-fwdprint>${ICON.print}Print</button> <button class="btn primary" data-fwddl>${ICON.dl}Download PDF</button></span></div>
   <div class="paper"><div class="letter">
     <div class="lh"><div class="nm">${esc(s.name)}</div><div class="ad">${esc(s.addr).replace(/ {2,}/g,m=>"&nbsp;".repeat(m.length))}</div><div class="ad">${esc(s.line2).replace(/ {2,}/g,m=>"&nbsp;".repeat(m.length))}</div></div>
-    <div class="refdate"><span>Ref No.- ${d.ref?esc(d.ref):dots}</span><span>Date- ${d.date?fmtDate(d.date):"………………….……"}</span></div>
+    <div class="refdate"><span>Ref No.- ${d.ref?esc(d.ref):dots}</span><span>Date- ${d.date?`…………${fmtDate(d.date)}…………`:"………………….……"}</span></div>
     <div class="to"><p>To,</p><div style="height:6px"></div>${toLines}</div>
     <div class="sub">${esc(fill(s.sub,y,m))}</div>
     <p><b>Sir,</b></p>

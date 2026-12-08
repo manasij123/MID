@@ -34,7 +34,7 @@
   height:297mm;padding:6mm 5mm 5mm;display:flex;flex-direction:column;font-family:var(--bn);font-size:10.5pt;color:#000;line-height:1.25}
 .ret .en{font-family:var(--ap)}
 /* the only exception to SolaimanLipi/Aparajita: the dates in the header are Calibri 14pt, as in the original PDF */
-.ret .dt,.ret .l .v.dt{font-family:Calibri,Carlito,"MID Latin",sans-serif;font-size:14pt;font-weight:400}
+.ret .dt,.ret .l .v.dt{font-family:Calibri,"MID Calibri",Carlito,"MID Latin",sans-serif;font-size:14pt;font-weight:400}
 .ret b,.ret .b{font-family:var(--bnb);font-weight:700}
 .ret .dots{font-family:var(--en);letter-spacing:.5px}
 .ret .ttl{font-family:var(--bnb);font-weight:700;font-size:27pt;line-height:1.15;white-space:nowrap;flex-shrink:0}
@@ -73,14 +73,17 @@
 .ret .p2sig{display:grid;grid-template-columns:1fr 1fr 1fr;width:330mm;margin:0 auto;align-items:end;font-size:12pt}
 .ret .p2sig .b{font-size:10.5pt}
 .ret .sp{height:24mm}
-/* page 2 signature (1.7 x 6.15 cm) and stamp (1.7 x 6.06 cm): height fixed, width follows the image */
+/* page 2 signature (1.22 x 4.43 cm) and stamp (1.94 x 6.93 cm) on the A3 page: printed on A4 (x0.707) they come out
+   3.13 cm and 4.9 cm wide, the same as on the Forwarding letter. Height fixed, width follows the image. */
 /* signature, a small gap, then the stamp; raised into the empty space beside "২)" so the page still fits */
 .ret .ss{height:37mm;margin-top:-8mm;padding-bottom:1mm;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
-.ret .ss img{height:17mm;width:auto}
+.ret .ss img{height:12.2mm;width:auto}
+.ret .ss img.s2{height:19.4mm}
 .ret .ss img.s2{margin-top:2mm}
 .ret .ss1{height:17mm;display:flex;justify-content:center;align-items:flex-end}
 .ret .ss1.st{align-items:flex-start}
-.ret .ss1 img{height:17mm;width:auto}
+.ret .ss1 img{height:12.2mm;width:auto}
+.ret .ss1.st img{height:19.4mm}
 .ret table.stt{width:390mm;margin:0 auto;font-size:12pt;position:relative}
 .ret table.stt td,.ret table.stt th{padding:0 1.9mm}
 .ret table.stt th{font-family:var(--bnb);font-weight:700}

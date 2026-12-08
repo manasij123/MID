@@ -15,6 +15,7 @@ window.Cloud=(()=>{
   function toDocs(){
     const d={}, st=Object.assign({},state.settings), sg={};
     SIGN_FIELDS.forEach(f=>{sg[f]=st[f]||""; delete st[f];});
+    sg.fonts=loadFonts();                // uploaded font files (js/fonts.js); kept outside the data and the backup
     d.settings=st; d.signs=sg; d.school=state.ret.school;
     for(const k in state.fwd) d["fwd:"+k]=state.fwd[k];
     for(const k in state.ifa) d["ifa:"+k]=state.ifa[k];
@@ -23,7 +24,10 @@ window.Cloud=(()=>{
   }
   function applyDoc(id,data){            // data null = deleted on the server
     if(id==="settings"){ const sg={}; SIGN_FIELDS.forEach(f=>sg[f]=state.settings[f]); state.settings=Object.assign({},DEFAULT_SETTINGS,data||{},sg); }
-    else if(id==="signs"){ SIGN_FIELDS.forEach(f=>state.settings[f]=(data&&data[f])||""); }
+    else if(id==="signs"){ SIGN_FIELDS.forEach(f=>state.settings[f]=(data&&data[f])||"");
+      // the server's fonts win; a row from before fonts were kept there leaves the admin's own uploads, to be sent up
+      if(data&&data.fonts) saveFonts(data.fonts); else if(role!=="admin") saveFonts({});
+      applyFonts(); }
     else if(id==="school"){ state.ret.school=Object.assign({},DEFAULT_SCHOOL,data||{}); }
     else{ const [t,k]=id.split(":"), box=t==="fwd"?state.fwd:t==="ifa"?state.ifa:t==="ret"?state.ret.months:null;
       if(!box) return; if(data==null) delete box[k]; else box[k]=data; }
@@ -68,6 +72,9 @@ window.Cloud=(()=>{
     const ui=state.ui; state={ui}; normalizeCore(); normalizeRet(); snap={};
     data.forEach(r=>{ snap[r.id]=stable(r.data); applyDoc(r.id,r.data); });
     saveLocal(); rerender(); setStatus("ok","Up to date");
+    // fonts uploaded in this browser before the server kept them: send them up
+    const fs=loadFonts();
+    if(role==="admin"&&!READONLY&&Object.keys(fs).length&&!(data.find(r=>r.id==="signs")||{data:{}}).data.fonts) queue();
     return data.length;
   }
   async function onDoc(p){
@@ -98,16 +105,58 @@ window.Cloud=(()=>{
   }
   async function loadFlags(){ const {data}=await sb.from("mid_flags").select("client_can_edit").eq("id",1).maybeSingle(); onFlags(data||{client_can_edit:false}); }
 
+  /* ---------- a person's name, guessed from their email ----------
+     "ramkumardas1970@example.com" -> "Ram Kumar Das". Digits are dropped, dots/underscores split words,
+     and run-together words are cut where a known middle name or surname starts (the part before it is taken
+     as the first name). It is a guess made here in the browser; nothing is sent anywhere. */
+  const NAME_WORDS=new Set(("kumar kumari chandra nath prasad lal rani kanti ranjan bala devi dev deb kanta moni mohan "+
+    "das dass mandal mondal mondol ghosh ghose bose basu roy ray rai sen sarkar sarker biswas chatterjee chattopadhyay "+
+    "banerjee bandyopadhyay mukherjee mukhopadhyay chakraborty chakrabarty chakravarty bhattacharya bhattacharjee "+
+    "dutta datta saha pal paul dey kar nandi halder haldar majumder majumdar mazumdar sinha singh sharma verma gupta "+
+    "khan khatun begum ali ahmed ahmad hossain hussain islam rahman sheikh shaikh mallick mallik pramanik barman burman "+
+    "maity maiti jana giri mahato mahata hazra ganguly goswami adhikari adhikary acharya bag bagchi bera bhowmik dhar "+
+    "ghosal guha kundu laha mitra mishra misra naskar patra pradhan rakshit rana samanta santra seth shaw sikdar sil "+
+    "som sur talukdar tudu murmu hembram soren mahanta mohanta sahoo sahu nayak naik panda behera jha yadav prasad "+
+    "choudhury chowdhury chaudhuri roychowdhury sengupta dasgupta guhathakurta ghatak gayen mistri mistry sardar "+
+    "molla mollah sk md mohammad mohammed debashis debasish debabrata debjit debojit debanjan debasree debashree").split(" "));
+  function nameFromEmail(email){
+    const local=String(email||"").split("@")[0].toLowerCase().replace(/[0-9]+/g," ");
+    const cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
+    const words=[];
+    local.split(/[._\-+\s]+/).filter(Boolean).forEach(part=>{
+      // best cut of a run-together part: known words cost 1 (2 more if only 1-2 letters),
+      // an unknown stretch costs 1 + half its length, so known names are preferred
+      const n=part.length, best=[{c:0,cut:[]}];
+      for(let i=1;i<=n;i++){ best[i]=null;
+        for(let j=Math.max(0,i-20);j<i;j++){ if(!best[j]) continue;
+          const w=part.slice(j,i), k=NAME_WORDS.has(w);
+          const c=best[j].c+(k?1+(w.length<=2?2:0):1+w.length/2);
+          if(!best[i]||c<best[i].c) best[i]={c,cut:best[j].cut.concat([[w,k]])};
+        } }
+      // join neighbouring unknown pieces back into one word
+      const out=[]; best[n].cut.forEach(([w,k])=>{ const last=out[out.length-1];
+        if(!k&&last&&!last.k) last.w+=w; else out.push({w,k}); });
+      out.forEach(o=>words.push(o.w));
+    });
+    return words.length?words.map(cap).join(" "):String(email||"");
+  }
+  window.nameFromEmail=nameFromEmail;
+
   /* ---------- sign in / out ---------- */
   function showLogin(msg){ $("login").hidden=false; $("lErr").textContent=msg||""; setTimeout(()=>$("lEmail").focus(),0); }
   async function enter(u){
     user=u;
     const {data:m,error}=await sb.from("mid_members").select("role,name").eq("user_id",u.id).maybeSingle();
     if(error||!m){ await sb.auth.signOut(); showLogin("This account has no access here. Ask the admin."); return; }
-    role=m.role; myName=m.name||u.email;
+    role=m.role;
+    // the name kept on the server, unless it is only the role ("Admin", "Client"): then the name from the email
+    myName=(m.name&&!/^(admin|client)$/i.test(m.name.trim()))?m.name:nameFromEmail(u.email);
     $("login").hidden=true;
     document.body.classList.remove("role-admin","role-client"); document.body.classList.add("role-"+role);
-    $("whoAmI").textContent=`${myName} · ${role==="admin"?"Admin":"Client"}`;
+    const initials=myName.split(/\s+/).filter(Boolean).map(w=>w[0].toUpperCase()).join("")||"?";   // "Ram Kumar Das" -> "RKD"
+    $("whoAmI").textContent=`${initials} · ${role==="admin"?"Admin":"Client"}`;
+    $("whoAmI").title=`${myName} (${u.email})`;
+    if(role!=="admin"&&activeTab()==="set") showTab("dash");
     await loadFlags();
     const n=await loadAll();
     subscribe();
@@ -143,7 +192,7 @@ window.Cloud=(()=>{
                    :"The server data will be replaced by this browser's earlier data. Everyone will see it. Continue?";
     if(!confirm(msg)) return;
     let src=old;
-    if(!src){ src={ifa:JSON.parse(JSON.stringify(SEED_IFA)),ret:{months:seedRet()}};
+    if(!src){ src={ifa:JSON.parse(JSON.stringify(SEED_IFA)),ret:{months:{}}};
       for(const k in SEED_MAX){ const d=src.ifa[k]; if(d&&d.cls) d.cls.forEach((c,i)=>{ if(!c.mx) c.mx=SEED_MAX[k][i]; }); } }
     const ui=state.ui; state=JSON.parse(JSON.stringify(src)); state.ui=ui; normalizeCore(); normalizeRet();
     saveLocal(); await flush(); rerender();

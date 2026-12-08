@@ -1,6 +1,6 @@
 /* ---------- IFA: one month per A4 page, laid out like the IFA booklet docx ---------- */
 /* A4 with 1 cm margins -> 190 x 277 mm; every block has a fixed height so the page is filled evenly */
-.ifa1{padding:10mm;height:296mm;display:flex;flex-direction:column;font-family:Cambria,Caladea,"Noto Serif",Georgia,serif;font-size:10pt;line-height:1.25;color:#000}
+.ifa1{padding:10mm;height:296mm;display:flex;flex-direction:column;font-family:Cambria,"MID Cambria",Caladea,"Noto Serif",Georgia,serif;font-size:10pt;line-height:1.25;color:#000}
 .ifa1 .t{height:12mm;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:11pt;line-height:1.2}
 .ifa1 .sch{height:9mm;display:flex;align-items:center;font-size:11pt}
 .ifa1 .rep{height:13mm;display:flex;align-items:center;font-size:11pt}

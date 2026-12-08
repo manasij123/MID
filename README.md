@@ -9,7 +9,7 @@ A web app for preparing monthly school documents. It is plain HTML, CSS and Java
   - The form is in four steps: this month, teachers, students, school. A step shows ✓ when its main data is in, and ! when a value cannot be right (for example more working days than the month has).
   - A new month starts from a copy of the last saved month.
   - Calculated automatically: the date range, leave totals for the year, DA, gross pay, deductions, net pay, student totals and the attendance total.
-  - Fonts follow the docx: SolaimanLipi for Bangla, Aparajita for English values, Calibri for the dates. They are used when installed on the computer, or when uploaded once under Settings → Fonts.
+  - Fonts follow the docx: SolaimanLipi for Bangla, Aparajita for English values, Calibri for the dates (the IFA uses Cambria). They are used when installed on the device, or when uploaded once under Settings → Fonts. With a server the uploaded fonts are kept there (with the signatures, members only), so a phone draws and downloads the pages with the same fonts. The font files are never part of this repository.
 - **IFA Report**: Monthly Compliance Report of IFA Supplementation, one month per A4 page. Type **≥ 4 tablet** for each class; **0 tablet** = enrolled − ≥ 4 tablet; 1-3 tablet is always 0. A month can be marked as vacation or nil.
 - **Forwarding**: U.C. forwarding letter for the Mid-Day Meal; Ref No. and date are saved per month.
 - **Settings**: school and letter text, signatures and stamp, fonts, backup, server and account.
