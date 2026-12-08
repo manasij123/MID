@@ -39,6 +39,7 @@
     </label>
     <span class="who cloud-only" id="whoAmI"></span>
     <button class="btn ghost" id="btnAll"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Whole month PDF</button>
+    <button class="btn ghost ib cloud-only bell" id="btnBell" title="Notifications on this device" aria-label="Notifications" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg></button>
     <button class="btn ghost ib" id="btnDark" aria-label="Dark mode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
     <button class="ib logout cloud-only" id="btnLogout" title="Log out" aria-label="Log out"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 8V4H5v16h8v-4M10 12h11m-3.5-3.5L21 12l-3.5 3.5"/></svg></button>
   </div>
@@ -208,6 +209,21 @@
     <div class="row" style="margin-top:14px">
       <button class="btn" value="cancel">Cancel</button>
       <button class="btn primary" value="share">Share</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- phone notification to the client (admin, with a server) -->
+<dialog id="notifyDlg" aria-labelledby="notifyTitle">
+  <form method="dialog" class="dlg">
+    <h2 id="notifyTitle">Notify the client</h2>
+    <p class="hint">A notification goes to every phone or computer where the client turned notifications on (the bell).</p>
+    <label for="nTitle">Title</label><input id="nTitle" maxlength="80">
+    <label for="nBody">Message</label><textarea id="nBody" rows="3" maxlength="240"></textarea>
+    <p class="hint" id="nInfo" role="status"></p>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" value="cancel">Cancel</button>
+      <button class="btn primary" id="nSend" value="send">Send</button>
     </div>
   </form>
 </dialog>

@@ -46,6 +46,18 @@ The paper pages (Return, IFA, Forwarding) follow the original documents exactly;
 
 On Supabase's free plan a project pauses after a week without any use; it can be restarted from the dashboard.
 
+### Phone notifications
+
+The client presses the **bell** in the top bar once on their phone (Android: in Chrome or the installed app; iPhone: only in the installed app, iOS 16.4 or later) and allows notifications. When the documents are ready, the admin presses **Notify client** on the Dashboard; the client's phone shows "Monthly documents are ready", and a tap opens MID on that month. Pressing the bell again, or Log out, stops them on that device.
+
+Setting it up once in Supabase:
+
+1. **SQL Editor → New query**: paste all of `supabase/push.sql` and **Run**.
+2. **Edge Functions → Deploy a new function → Via Editor**: name it `mid-push`, replace the sample code with all of `supabase/functions/mid-push/index.ts`, and **Deploy**.
+3. **Edge Functions → Secrets** (or Project Settings → Edge Functions): add `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and `VAPID_SUBJECT` with the values from the key file kept outside this repository. The public key is also `pushKey` in `js/config.js`; **the private key goes only into this secret**, never into the website or the repository.
+
+The function sends only when the admin asks, and only to the other members' devices. `SUPABASE_URL` and the service key it needs are given to it by Supabase itself.
+
 ## Signatures and stamp
 
 They are never part of the website or this repository (`js/signs.js` and `items/` are in `.gitignore`). Upload them under Settings → Signature & stamp: without a server they stay in that browser; with a server they are stored there and only signed-in members can read them. An uploaded SVG is cropped to its ink, and signatures are recoloured #001CAB. Backup files contain the signatures: keep them private.
@@ -70,8 +82,11 @@ js/dashboard.js     Dashboard tab
 js/settings.js      Settings tab, signature/stamp upload
 js/fonts.js         SolaimanLipi / Aparajita upload
 js/backup.js        Backup / Restore
-js/cloud.js         server: sign-in, saving, live updates, client editing
+js/cloud.js         server: sign-in, saving, live updates, client editing, notifications
 js/main.js          start-up
 supabase/setup.sql  database tables and rules (run once in Supabase)
 supabase/members.sql who may sign in, and as admin or client
+supabase/push.sql   phone notifications: the devices that turned them on
+supabase/functions/mid-push  sends a notification (Supabase Edge Function)
+sw.js               app (PWA) and notifications
 ```

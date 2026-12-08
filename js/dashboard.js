@@ -25,6 +25,7 @@ function renderDash(){
         <p class="eyebrow">Selected month</p>
         <h2>${monthName(cur.y,cur.m)}</h2>
         <p class="hero-sub">${doneNow===DOCS.length?"All documents are ready. 🎉":`${doneNow} of ${DOCS.length} documents ready — open one to finish it.`}</p>
+        <button class="notifybtn admin-only cloud-only" data-act="notify" title="Send a phone notification to the client"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg>Notify client</button>
       </div>
       <div class="ring" style="--p:${pct}" role="img" aria-label="${doneNow} of ${DOCS.length} ready"><span><b>${doneNow}</b>/${DOCS.length}</span></div>
       <div class="quick">${DOCS.map(([t,label,done,size,ic])=>{const ok=done(selK);
@@ -39,5 +40,7 @@ function renderDash(){
       <tbody>${months.map(m=>`<tr class="${m===cur.m?"cur":""}"><th scope="row">${MONTHS[m]}</th>${DOCS.map(([t])=>cell(t,m)).join("")}</tr>`).join("")}</tbody>
     </table></div></div>`;
 }
-$("dash").addEventListener("click",e=>{const b=e.target.closest("button[data-go]"); if(!b) return;
+$("dash").addEventListener("click",e=>{
+  if(e.target.closest("button[data-act=notify]")){ if(window.Cloud) Cloud.openNotify(); return; }
+  const b=e.target.closest("button[data-go]"); if(!b) return;
   setMonth(cur.y,+b.dataset.m); showTab(b.dataset.go);});

@@ -161,6 +161,65 @@ window.Cloud=(()=>{
   }
   window.nameFromEmail=nameFromEmail;
 
+  /* ---------- phone notifications (Web Push) ----------
+     The bell turns notifications on or off for this device: the browser gives an address for it
+     (a "subscription"), which is kept in mid_push. The admin's "Notify client" asks the Edge Function
+     mid-push (supabase/functions) to send a message to every device of the other members. */
+  const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const pushOK=()=>!!(MID_CLOUD.pushKey&&window.isSecureContext&&"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window);
+  const b64u=s=>{ const b=atob((s+"=".repeat((4-s.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/")); return Uint8Array.from(b,c=>c.charCodeAt(0)); };
+  async function pushSub(){ if(!pushOK()) return null;
+    const reg=await navigator.serviceWorker.getRegistration(); return reg?reg.pushManager.getSubscription():null; }
+  function bellShow(on){ const b=$("btnBell"); b.classList.toggle("on",!!on); b.setAttribute("aria-pressed",on?"true":"false");
+    b.title=on?"Notifications are on for this device (click to turn off)":"Turn on notifications for this device"; }
+  const keepSub=sub=>sb.from("mid_push").upsert({endpoint:sub.endpoint,user_id:user.id,sub:sub.toJSON()});
+  async function pushCheck(){        // after sign-in: show the bell's state, and keep this device's address up to date
+    try{ const sub=await pushSub(); bellShow(sub&&Notification.permission==="granted"); if(sub&&Notification.permission==="granted") await keepSub(sub); }catch(e){}
+  }
+  async function pushOff(){ try{ const sub=await pushSub(); if(!sub) return;
+    await sb.from("mid_push").delete().eq("endpoint",sub.endpoint); await sub.unsubscribe(); }catch(e){} }
+  $("btnBell").onclick=async()=>{
+    if(!user) return;
+    if(!pushOK()){
+      alert(IOS&&!navigator.standalone?"On iPhone, notifications work only in the installed app: Safari → Share → Add to Home Screen, then open MID from its icon and press the bell there."
+        :!window.isSecureContext?"Notifications work only on the secure https site, not on this address."
+        :!MID_CLOUD.pushKey?"Notifications are not set up for this site.":"This browser cannot show notifications."); return; }
+    const b=$("btnBell"); b.disabled=true;
+    try{
+      if(b.classList.contains("on")){ await pushOff(); bellShow(false); setStatus("ok","Notifications off on this device"); return; }
+      const perm=await Notification.requestPermission();
+      if(perm!=="granted"){ alert(perm==="denied"?"Notifications are blocked for this site. Allow them in the browser's site settings (the lock icon next to the address), then press the bell again.":"Notifications were not turned on."); return; }
+      const reg=await navigator.serviceWorker.ready;
+      let sub=await reg.pushManager.getSubscription();
+      if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(MID_CLOUD.pushKey)});
+      const {error}=await keepSub(sub);
+      if(error){ await sub.unsubscribe().catch(()=>{}); setStatus("err",/relation|does not exist|42P01/i.test(error.message)?"Notifications are not set up on the server yet":"Could not turn on notifications"); return; }
+      bellShow(true); setStatus("ok","Notifications on for this device");
+    }catch(e){ setStatus("err","Could not turn on notifications"); }
+    finally{ b.disabled=false; }
+  };
+  // the admin's message for the selected month
+  function openNotify(){
+    if(role!=="admin") return;
+    const k=key(cur.y,cur.m), ready=DOCS.filter(d=>d[2](k)).map(d=>d[1]);
+    const list=ready.length<2?ready.join(""):ready.slice(0,-1).join(", ")+" and "+ready[ready.length-1];
+    $("nTitle").value="Monthly documents are ready";
+    $("nBody").value=ready.length?`${monthName(cur.y,cur.m)}: ${list} ${ready.length>1?"are":"is"} ready.`:`${monthName(cur.y,cur.m)}: the documents are updated.`;
+    $("nInfo").textContent=""; $("nSend").disabled=false;
+    $("notifyDlg").dataset.m=k; $("notifyDlg").showModal();
+  }
+  $("notifyDlg").addEventListener("close",()=>{ if($("notifyDlg").returnValue==="send") sendNotify(); });
+  async function sendNotify(){
+    const body={title:$("nTitle").value.trim()||"MID",body:$("nBody").value.trim(),url:"./?m="+$("notifyDlg").dataset.m};
+    setStatus("busy","Sending the notification…");
+    const {data,error}=await sb.functions.invoke("mid-push",{body});
+    if(error){ let msg="";
+      try{ msg=((await error.context.json())||{}).error||""; }catch(e){}
+      setStatus("err",msg?"Not sent: "+msg:/fetch|404|not found/i.test(error.message+" "+((error.context&&error.context.status)||""))?"Not sent: the notification service is not set up on the server":"Not sent: "+error.message);
+      return; }
+    setStatus(data.sent?"ok":"err",data.sent?`Notification sent to ${data.sent} device${data.sent>1?"s":""}`:"Not sent: the client has not turned on notifications (the bell) on any device yet");
+  }
+
   /* ---------- sign in / out ---------- */
   function showLogin(msg){ $("login").hidden=false; $("lErr").textContent=msg||""; setTimeout(()=>$("lEmail").focus(),0); }
   async function enter(u){
@@ -180,6 +239,7 @@ window.Cloud=(()=>{
     await loadFlags();
     const n=await loadAll();
     subscribe();
+    pushCheck();
     if(n===0&&role==="admin") offerMigrate(true);
   }
   $("loginForm").addEventListener("submit",async e=>{
@@ -193,6 +253,7 @@ window.Cloud=(()=>{
   });
   $("btnLogout").onclick=async()=>{
     if(running) await running;
+    await pushOff();                                   // a signed-out device gets no more notifications
     await sb.auth.signOut();
     try{ localStorage.removeItem(STORE); }catch(e){}   // leave no copy of the data on a shared computer
     location.reload();
@@ -251,7 +312,7 @@ window.Cloud=(()=>{
     if(session&&session.user) await enter(session.user); else showLogin();
     sb.auth.onAuthStateChange((ev)=>{ if(ev==="SIGNED_OUT"){ role=null; setReadonly(true); showLogin(); } });
   }
-  return {start,queue,flush,isNew,seeCurrent,get role(){return role;}};
+  return {start,queue,flush,isNew,seeCurrent,openNotify,get role(){return role;}};
 })();
 // without a server there is nothing to show here
 if(!CLOUD_ON) window.renderServerInfo=()=>{ const el=$("serverInfo"); if(el) el.innerHTML=`<p>No server is set up. All data is kept <b>only in this browser</b>.</p>

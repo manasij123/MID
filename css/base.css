@@ -351,3 +351,11 @@ body.readonly .ro-note{display:block;background:var(--warn-soft);color:var(--ink
 .qdoc .newtag{margin:0 2px 0 0}
 nav.tabs button .newtag{margin-left:7px;font-size:9px;padding:1px 6px}
 table.dash td .newtag{margin-left:8px}
+
+/* phone notifications: the bell (this device on/off) and the admin's "Notify client" in the hero */
+#btnBell.on,#btnBell.on:hover{background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff;border-color:transparent}
+#btnBell.on .ic{fill:currentColor}
+.notifybtn{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font:inherit;font-size:13px;font-weight:700;color:#fff;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;cursor:pointer;transition:background .15s,transform .15s}
+.notifybtn:hover{background:rgba(255,255,255,.26);transform:translateY(-1px)}
+.notifybtn .ic{width:16px;height:16px;margin:0}
