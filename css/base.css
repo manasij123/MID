@@ -39,9 +39,11 @@ header.app>*{position:relative}
 body.stuck header.app{box-shadow:0 10px 28px -14px rgba(15,13,45,.65)}
 .brand{display:flex;align-items:center;gap:12px;margin-right:auto}
 .logo-tile{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:11px;background:linear-gradient(140deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
-.logo-tile .logo{width:28px;height:auto;color:#fff;display:block}
-header.app h1{font-size:18px;margin:0;font-weight:800;letter-spacing:-.2px}
-header.app h1 small{font-weight:700;font-size:10.5px;margin-left:6px;letter-spacing:1px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.16);vertical-align:3px}
+.logo-tile .logo{width:34px;height:auto;color:#fff;display:block}
+header.app h1{display:flex;align-items:center;gap:10px;font-size:15px;margin:0;font-weight:600;letter-spacing:-.1px}
+header.app h1 b{font-size:21px;font-weight:800;letter-spacing:.2px}
+header.app h1 .sep{width:1px;height:20px;background:currentColor;opacity:.28}
+header.app h1 .full{opacity:.85}
 .monthbar{display:flex;align-items:center;gap:4px;background:var(--bar-field);border:1px solid var(--bar-line);border-radius:14px;padding:4px;backdrop-filter:blur(6px)}
 .monthbar select{width:auto;background:transparent;color:#fff;border:0;padding:6px 8px;font-weight:700;font-size:14.5px;min-height:34px;cursor:pointer}
 .monthbar select option{color:#0f172a}
@@ -78,8 +80,7 @@ nav.tabs button.active .ic{stroke:var(--accent)}
 :root:not([data-theme=dark]) header.app{background:#F8FAFC;color:#0f172a;border-bottom:1px solid #e2e8f0}
 :root:not([data-theme=dark]) header.app::before{display:none}
 :root:not([data-theme=dark]) body.stuck header.app{box-shadow:0 8px 22px -14px rgba(15,23,42,.35)}
-:root:not([data-theme=dark]) .logo-tile{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;box-shadow:0 6px 14px -6px rgba(79,70,229,.6)}
-:root:not([data-theme=dark]) header.app h1 small{background:var(--accent-soft);color:var(--accent)}
+.logo-tile{background:linear-gradient(135deg,#22c1ff 0%,#3b2bff 45%,#a21cff 100%)!important;border-color:transparent!important;box-shadow:0 6px 14px -6px rgba(59,43,255,.6)!important}
 :root:not([data-theme=dark]) .monthbar{box-shadow:0 1px 2px rgba(15,23,42,.05)}
 :root:not([data-theme=dark]) .monthbar select{color:#0f172a}
 :root:not([data-theme=dark]) .monthbar select:focus{outline-color:var(--accent)}
@@ -306,7 +307,7 @@ label.chk input{width:18px;height:18px;min-height:0;accent-color:var(--accent)}
 .login::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at 80% 10%,rgba(167,139,250,.45),transparent 70%),radial-gradient(500px 360px at 10% 90%,rgba(45,212,191,.2),transparent 70%)}
 .login[hidden]{display:none}
 .login .dlg{position:relative;background:var(--panel);border-radius:24px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);padding:30px 28px}
-.login .mid-logo{display:block;width:64px;height:auto;color:var(--accent);margin:0 auto 18px}
+.login .mid-logo{display:block;width:120px;height:auto;color:var(--accent);margin:0 auto 18px}
 .login h2{font-size:24px;margin-bottom:0}
 .login .err{color:var(--bad);font-weight:600;min-height:18px;margin:10px 0 0}
 
@@ -328,7 +329,7 @@ body.readonly .ro-note{display:block;background:var(--warn-soft);color:var(--ink
   body[data-mview=form] .preview-wrap{display:none}
   body[data-mview=preview] .tab .panel{display:none}
   header.app{padding:12px 12px 0;gap:10px}
-  header.app h1{font-size:16px}
+  header.app h1{font-size:13px}header.app h1 b{font-size:19px}
   .brand{width:100%;margin-right:0}
   .monthbar{order:3;width:100%}
   .monthbar select{flex:1}

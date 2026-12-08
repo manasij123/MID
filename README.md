@@ -14,6 +14,8 @@ A web app for preparing monthly school documents. It is plain HTML, CSS and Java
 - **Forwarding**: U.C. forwarding letter for the Mid-Day Meal; Ref No. and date are saved per month.
 - **Settings**: school and letter text, signatures and stamp, fonts, backup, server and account.
 
+**On a phone as an app (PWA):** open the https site in Chrome → menu ⋮ → **Add to Home screen / Install app** (iPhone: Safari → Share → **Add to Home Screen**). MID then opens from its own icon without the address bar. A sign-in is kept until **Log out** is pressed, so it is needed only once per phone.
+
 One month bar at the top selects the month for every tab. **Whole month PDF** puts the Return (A3), IFA and Forwarding (A4) of the month into one PDF. On a phone, the **Form | Preview** switch shows the form or the pages. The moon button switches dark mode (the paper pages stay white).
 
 The paper pages (Return, IFA, Forwarding) follow the original documents exactly; the app around them does not change them.

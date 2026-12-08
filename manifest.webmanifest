@@ -1,0 +1,17 @@
+{
+  "name": "Monthly Important Document (MID)",
+  "short_name": "MID",
+  "description": "Monthly Return, IFA Report and Forwarding letter for the school",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F5F6FC",
+  "theme_color": "#F8FAFC",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

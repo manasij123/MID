@@ -150,7 +150,8 @@ fitStickyHeader();
 
 /* ---------- light / dark ---------- */
 function applyTheme(){ const t=state.ui.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
-  document.documentElement.dataset.theme=t; $("btnDark").setAttribute("aria-pressed",t==="dark"); }
+  document.documentElement.dataset.theme=t; $("btnDark").setAttribute("aria-pressed",t==="dark");
+  const tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.content=t==="dark"?"#111827":"#F8FAFC"; }   // phone status bar = top bar
 $("btnDark").onclick=()=>{ state.ui.theme=document.documentElement.dataset.theme==="dark"?"light":"dark"; saveUi(); applyTheme(); };
 
 /* ---------- read-only mode (client without editing permission) ---------- */
