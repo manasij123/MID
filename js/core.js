@@ -82,8 +82,13 @@ function renderMonthbar(){
 }
 function setMonth(y,m){
   if(m<0){y--;m=11;} if(m>11){y++;m=0;}
-  cur.y=y; cur.m=m; state.ui.y=y; state.ui.m=m; saveUi(); renderAll();
+  cur.y=y; cur.m=m; state.ui.y=y; state.ui.m=m; saveUi(); renderAll(); seenNow();
 }
+// "NEW" badges (server only): the open document counts as seen
+// only for a document that is ready: one that was changed and then cleared (Pending) shows no NEW
+const docDone=id=>{ const [t,k]=id.split(":"), d=typeof DOCS!=="undefined"&&DOCS.find(x=>x[0]===t); return !!(d&&d[2](k)); };
+const newMark=id=>!!(window.Cloud&&Cloud.isNew(id)&&docDone(id));
+function seenNow(){ if(window.Cloud) Cloud.seeCurrent(); renderNewTabs(); }
 // the selected month/tab are kept only in this browser, never sent to the server
 function saveUi(){ try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){} }
 $("mMonth").addEventListener("change",e=>setMonth(cur.y,+e.target.value));
@@ -105,7 +110,7 @@ function showTab(t){
   if(t==="fwd") renderFwd();
   if(t==="dash") renderDash();
   if(t==="set") renderSettings();
-  fitPaperZoom();
+  fitPaperZoom(); seenNow();
 }
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)showTab(b.dataset.tab);});
 document.querySelectorAll("[data-print]").forEach(b=>b.addEventListener("click",()=>window.print()));

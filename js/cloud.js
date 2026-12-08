@@ -7,6 +7,9 @@ window.Cloud=(()=>{
   const SDK="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
   let sb=null, user=null, role=null, myName="", canEdit=false, live=false;
   let snap={};            // id -> data as last seen on the server (stable JSON)
+  // "NEW" badges: when and by whom each row was last changed on the server, and what this person has opened.
+  // A document shows NEW when someone else changed it after this person last opened it (kept in this browser).
+  let meta={}, seen=null, seenKey="";
   let timer=null, running=null, again=false, renderT=null;
 
   // JSON with sorted keys: the database does not keep key order, so compare this way
@@ -67,11 +70,13 @@ window.Cloud=(()=>{
   /* ---------- loading and live updates ---------- */
   async function loadAll(){
     setStatus("busy","Loading from the server…");
-    const {data,error}=await sb.from("mid_docs").select("id,data");
+    const {data,error}=await sb.from("mid_docs").select("id,data,updated_at,updated_by");
     if(error){ setStatus("err","Could not load data from the server"); return false; }
     const ui=state.ui; state={ui}; normalizeCore(); normalizeRet(); snap={};
-    data.forEach(r=>{ snap[r.id]=stable(r.data); applyDoc(r.id,r.data); });
-    saveLocal(); rerender(); setStatus("ok","Up to date");
+    meta={};
+    data.forEach(r=>{ snap[r.id]=stable(r.data); meta[r.id]={at:r.updated_at,by:r.updated_by}; applyDoc(r.id,r.data); });
+    if(!seen){ seen={}; for(const id in meta) seen[id]=meta[id].at; saveSeen(); }   // first time here: nothing is NEW yet
+    saveLocal(); rerender(); seeCurrent(); setStatus("ok","Up to date");
     // fonts uploaded in this browser before the server kept them: send them up
     const fs=loadFonts();
     if(role==="admin"&&!READONLY&&Object.keys(fs).length&&!(data.find(r=>r.id==="signs")||{data:{}}).data.fonts) queue();
@@ -81,13 +86,27 @@ window.Cloud=(()=>{
     const id=(p.new&&p.new.id)||(p.old&&p.old.id); if(!id) return;
     let data=null;
     if(p.eventType!=="DELETE"){   // fetch the row: large rows (the signatures) may not fit in the live message
-      const r=await sb.from("mid_docs").select("data").eq("id",id).maybeSingle(); if(r.error) return; data=r.data?r.data.data:null; }
+      const r=await sb.from("mid_docs").select("data,updated_at,updated_by").eq("id",id).maybeSingle(); if(r.error) return;
+      data=r.data?r.data.data:null; if(r.data) meta[id]={at:r.data.updated_at,by:r.data.updated_by}; }
+    else delete meta[id];
+    newChanged();
     const j=data==null?null:stable(data), local=toDocs()[id], lj=local===undefined?null:stable(local);
     if(j===lj){ if(j==null) delete snap[id]; else snap[id]=j; return; }      // already the same here
     if((snap[id]??null)!==lj&&!READONLY) return;   // changed here and not saved yet: this browser's newer change will be saved over it
     if(j==null) delete snap[id]; else snap[id]=j;
     applyDoc(id,data); saveLocal(); rerender();
   }
+  /* ---------- NEW badges ---------- */
+  function saveSeen(){ try{ localStorage.setItem(seenKey,JSON.stringify(seen)); }catch(e){} }
+  // only this calendar month's documents get a NEW badge
+  function isNew(id){ const x=meta[id], d=new Date();
+    if(!id.endsWith(":"+key(d.getFullYear(),d.getMonth()))) return false;
+    return !!(x&&seen&&user&&x.by&&x.by!==user.id&&(!seen[id]||x.at>seen[id])); }
+  function newChanged(){ seeCurrent(); if(typeof renderNewTabs==="function") renderNewTabs(); if(activeTab()==="dash") rerender(); }
+  // the document open on screen counts as seen (also when it changes while it is open)
+  function seeCurrent(){ const t=activeTab(); if(!seen||!["ret","ifa","fwd"].includes(t)) return;
+    const id=t+":"+key(cur.y,cur.m), x=meta[id]; if(!x||seen[id]===x.at) return;
+    seen[id]=x.at; saveSeen(); if(typeof renderNewTabs==="function") renderNewTabs(); }
   function onFlags(f){ if(!f) return; canEdit=!!f.client_can_edit; applyPermission(); }
   function applyPermission(){
     const ro=role==="client"&&!canEdit;
@@ -149,6 +168,7 @@ window.Cloud=(()=>{
     const {data:m,error}=await sb.from("mid_members").select("role,name").eq("user_id",u.id).maybeSingle();
     if(error||!m){ await sb.auth.signOut(); showLogin("This account has no access here. Ask the admin."); return; }
     role=m.role;
+    seenKey="mid-seen-"+u.id; try{ seen=JSON.parse(localStorage.getItem(seenKey)); }catch(e){ seen=null; }
     // the name kept on the server, unless it is only the role ("Admin", "Client"): then the name from the email
     myName=(m.name&&!/^(admin|client)$/i.test(m.name.trim()))?m.name:nameFromEmail(u.email);
     $("login").hidden=true;
@@ -231,7 +251,7 @@ window.Cloud=(()=>{
     if(session&&session.user) await enter(session.user); else showLogin();
     sb.auth.onAuthStateChange((ev)=>{ if(ev==="SIGNED_OUT"){ role=null; setReadonly(true); showLogin(); } });
   }
-  return {start,queue,flush,get role(){return role;}};
+  return {start,queue,flush,isNew,seeCurrent,get role(){return role;}};
 })();
 // without a server there is nothing to show here
 if(!CLOUD_ON) window.renderServerInfo=()=>{ const el=$("serverInfo"); if(el) el.innerHTML=`<p>No server is set up. All data is kept <b>only in this browser</b>.</p>

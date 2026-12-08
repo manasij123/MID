@@ -3,6 +3,12 @@ const DOCS=[
   ["ret","Monthly Return",k=>!!state.ret.months[k],"2 pages · A3","M3 5h18v14H3zM3 10h18M9 10v9M15 10v9"],
   ["ifa","IFA Report",k=>hasIfa(k),"1 page · A4","M10.5 20.5a5 5 0 0 1-7-7l6-6a5 5 0 0 1 7 7zM8.5 8.5l7 7"],
   ["fwd","Forwarding letter",k=>!!state.fwd[k],"1 page · A4","M4 6h16v12H4zM4 7l8 6 8-6"]];
+const NEWTAG='<span class="newtag" title="Changed since you last opened it">NEW</span>';
+// NEW on the Return / IFA / Forwarding tabs for the selected month
+function renderNewTabs(){ const k=key(cur.y,cur.m);
+  document.querySelectorAll("nav.tabs button[data-tab]").forEach(b=>{ const t=b.dataset.tab; if(!["ret","ifa","fwd"].includes(t)) return;
+    const on=newMark(t+":"+k), tag=b.querySelector(".newtag");
+    if(on&&!tag) b.insertAdjacentHTML("beforeend",NEWTAG); else if(!on&&tag) tag.remove(); }); }
 const dIcon=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 function renderDash(){
   const y=cur.y, thisK=key(now.getFullYear(),now.getMonth()), selK=key(cur.y,cur.m);
@@ -11,7 +17,8 @@ function renderDash(){
   const doneNow=DOCS.filter(d=>d[2](selK)).length, pct=Math.round(doneNow/DOCS.length*100);
   const cell=(t,m)=>{ const k=key(y,m), [,label,done]=DOCS.find(d=>d[0]===t), ok=done(k), future=k>thisK;
     const txt=ok?"✓ Done":future?"—":"Pending", cls=ok?"ok":future?"fut":"todo";
-    return `<td><button class="cellbtn ${cls}" data-go="${t}" data-m="${m}" aria-label="${MONTHS[m]}: ${label} — ${txt}">${txt}</button></td>`; };
+    const nw=newMark(t+":"+k);
+    return `<td><button class="cellbtn ${cls}" data-go="${t}" data-m="${m}" aria-label="${MONTHS[m]}: ${label} — ${txt}${nw?" (new)":""}">${txt}</button>${nw?NEWTAG:""}</td>`; };
   $("dash").innerHTML=`<div class="dashwrap">
     <section class="hero">
       <div class="hero-main">
@@ -23,7 +30,7 @@ function renderDash(){
       <div class="quick">${DOCS.map(([t,label,done,size,ic])=>{const ok=done(selK);
         return `<button class="qdoc d-${t} ${ok?"ok":""}" data-go="${t}" data-m="${cur.m}">
           <span class="qic">${dIcon(ic)}</span><span class="qtx"><b>${label}</b><small>${size}</small></span>
-          <span class="qst">${ok?"✓ Ready":"Open →"}</span></button>`;}).join("")}</div>
+          ${newMark(t+":"+selK)?NEWTAG:""}<span class="qst">${ok?"✓ Ready":"Open →"}</span></button>`;}).join("")}</div>
     </section>
     <div class="dashhead"><h2>Work in ${y}</h2><p class="hint">Click a cell to open that document for that month. Change the year in the bar at the top.</p></div>
     <div class="cards">${DOCS.map(([t,label,,,ic],i)=>`<div class="card d-${t}"><div class="cardtop"><span class="qic">${dIcon(ic)}</span><span class="cl">${label}</span></div><div class="cv">${counts[i]}<span>/12 months</span></div><div class="bar"><i style="width:${counts[i]/12*100}%"></i></div></div>`).join("")}</div>

@@ -339,3 +339,15 @@ body.readonly .ro-note{display:block;background:var(--warn-soft);color:var(--ink
   main{padding:14px}
   .preview-wrap{padding:10px 6px;border-radius:14px}
 }
+
+/* ---------- NEW badge: a document someone else changed since you last opened it (this month only) ---------- */
+.newtag{position:relative;display:inline-flex;align-items:center;overflow:hidden;flex:none;margin-left:6px;padding:2px 8px;border-radius:999px;
+  font-size:10px;font-weight:800;letter-spacing:.9px;line-height:1.45;color:#fff;vertical-align:middle;
+  background:linear-gradient(135deg,#ff4d6d,#e11d48);box-shadow:0 3px 10px -3px rgba(225,29,72,.75)}
+.newtag::after{content:"";position:absolute;top:-2px;bottom:-2px;left:-70%;width:50%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);transform:skewX(-22deg);animation:newshine 2.6s ease-in-out infinite}
+@keyframes newshine{0%{left:-70%}45%,100%{left:140%}}
+@media (prefers-reduced-motion:reduce){.newtag::after{animation:none;display:none}}
+.qdoc .newtag{margin:0 2px 0 0}
+nav.tabs button .newtag{margin-left:7px;font-size:9px;padding:1px 6px}
+table.dash td .newtag{margin-left:8px}
